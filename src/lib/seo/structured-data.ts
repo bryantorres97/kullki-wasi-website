@@ -1,0 +1,111 @@
+import type { Agency } from "@/types/domain/agency";
+import { absoluteUrl, ORGANIZATION } from "./metadata";
+
+/**
+ * Datos estructurados schema.org.
+ *
+ * Para una cooperativa regulada, esto no es adorno: `FinancialService` con dirección,
+ * teléfono y horarios alimenta el panel de conocimiento y las búsquedas locales, que es
+ * como la gente busca de verdad una cooperativa —«cooperativa en Ambato»— y no por su
+ * nombre exacto.
+ *
+ * Las funciones devuelven objetos planos y no JSX a propósito: así se pueden verificar en
+ * tests sin renderizar nada.
+ */
+
+/** Ficha de la cooperativa. Va en el layout, así que NO depende del CMS. */
+export function organizationSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FinancialService",
+    "@id": `${absoluteUrl("/")}#organization`,
+    name: ORGANIZATION.name,
+    alternateName: ORGANIZATION.shortName,
+    description: ORGANIZATION.description,
+    url: absoluteUrl("/"),
+    logo: absoluteUrl(ORGANIZATION.logo),
+    image: absoluteUrl(ORGANIZATION.logo),
+    telephone: ORGANIZATION.telephone,
+    email: ORGANIZATION.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: ORGANIZATION.address.street,
+      addressLocality: ORGANIZATION.address.city,
+      addressRegion: ORGANIZATION.address.region,
+      addressCountry: ORGANIZATION.address.country,
+    },
+    areaServed: { "@type": "Country", name: "Ecuador" },
+    sameAs: [...ORGANIZATION.social],
+  };
+}
+
+/**
+ * Las agencias como sucursales de la cooperativa.
+ *
+ * Se omiten las agencias sin dirección: una sucursal sin dirección no aporta nada a una
+ * búsqueda local y ensucia el grafo. Las coordenadas y el teléfono sí son opcionales.
+ */
+export function branchesSchema(agencies: Agency[]) {
+  const branches = agencies
+    .filter((agency) => agency.address)
+    .map((agency) => ({
+      "@type": "FinancialService",
+      name: `${ORGANIZATION.shortName} — ${agency.name}`,
+      parentOrganization: { "@id": `${absoluteUrl("/")}#organization` },
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: agency.address,
+        addressRegion: agency.region,
+        addressCountry: "EC",
+      },
+      ...(agency.phone ? { telephone: agency.phone } : {}),
+      ...(agency.openingHours ? { openingHours: agency.openingHours } : {}),
+      ...(agency.lat != null && agency.lng != null
+        ? {
+            geo: {
+              "@type": "GeoCoordinates",
+              latitude: agency.lat,
+              longitude: agency.lng,
+            },
+          }
+        : {}),
+      ...(agency.googleMapsUrl ? { hasMap: agency.googleMapsUrl } : {}),
+    }));
+
+  if (branches.length === 0) return null;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Agencias de COAC Kullki Wasi",
+    itemListElement: branches.map((branch, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: branch,
+    })),
+  };
+}
+
+export interface Crumb {
+  name: string;
+  path: string;
+}
+
+/**
+ * Miga de pan para las rutas profundas.
+ *
+ * Google la usa para mostrar la jerarquía en lugar de la URL cruda, lo que importa
+ * especialmente en transparencia, donde las rutas son largas y poco legibles.
+ */
+export function breadcrumbSchema(crumbs: Crumb[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: absoluteUrl(crumb.path),
+    })),
+  };
+}

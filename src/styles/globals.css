@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/* Tokens, fuentes y patrones se definen en la fase 1 (tokens.css, patterns.css). */
+
+body {
+  background: #ffffff;
+  color: #171717;
+}
