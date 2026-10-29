@@ -1,0 +1,36 @@
+{
+  "data": {
+    "id": 6,
+    "documentId": "qe04d4khsxdjb9gsj3hj25kn",
+    "intro": null,
+    "noOffersText": "No hay vacantes disponibles en este momento. Envíanos tu hoja de vida para futuras oportunidades.",
+    "createdAt": "2026-10-29T21:57:16.826Z",
+    "updatedAt": "2026-10-29T22:46:20.613Z",
+    "publishedAt": "2026-10-29T22:46:24.868Z",
+    "header": {
+      "id": 128,
+      "eyebrow": "Oportunidades laborales",
+      "title": "Trabaja con Nosotros",
+      "intro": "Únete a nuestro equipo. Conoce las oportunidades laborales en la Cooperativa Kullki Wasi.",
+      "poster": null,
+      "links": [
+        {
+          "id": 514,
+          "label": "Ver Vacantes Disponibles",
+          "href": "#vacantes",
+          "isExternal": false,
+          "variant": "primary"
+        }
+      ]
+    },
+    "benefits": [],
+    "process": [],
+    "seo": {
+      "id": 368,
+      "metaTitle": "Trabaja con nosotros | Kullki Wasi",
+      "metaDescription": "Únete al equipo Kullki Wasi.",
+      "shareImage": null
+    }
+  },
+  "meta": {}
+}

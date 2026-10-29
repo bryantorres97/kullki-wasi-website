@@ -1,0 +1,73 @@
+{
+  "data": {
+    "id": 6,
+    "documentId": "lvvquufje3ek8hohiaoswgtr",
+    "intro": "## Formulario de Quejas y Reclamos\n\nCompleta todos los campos requeridos.",
+    "maxResponseDays": 15,
+    "legalBasis": "Tu derecho está respaldado por la Ley Orgánica de Defensa del Consumidor y la normativa de la Superintendencia de Economía Popular y Solidaria (SEPS).",
+    "createdAt": "2026-10-29T21:58:45.908Z",
+    "updatedAt": "2026-10-29T22:49:01.465Z",
+    "publishedAt": "2026-10-29T22:49:07.164Z",
+    "header": {
+      "id": 146,
+      "eyebrow": "Tu voz importa",
+      "title": "Quejas y Reclamos",
+      "intro": "Tu opinión es fundamental para mejorar nuestros servicios. Presenta tu queja o reclamo y nuestro equipo te dará seguimiento oportuno.",
+      "poster": null,
+      "links": []
+    },
+    "steps": [
+      {
+        "id": 375,
+        "title": "Completa el formulario",
+        "description": "Llena todos los campos requeridos con tu información y detalle de la queja o reclamo.",
+        "icon": null,
+        "media": null
+      },
+      {
+        "id": 376,
+        "title": "Recibe confirmación",
+        "description": "Recibirás un correo de confirmación con el número único de seguimiento de tu caso.",
+        "icon": null,
+        "media": null
+      },
+      {
+        "id": 377,
+        "title": "Revisión y respuesta",
+        "description": "Nuestro equipo revisará tu caso y te contactará en un plazo máximo de 15 días hábiles.",
+        "icon": null,
+        "media": null
+      }
+    ],
+    "alternativeChannels": [
+      {
+        "id": 378,
+        "title": "Línea directa",
+        "description": "(03) 242-1060 · Lunes a Viernes 8:00 – 17:00",
+        "icon": "phone",
+        "media": null
+      },
+      {
+        "id": 379,
+        "title": "Correo electrónico",
+        "description": "atencioncliente@kullkiwasi.com.ec · Respuesta en máximo 48 horas",
+        "icon": "mail",
+        "media": null
+      },
+      {
+        "id": 380,
+        "title": "Presencial",
+        "description": "Cualquier agencia · Acércate con tu cédula de identidad",
+        "icon": "building-2",
+        "media": null
+      }
+    ],
+    "seo": {
+      "id": 386,
+      "metaTitle": "Quejas, reclamos y sugerencias | Kullki Wasi",
+      "metaDescription": "Tu opinión nos ayuda a mejorar.",
+      "shareImage": null
+    }
+  },
+  "meta": {}
+}

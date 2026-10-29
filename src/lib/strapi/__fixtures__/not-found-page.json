@@ -1,0 +1,35 @@
+{
+  "data": {
+    "id": 6,
+    "documentId": "feugziypaeba5n0u5aqm95it",
+    "title": "No encontramos esta página",
+    "text": "Es posible que el enlace haya cambiado. Te ayudamos a encontrar lo que buscas.",
+    "createdAt": "2026-10-29T21:59:07.495Z",
+    "updatedAt": "2026-10-29T22:49:40.342Z",
+    "publishedAt": "2026-10-29T22:49:42.336Z",
+    "links": [
+      {
+        "id": 538,
+        "label": "Ir al inicio",
+        "href": "/",
+        "isExternal": false,
+        "variant": "primary"
+      },
+      {
+        "id": 539,
+        "label": "Ver créditos",
+        "href": "/productos/creditos",
+        "isExternal": false,
+        "variant": "outline"
+      },
+      {
+        "id": 540,
+        "label": "Contacto",
+        "href": "/contacto",
+        "isExternal": false,
+        "variant": "link"
+      }
+    ]
+  },
+  "meta": {}
+}

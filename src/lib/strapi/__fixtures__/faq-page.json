@@ -1,0 +1,25 @@
+{
+  "data": {
+    "id": 6,
+    "documentId": "lqjzwhe3z4v9itbt2u8dk3e2",
+    "createdAt": "2026-10-29T21:58:57.273Z",
+    "updatedAt": "2026-10-29T22:49:22.839Z",
+    "publishedAt": "2026-10-29T22:49:26.741Z",
+    "header": {
+      "id": 150,
+      "eyebrow": "Atención",
+      "title": "Preguntas frecuentes",
+      "intro": "Resolvemos tus dudas sobre cuentas, créditos y canales.",
+      "poster": null,
+      "links": []
+    },
+    "groups": [],
+    "seo": {
+      "id": 390,
+      "metaTitle": "Preguntas frecuentes | Kullki Wasi",
+      "metaDescription": "Resolvemos tus dudas sobre cuentas, créditos y canales.",
+      "shareImage": null
+    }
+  },
+  "meta": {}
+}

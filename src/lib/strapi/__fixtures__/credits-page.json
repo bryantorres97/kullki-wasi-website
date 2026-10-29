@@ -1,0 +1,131 @@
+{
+  "data": {
+    "id": 6,
+    "documentId": "wujvmidhm45c4jquzg013rxh",
+    "intro": "## El impulso que necesitas para crecer\n\nExplora nuestra variedad de créditos diseñados para adaptarse a tus proyectos personales, familiares y empresariales.\n\n## Beneficios de solicitar un crédito\n\nEn Kullki Wasi te ofrecemos condiciones justas, transparentes y totalmente adaptadas a tu realidad.\n\n- **Aprobación Rápida:** Tu crédito evaluado y pre-aprobado en tiempo récord. Desembolsos ágiles para que no detengas tus planes.\n- **Tasas Competitivas:** Accede a las tasas de interés más atractivas del mercado cooperativo, diseñadas para cuidar tu bolsillo.\n- **Plazos Flexibles:** Adapta el pago de tus cuotas a tu capacidad de pago.\n- **Mínimos Requisitos:** Simplificamos la documentación necesaria para que tu solicitud de crédito sea un proceso sin fricciones.\n- **Seguro de Desgravamen:** Tranquilidad para ti y tu familia. Tus operaciones crediticias cuentan con cobertura en caso de eventualidades.\n- **Sin Costos Ocultos:** Transparencia total desde el primer momento. Conoce tu tabla de amortización con valores reales y definitivos.\n\n## Simula tu crédito en segundos\n\nUtiliza nuestro simulador en línea para proyectar tus pagos, calcular tus cuotas mensuales y elegir el plazo que mejor se adapte a tu capacidad de endeudamiento, con total transparencia.",
+    "createdAt": "2026-10-29T21:57:30.221Z",
+    "updatedAt": "2026-10-29T22:46:46.382Z",
+    "publishedAt": "2026-10-29T22:46:52.553Z",
+    "header": {
+      "id": 132,
+      "eyebrow": "Financiamos tus objetivos",
+      "title": "Créditos",
+      "intro": "Financiamos tus sueños con las mejores tasas. Créditos de consumo, vivienda, productivos y más.",
+      "poster": {
+        "id": 16,
+        "documentId": "qj2m4y7w7sfz9jj86myysg1z",
+        "name": "producto-emprendedor-comedor.webp",
+        "alternativeText": "Emprendedor sonriendo en su comedor",
+        "caption": null,
+        "focalPoint": null,
+        "width": 1920,
+        "height": 1283,
+        "formats": {
+          "large": {
+            "ext": ".webp",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/large_producto_emprendedor_comedor_c4a714fc75.webp",
+            "etag": "6fc0cd6ae86b70c0c337f28e9724ba40",
+            "hash": "large_producto_emprendedor_comedor_c4a714fc75",
+            "mime": "image/webp",
+            "name": "large_producto-emprendedor-comedor.webp",
+            "path": null,
+            "size": 45.89,
+            "width": 1000,
+            "height": 668,
+            "sizeInBytes": 45894
+          },
+          "small": {
+            "ext": ".webp",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/small_producto_emprendedor_comedor_c4a714fc75.webp",
+            "etag": "6e5c2dd15d1d952abdde04c8fb7876d5",
+            "hash": "small_producto_emprendedor_comedor_c4a714fc75",
+            "mime": "image/webp",
+            "name": "small_producto-emprendedor-comedor.webp",
+            "path": null,
+            "size": 15.11,
+            "width": 500,
+            "height": 334,
+            "sizeInBytes": 15110
+          },
+          "medium": {
+            "ext": ".webp",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/medium_producto_emprendedor_comedor_c4a714fc75.webp",
+            "etag": "255a75e616b991b029a6cfd62d0715d5",
+            "hash": "medium_producto_emprendedor_comedor_c4a714fc75",
+            "mime": "image/webp",
+            "name": "medium_producto-emprendedor-comedor.webp",
+            "path": null,
+            "size": 28.89,
+            "width": 750,
+            "height": 501,
+            "sizeInBytes": 28888
+          },
+          "thumbnail": {
+            "ext": ".webp",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/thumbnail_producto_emprendedor_comedor_c4a714fc75.webp",
+            "etag": "88c1bef7defa8a7997ef19fbea10400e",
+            "hash": "thumbnail_producto_emprendedor_comedor_c4a714fc75",
+            "mime": "image/webp",
+            "name": "thumbnail_producto-emprendedor-comedor.webp",
+            "path": null,
+            "size": 4.95,
+            "width": 233,
+            "height": 156,
+            "sizeInBytes": 4950
+          }
+        },
+        "hash": "producto_emprendedor_comedor_c4a714fc75",
+        "ext": ".webp",
+        "mime": "image/webp",
+        "size": 184.59,
+        "url": "https://d165cofwb4sfkk.cloudfront.net/producto_emprendedor_comedor_c4a714fc75.webp",
+        "previewUrl": null,
+        "provider": "@strapi/provider-upload-aws-s3",
+        "provider_metadata": null,
+        "createdAt": "2026-10-29T21:53:27.972Z",
+        "updatedAt": "2026-10-29T21:53:27.972Z",
+        "publishedAt": "2026-10-29T21:53:27.972Z"
+      },
+      "links": [
+        {
+          "id": 522,
+          "label": "Simular mi crédito",
+          "href": "/simuladores",
+          "isExternal": false,
+          "variant": "primary"
+        }
+      ]
+    },
+    "processSteps": [],
+    "faq": [],
+    "ctaBand": {
+      "id": 38,
+      "title": "Estamos listos para materializar tus proyectos",
+      "text": "Solicita asesoría personalizada con uno de nuestros ejecutivos y obtén pre-aprobación en tiempo récord.",
+      "tone": "green",
+      "links": [
+        {
+          "id": 523,
+          "label": "Solicitar Crédito",
+          "href": "/contacto",
+          "isExternal": false,
+          "variant": "primary"
+        },
+        {
+          "id": 524,
+          "label": "Contactar Asesor",
+          "href": "/contacto",
+          "isExternal": false,
+          "variant": "primary"
+        }
+      ]
+    },
+    "seo": {
+      "id": 372,
+      "metaTitle": "Créditos | Kullki Wasi",
+      "metaDescription": "Financiamiento para tu negocio, tu familia y tus proyectos.",
+      "shareImage": null
+    }
+  },
+  "meta": {}
+}

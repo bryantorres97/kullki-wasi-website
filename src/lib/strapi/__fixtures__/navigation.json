@@ -1,0 +1,322 @@
+{
+  "data": {
+    "id": 6,
+    "documentId": "kj5paqnv58fiuq342724nxx0",
+    "createdAt": "2026-10-29T21:56:07.513Z",
+    "updatedAt": "2026-10-29T22:44:40.541Z",
+    "publishedAt": "2026-10-29T22:44:45.538Z",
+    "main": [
+      {
+        "id": 46,
+        "label": "Ahorros",
+        "href": "/productos/ahorros",
+        "description": "Cuentas para cada etapa de tu vida.",
+        "icon": "piggy-bank",
+        "children": [
+          {
+            "id": 467,
+            "label": "Ahorro a la Vista",
+            "href": "/productos/ahorros/ahorro-a-la-vista",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 468,
+            "label": "Ahorro Hormiguita",
+            "href": "/productos/ahorros/ahorro-hormiguita",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 469,
+            "label": "Ahorro Cooperativo",
+            "href": "/productos/ahorros/ahorro-cooperativo",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 470,
+            "label": "Ahorro Empresarial",
+            "href": "/productos/ahorros/ahorro-empresarial",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 471,
+            "label": "Todas las cuentas",
+            "href": "/productos/ahorros",
+            "isExternal": false,
+            "variant": "link"
+          }
+        ],
+        "featured": null
+      },
+      {
+        "id": 47,
+        "label": "Créditos",
+        "href": "/productos/creditos",
+        "description": "Financiamiento para tu negocio, tu casa y tus planes.",
+        "icon": "hand-coins",
+        "children": [
+          {
+            "id": 472,
+            "label": "Credi Avanza",
+            "href": "/productos/creditos/credi-avanza",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 473,
+            "label": "Microcrédito",
+            "href": "/productos/creditos/microcredito-minorista",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 474,
+            "label": "Consumo",
+            "href": "/productos/creditos/consumo",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 475,
+            "label": "Simular mi crédito",
+            "href": "/simuladores",
+            "isExternal": false,
+            "variant": "link"
+          }
+        ],
+        "featured": null
+      },
+      {
+        "id": 48,
+        "label": "Inversiones",
+        "href": "/productos/inversiones",
+        "description": "Haz crecer tu dinero con depósitos a plazo fijo.",
+        "icon": "trending-up",
+        "children": [
+          {
+            "id": 476,
+            "label": "Depósito a plazo fijo",
+            "href": "/productos/inversiones/deposito-a-plazo-fijo",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 477,
+            "label": "Simular mi inversión",
+            "href": "/simuladores?tab=inversion",
+            "isExternal": false,
+            "variant": "link"
+          }
+        ],
+        "featured": null
+      },
+      {
+        "id": 49,
+        "label": "Servicios",
+        "href": "/productos/servicios",
+        "description": null,
+        "icon": "layout-grid",
+        "children": [
+          {
+            "id": 478,
+            "label": "Kullki Giro",
+            "href": "/productos/servicios/kullki-giro",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 479,
+            "label": "Pago Ágil",
+            "href": "/productos/servicios/pago-agil",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 480,
+            "label": "Kullki Online",
+            "href": "/kullki-online",
+            "isExternal": false,
+            "variant": "link"
+          }
+        ],
+        "featured": null
+      },
+      {
+        "id": 50,
+        "label": "Nosotros",
+        "href": "/nosotros",
+        "description": null,
+        "icon": "users",
+        "children": [
+          {
+            "id": 481,
+            "label": "Quiénes somos",
+            "href": "/nosotros",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 482,
+            "label": "Gobernanza",
+            "href": "/nosotros/gobernanza",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 483,
+            "label": "Responsabilidad social",
+            "href": "/nosotros/responsabilidad-social",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 484,
+            "label": "Trabaja con nosotros",
+            "href": "/nosotros/trabaja-con-nosotros",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 485,
+            "label": "Noticias",
+            "href": "/noticias",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 486,
+            "label": "Transparencia",
+            "href": "/transparencia",
+            "isExternal": false,
+            "variant": "link"
+          }
+        ],
+        "featured": null
+      }
+    ],
+    "footerColumns": [
+      {
+        "id": 28,
+        "title": "Productos",
+        "links": [
+          {
+            "id": 487,
+            "label": "Ahorros",
+            "href": "/productos/ahorros",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 488,
+            "label": "Créditos",
+            "href": "/productos/creditos",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 489,
+            "label": "Inversiones",
+            "href": "/productos/inversiones",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 490,
+            "label": "Servicios",
+            "href": "/productos/servicios",
+            "isExternal": false,
+            "variant": "link"
+          }
+        ]
+      },
+      {
+        "id": 29,
+        "title": "Cooperativa",
+        "links": [
+          {
+            "id": 491,
+            "label": "Nosotros",
+            "href": "/nosotros",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 492,
+            "label": "Gobernanza",
+            "href": "/nosotros/gobernanza",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 493,
+            "label": "Transparencia",
+            "href": "/transparencia",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 494,
+            "label": "Noticias",
+            "href": "/noticias",
+            "isExternal": false,
+            "variant": "link"
+          }
+        ]
+      },
+      {
+        "id": 30,
+        "title": "Atención",
+        "links": [
+          {
+            "id": 495,
+            "label": "Agencias",
+            "href": "/agencias",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 496,
+            "label": "Contacto",
+            "href": "/contacto",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 497,
+            "label": "Quejas y reclamos",
+            "href": "/quejas-reclamos",
+            "isExternal": false,
+            "variant": "link"
+          },
+          {
+            "id": 498,
+            "label": "Preguntas frecuentes",
+            "href": "/preguntas-frecuentes",
+            "isExternal": false,
+            "variant": "link"
+          }
+        ]
+      }
+    ],
+    "legalLinks": [
+      {
+        "id": 499,
+        "label": "Términos y condiciones",
+        "href": "/legal/terminos",
+        "isExternal": false,
+        "variant": "link"
+      },
+      {
+        "id": 500,
+        "label": "Política de privacidad",
+        "href": "/legal/privacidad",
+        "isExternal": false,
+        "variant": "link"
+      }
+    ]
+  },
+  "meta": {}
+}

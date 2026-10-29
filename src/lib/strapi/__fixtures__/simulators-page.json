@@ -1,0 +1,27 @@
+{
+  "data": {
+    "id": 6,
+    "documentId": "t42u3ver2llgqvojwa0ot99o",
+    "disclaimer": "Simulación referencial, sin compromiso. Tasas nominales anuales. Los valores son referenciales y están sujetos a evaluación crediticia y a la aprobación de la cooperativa.",
+    "creditHelp": "Calcula tu cuota mensual con datos reales de tasas.\n\n- **Cuota Fija (Francesa)**\n- **Cuota Variable (Alemana)**\n\nLa cuota mostrada incluye el seguro de desgravamen.",
+    "investmentHelp": "Calcula el rendimiento de tu póliza a plazo fijo.\n\nSimulación aproximada. Los valores finales dependen de las tasas vigentes al momento de la apertura del depósito.",
+    "createdAt": "2026-10-29T21:57:49.909Z",
+    "updatedAt": "2026-10-29T22:47:24.680Z",
+    "publishedAt": "2026-10-29T22:47:28.358Z",
+    "header": {
+      "id": 138,
+      "eyebrow": "Toma mejores decisiones financieras",
+      "title": "Simuladores Financieros",
+      "intro": "Conoce de antemano cuánto pagarás por tu crédito o cuánto ganarás con tu inversión. Herramientas precisas, con datos reales.",
+      "poster": null,
+      "links": []
+    },
+    "seo": {
+      "id": 378,
+      "metaTitle": "Simuladores | Kullki Wasi",
+      "metaDescription": "Calcula la cuota de tu crédito o el rendimiento de tu inversión.",
+      "shareImage": null
+    }
+  },
+  "meta": {}
+}

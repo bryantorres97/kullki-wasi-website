@@ -1,0 +1,103 @@
+{
+  "data": [
+    {
+      "id": 15,
+      "documentId": "z2ev3khy2waq63kfxgcyeol2",
+      "title": "Estados financieros",
+      "slug": "estados-financieros",
+      "description": "TODO-CONTENIDO: cargar los documentos oficiales por periodo.",
+      "icon": "file-spreadsheet",
+      "order": 0,
+      "createdAt": "2026-10-29T22:29:59.404Z",
+      "updatedAt": "2026-10-29T22:42:54.979Z",
+      "publishedAt": "2026-10-29T22:42:56.328Z",
+      "periods": []
+    },
+    {
+      "id": 16,
+      "documentId": "kwv7ljmkbnzs1oa31qzt8ar3",
+      "title": "Balances mensuales",
+      "slug": "balances",
+      "description": "TODO-CONTENIDO: cargar los documentos oficiales por periodo.",
+      "icon": "scale",
+      "order": 1,
+      "createdAt": "2026-10-29T22:30:01.373Z",
+      "updatedAt": "2026-10-29T22:42:57.983Z",
+      "publishedAt": "2026-10-29T22:42:59.328Z",
+      "periods": []
+    },
+    {
+      "id": 17,
+      "documentId": "kwgcxi514w348zkwikim7wth",
+      "title": "Informes de auditoría",
+      "slug": "informes-de-auditoria",
+      "description": "TODO-CONTENIDO: cargar los documentos oficiales por periodo.",
+      "icon": "file-search",
+      "order": 2,
+      "createdAt": "2026-10-29T22:30:03.361Z",
+      "updatedAt": "2026-10-29T22:43:00.977Z",
+      "publishedAt": "2026-10-29T22:43:02.461Z",
+      "periods": []
+    },
+    {
+      "id": 18,
+      "documentId": "lvfwqckw0ut5uiplvd5lzulj",
+      "title": "Calificación de riesgo",
+      "slug": "calificacion-de-riesgo",
+      "description": "TODO-CONTENIDO: cargar los documentos oficiales por periodo.",
+      "icon": "shield-check",
+      "order": 3,
+      "createdAt": "2026-10-29T22:30:05.289Z",
+      "updatedAt": "2026-10-29T22:43:04.155Z",
+      "publishedAt": "2026-10-29T22:43:05.531Z",
+      "periods": []
+    },
+    {
+      "id": 19,
+      "documentId": "e34n5hf3rhwj9gk63u16x465",
+      "title": "Tasas y tarifas",
+      "slug": "tasas-y-tarifas",
+      "description": "TODO-CONTENIDO: cargar los documentos oficiales por periodo.",
+      "icon": "percent",
+      "order": 4,
+      "createdAt": "2026-10-29T22:30:07.205Z",
+      "updatedAt": "2026-10-29T22:43:07.259Z",
+      "publishedAt": "2026-10-29T22:43:08.680Z",
+      "periods": []
+    },
+    {
+      "id": 20,
+      "documentId": "q5t8pzkndfoxw9gqe4x46k7r",
+      "title": "Informes de gestión",
+      "slug": "informes-de-gestion",
+      "description": "TODO-CONTENIDO: cargar los documentos oficiales por periodo.",
+      "icon": "file-text",
+      "order": 5,
+      "createdAt": "2026-10-29T22:30:09.157Z",
+      "updatedAt": "2026-10-29T22:43:10.297Z",
+      "publishedAt": "2026-10-29T22:43:11.623Z",
+      "periods": []
+    },
+    {
+      "id": 21,
+      "documentId": "h2sojc6ll4k4p98omsk7edho",
+      "title": "Código de ética y reglamentos",
+      "slug": "codigo-de-etica",
+      "description": "TODO-CONTENIDO: cargar los documentos oficiales por periodo.",
+      "icon": "book-open",
+      "order": 6,
+      "createdAt": "2026-10-29T22:30:11.025Z",
+      "updatedAt": "2026-10-29T22:43:13.322Z",
+      "publishedAt": "2026-10-29T22:43:14.713Z",
+      "periods": []
+    }
+  ],
+  "meta": {
+    "pagination": {
+      "page": 1,
+      "pageSize": 25,
+      "pageCount": 1,
+      "total": 7
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "data": {
+    "id": 6,
+    "documentId": "raa4o084ff6n20ual3px0mdp",
+    "intro": "## Documentos de Gobernanza\n\nAccede a nuestra documentación oficial, reglamentos y políticas que sustentan nuestra gestión institucional con transparencia.",
+    "createdAt": "2026-10-29T21:56:58.804Z",
+    "updatedAt": "2026-10-29T22:45:51.231Z",
+    "publishedAt": "2026-10-29T22:45:55.435Z",
+    "header": {
+      "id": 124,
+      "eyebrow": "Transparencia institucional",
+      "title": "Gobernanza",
+      "intro": "Conoce nuestra estructura de gobernanza, políticas institucionales y documentos de gestión.",
+      "poster": null,
+      "links": []
+    },
+    "people": [],
+    "documents": [],
+    "seo": {
+      "id": 364,
+      "metaTitle": "Gobernanza | Kullki Wasi",
+      "metaDescription": "Órganos de gobierno, reglamentos y documentos institucionales.",
+      "shareImage": null
+    }
+  },
+  "meta": {}
+}

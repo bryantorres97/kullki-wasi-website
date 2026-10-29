@@ -1,0 +1,71 @@
+{
+  "data": {
+    "id": 6,
+    "documentId": "zu1sync27npemhlfxkl7laro",
+    "intro": "## Elige el plazo perfecto para ti\n\nA mayor plazo, mayor rentabilidad. Todas nuestras tasas están en niveles muy competitivos del mercado.\n\n## Planes de inversión disponibles\n\nExplora las opciones de DPF y haz clic en cada producto para conocer todos los detalles, beneficios y requisitos.\n\n## Respaldado por el Estado Ecuatoriano\n\nTus inversiones en Kullki Wasi están protegidas por la **Corporación del Seguro de Depósitos (COSEDE)**, el sistema estatal que garantiza la seguridad de tu capital dentro de los límites legales vigentes.\n\n## Haz crecer tu dinero con seguridad y confianza\n\nVisítanos en cualquiera de nuestras agencias y un asesor te ayudará a encontrar el DPF ideal para tus metas financieras.",
+    "rateTableNote": "Tasas nominales anuales. La tasa aplicable depende del monto y del plazo contratados. Los valores son referenciales; el rendimiento final se fija en el certificado de depósito a plazo.",
+    "createdAt": "2026-10-29T21:57:38.579Z",
+    "updatedAt": "2026-10-29T22:47:04.290Z",
+    "publishedAt": "2026-10-29T22:47:09.347Z",
+    "header": {
+      "id": 134,
+      "eyebrow": "Certificados de Depósito a Plazo Fijo",
+      "title": "Inversiones",
+      "intro": "Multiplica tu capital con nuestros certificados de depósito a plazo fijo. Seguridad y rentabilidad garantizada.",
+      "poster": null,
+      "links": []
+    },
+    "benefits": [
+      {
+        "id": 317,
+        "title": "Respaldo COSEDE",
+        "description": "Tus ahorros e inversiones están protegidos por el seguro de depósitos del Estado ecuatoriano.",
+        "icon": "lock",
+        "media": null
+      },
+      {
+        "id": 318,
+        "title": "Tasas Competitivas",
+        "description": "Ofrecemos algunas de las mejores tasas de interés del sistema financiero cooperativo.",
+        "icon": "bar-chart-3",
+        "media": null
+      },
+      {
+        "id": 319,
+        "title": "Plazos Flexibles",
+        "description": "Elige el plazo que mejor se adapte a tus objetivos financieros.",
+        "icon": "calendar",
+        "media": null
+      },
+      {
+        "id": 320,
+        "title": "Asesoría Personalizada",
+        "description": "Nuestros asesores te guían para elegir la mejor opción de inversión según tu perfil.",
+        "icon": "headphones",
+        "media": null
+      },
+      {
+        "id": 321,
+        "title": "Comunidad Solidaria",
+        "description": "Al invertir con nosotros, contribuyes al desarrollo económico de tu comunidad.",
+        "icon": "users",
+        "media": null
+      },
+      {
+        "id": 322,
+        "title": "Proceso Simple",
+        "description": "Apertura rápida y sencilla. Requisitos mínimos para que empieces a generar rendimientos hoy.",
+        "icon": "check-circle-2",
+        "media": null
+      }
+    ],
+    "faq": [],
+    "seo": {
+      "id": 374,
+      "metaTitle": "Inversiones | Kullki Wasi",
+      "metaDescription": "Haz crecer tu dinero con un depósito a plazo fijo.",
+      "shareImage": null
+    }
+  },
+  "meta": {}
+}

@@ -1,0 +1,55 @@
+{
+  "data": {
+    "id": 6,
+    "documentId": "dtixdpvxzj7rd626pyl7qvl4",
+    "formIntro": null,
+    "createdAt": "2026-10-29T21:58:38.288Z",
+    "updatedAt": "2026-10-29T22:48:45.521Z",
+    "publishedAt": "2026-10-29T22:48:50.363Z",
+    "header": {
+      "id": 144,
+      "eyebrow": "Nuestras Agencias",
+      "title": "Contacto",
+      "intro": "Encuentra nuestras agencias y contáctanos. Estamos aquí para ayudarte con tus necesidades financieras.",
+      "poster": null,
+      "links": []
+    },
+    "channels": [
+      {
+        "id": 365,
+        "title": "Contact Center 24/7",
+        "description": "Estamos a tu servicio las 24 horas, los 365 días del año. Llámanos en cualquier momento para resolver tus necesidades financieras: (03) 3731100.",
+        "icon": "headset",
+        "media": null
+      },
+      {
+        "id": 366,
+        "title": "Correo electrónico",
+        "description": "info@kullkiwasi.com.ec",
+        "icon": "mail",
+        "media": null
+      },
+      {
+        "id": 367,
+        "title": "WhatsApp",
+        "description": null,
+        "icon": "message-circle",
+        "media": null
+      },
+      {
+        "id": 368,
+        "title": "Menú Automático",
+        "description": "¿Qué puedes solicitar? 1: Información de créditos · 2: Consulta de cuentas · 3: Canales electrónicos · 4: Bloqueo de cuentas, tarjeta de débito y canales · 0: Comunicarse con una operadora.",
+        "icon": "zap",
+        "media": null
+      }
+    ],
+    "seo": {
+      "id": 384,
+      "metaTitle": "Contacto | Kullki Wasi",
+      "metaDescription": "Escríbenos o visítanos en nuestras agencias.",
+      "shareImage": null
+    }
+  },
+  "meta": {}
+}

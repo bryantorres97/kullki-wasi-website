@@ -1,0 +1,475 @@
+{
+  "data": {
+    "id": 6,
+    "documentId": "l41ym16rfo7z11lxhktc207d",
+    "slideIntervalMs": 7000,
+    "popupActive": false,
+    "popupHref": null,
+    "showRadio": true,
+    "createdAt": "2026-10-29T21:56:35.509Z",
+    "updatedAt": "2026-10-29T22:45:16.826Z",
+    "publishedAt": "2026-10-29T22:45:24.878Z",
+    "slides": [
+      {
+        "id": 37,
+        "heading": "Credi Avanza: crédito desde 10.000 hasta 50.000 dólares",
+        "subheading": null,
+        "theme": "dark",
+        "image": {
+          "id": 28,
+          "documentId": "vqio11izl4pzytae1ygtb4or",
+          "name": "1788881158431_Credito 13,99 2026-05.jpg",
+          "alternativeText": "Llega Credi Avanza, el crédito para hacer crecer tu negocio",
+          "caption": null,
+          "focalPoint": null,
+          "width": 2846,
+          "height": 965,
+          "formats": {
+            "large": {
+              "ext": ".jpg",
+              "url": "https://d165cofwb4sfkk.cloudfront.net/large_1788881158431_Credito_13_99_2026_05_85b4149d2c.jpg",
+              "etag": "39ede528bdb1eaa8683cfdd06bf45bed",
+              "hash": "large_1788881158431_Credito_13_99_2026_05_85b4149d2c",
+              "mime": "image/jpeg",
+              "name": "large_1788881158431_Credito 13,99 2026-05.jpg",
+              "path": null,
+              "size": 56.91,
+              "width": 1000,
+              "height": 339,
+              "sizeInBytes": 56912
+            },
+            "small": {
+              "ext": ".jpg",
+              "url": "https://d165cofwb4sfkk.cloudfront.net/small_1788881158431_Credito_13_99_2026_05_85b4149d2c.jpg",
+              "etag": "1f8866ada611b5db1f57e3d6bcc1fc3c",
+              "hash": "small_1788881158431_Credito_13_99_2026_05_85b4149d2c",
+              "mime": "image/jpeg",
+              "name": "small_1788881158431_Credito 13,99 2026-05.jpg",
+              "path": null,
+              "size": 18.47,
+              "width": 500,
+              "height": 169,
+              "sizeInBytes": 18471
+            },
+            "medium": {
+              "ext": ".jpg",
+              "url": "https://d165cofwb4sfkk.cloudfront.net/medium_1788881158431_Credito_13_99_2026_05_85b4149d2c.jpg",
+              "etag": "d122eb83d160387edcd6ae08caf01b9d",
+              "hash": "medium_1788881158431_Credito_13_99_2026_05_85b4149d2c",
+              "mime": "image/jpeg",
+              "name": "medium_1788881158431_Credito 13,99 2026-05.jpg",
+              "path": null,
+              "size": 35.19,
+              "width": 750,
+              "height": 254,
+              "sizeInBytes": 35191
+            },
+            "thumbnail": {
+              "ext": ".jpg",
+              "url": "https://d165cofwb4sfkk.cloudfront.net/thumbnail_1788881158431_Credito_13_99_2026_05_85b4149d2c.jpg",
+              "etag": "84bf72142fec767f48d7e1ec9d5350b5",
+              "hash": "thumbnail_1788881158431_Credito_13_99_2026_05_85b4149d2c",
+              "mime": "image/jpeg",
+              "name": "thumbnail_1788881158431_Credito 13,99 2026-05.jpg",
+              "path": null,
+              "size": 5.94,
+              "width": 245,
+              "height": 83,
+              "sizeInBytes": 5944
+            }
+          },
+          "hash": "1788881158431_Credito_13_99_2026_05_85b4149d2c",
+          "ext": ".jpg",
+          "mime": "image/jpeg",
+          "size": 283.96,
+          "url": "https://d165cofwb4sfkk.cloudfront.net/1788881158431_Credito_13_99_2026_05_85b4149d2c.jpg",
+          "previewUrl": null,
+          "provider": "@strapi/provider-upload-aws-s3",
+          "provider_metadata": null,
+          "createdAt": "2026-10-29T21:55:04.995Z",
+          "updatedAt": "2026-10-29T21:55:04.995Z",
+          "publishedAt": "2026-10-29T21:55:04.995Z"
+        },
+        "imageMobile": null,
+        "links": [
+          {
+            "id": 507,
+            "label": "Conoce Credi Avanza",
+            "href": "/productos/creditos/credi-avanza",
+            "isExternal": false,
+            "variant": "accent"
+          }
+        ]
+      },
+      {
+        "id": 38,
+        "heading": "Agilita tus pagos con la App Kullki Móvil",
+        "subheading": null,
+        "theme": "dark",
+        "image": {
+          "id": 35,
+          "documentId": "hyykkmfs3odzt1qxv4roxjou",
+          "name": "1785523383441_Portadas Redes Julio 2026-07.jpg",
+          "alternativeText": "Agilita tus pagos con la App Kullki Móvil",
+          "caption": null,
+          "focalPoint": null,
+          "width": 2846,
+          "height": 965,
+          "formats": {
+            "large": {
+              "ext": ".jpg",
+              "url": "https://d165cofwb4sfkk.cloudfront.net/large_1785523383441_Portadas_Redes_Julio_2026_07_d1a96a47f4.jpg",
+              "etag": "5bf70b49ffe91539d482c631a36d54aa",
+              "hash": "large_1785523383441_Portadas_Redes_Julio_2026_07_d1a96a47f4",
+              "mime": "image/jpeg",
+              "name": "large_1785523383441_Portadas Redes Julio 2026-07.jpg",
+              "path": null,
+              "size": 52.53,
+              "width": 1000,
+              "height": 339,
+              "sizeInBytes": 52527
+            },
+            "small": {
+              "ext": ".jpg",
+              "url": "https://d165cofwb4sfkk.cloudfront.net/small_1785523383441_Portadas_Redes_Julio_2026_07_d1a96a47f4.jpg",
+              "etag": "aa2cea594ee7dbfa76c46afe85efdad7",
+              "hash": "small_1785523383441_Portadas_Redes_Julio_2026_07_d1a96a47f4",
+              "mime": "image/jpeg",
+              "name": "small_1785523383441_Portadas Redes Julio 2026-07.jpg",
+              "path": null,
+              "size": 17.88,
+              "width": 500,
+              "height": 169,
+              "sizeInBytes": 17880
+            },
+            "medium": {
+              "ext": ".jpg",
+              "url": "https://d165cofwb4sfkk.cloudfront.net/medium_1785523383441_Portadas_Redes_Julio_2026_07_d1a96a47f4.jpg",
+              "etag": "bb4f8baead2c9b71950a5949703f5eba",
+              "hash": "medium_1785523383441_Portadas_Redes_Julio_2026_07_d1a96a47f4",
+              "mime": "image/jpeg",
+              "name": "medium_1785523383441_Portadas Redes Julio 2026-07.jpg",
+              "path": null,
+              "size": 33.55,
+              "width": 750,
+              "height": 254,
+              "sizeInBytes": 33545
+            },
+            "thumbnail": {
+              "ext": ".jpg",
+              "url": "https://d165cofwb4sfkk.cloudfront.net/thumbnail_1785523383441_Portadas_Redes_Julio_2026_07_d1a96a47f4.jpg",
+              "etag": "a651eba84368a27647ea242302e4c147",
+              "hash": "thumbnail_1785523383441_Portadas_Redes_Julio_2026_07_d1a96a47f4",
+              "mime": "image/jpeg",
+              "name": "thumbnail_1785523383441_Portadas Redes Julio 2026-07.jpg",
+              "path": null,
+              "size": 5.97,
+              "width": 245,
+              "height": 83,
+              "sizeInBytes": 5974
+            }
+          },
+          "hash": "1785523383441_Portadas_Redes_Julio_2026_07_d1a96a47f4",
+          "ext": ".jpg",
+          "mime": "image/jpeg",
+          "size": 237.23,
+          "url": "https://d165cofwb4sfkk.cloudfront.net/1785523383441_Portadas_Redes_Julio_2026_07_d1a96a47f4.jpg",
+          "previewUrl": null,
+          "provider": "@strapi/provider-upload-aws-s3",
+          "provider_metadata": null,
+          "createdAt": "2026-10-29T21:56:25.950Z",
+          "updatedAt": "2026-10-29T21:56:25.950Z",
+          "publishedAt": "2026-10-29T21:56:25.950Z"
+        },
+        "imageMobile": null,
+        "links": [
+          {
+            "id": 508,
+            "label": "Descarga la app",
+            "href": "/kullki-online",
+            "isExternal": false,
+            "variant": "accent"
+          }
+        ]
+      },
+      {
+        "id": 39,
+        "heading": "¿Trabajas bajo rol de pagos? Tienes un crédito preaprobado",
+        "subheading": null,
+        "theme": "dark",
+        "image": {
+          "id": 36,
+          "documentId": "c272ymtib2r0ryifxflcca77",
+          "name": "1757599532940_slider 2025-02.jpg",
+          "alternativeText": "¿Trabajas bajo rol de pagos? Tienes un crédito preaprobado",
+          "caption": null,
+          "focalPoint": null,
+          "width": 2846,
+          "height": 965,
+          "formats": {
+            "large": {
+              "ext": ".jpg",
+              "url": "https://d165cofwb4sfkk.cloudfront.net/large_1757599532940_slider_2025_02_91b3990b32.jpg",
+              "etag": "6a3f378fb2994a8b4f4ba086428ef0c3",
+              "hash": "large_1757599532940_slider_2025_02_91b3990b32",
+              "mime": "image/jpeg",
+              "name": "large_1757599532940_slider 2025-02.jpg",
+              "path": null,
+              "size": 56.25,
+              "width": 1000,
+              "height": 339,
+              "sizeInBytes": 56252
+            },
+            "small": {
+              "ext": ".jpg",
+              "url": "https://d165cofwb4sfkk.cloudfront.net/small_1757599532940_slider_2025_02_91b3990b32.jpg",
+              "etag": "4d2e63fbf4b226260a397ada5371a1fe",
+              "hash": "small_1757599532940_slider_2025_02_91b3990b32",
+              "mime": "image/jpeg",
+              "name": "small_1757599532940_slider 2025-02.jpg",
+              "path": null,
+              "size": 18.98,
+              "width": 500,
+              "height": 169,
+              "sizeInBytes": 18984
+            },
+            "medium": {
+              "ext": ".jpg",
+              "url": "https://d165cofwb4sfkk.cloudfront.net/medium_1757599532940_slider_2025_02_91b3990b32.jpg",
+              "etag": "47b7bc55fba14fb16a7e9ac48c44c2ea",
+              "hash": "medium_1757599532940_slider_2025_02_91b3990b32",
+              "mime": "image/jpeg",
+              "name": "medium_1757599532940_slider 2025-02.jpg",
+              "path": null,
+              "size": 35.94,
+              "width": 750,
+              "height": 254,
+              "sizeInBytes": 35939
+            },
+            "thumbnail": {
+              "ext": ".jpg",
+              "url": "https://d165cofwb4sfkk.cloudfront.net/thumbnail_1757599532940_slider_2025_02_91b3990b32.jpg",
+              "etag": "f7d8b8cea69866916e40909edbd987c9",
+              "hash": "thumbnail_1757599532940_slider_2025_02_91b3990b32",
+              "mime": "image/jpeg",
+              "name": "thumbnail_1757599532940_slider 2025-02.jpg",
+              "path": null,
+              "size": 6.27,
+              "width": 245,
+              "height": 83,
+              "sizeInBytes": 6273
+            }
+          },
+          "hash": "1757599532940_slider_2025_02_91b3990b32",
+          "ext": ".jpg",
+          "mime": "image/jpeg",
+          "size": 305.97,
+          "url": "https://d165cofwb4sfkk.cloudfront.net/1757599532940_slider_2025_02_91b3990b32.jpg",
+          "previewUrl": null,
+          "provider": "@strapi/provider-upload-aws-s3",
+          "provider_metadata": null,
+          "createdAt": "2026-10-29T21:56:27.467Z",
+          "updatedAt": "2026-10-29T21:56:27.467Z",
+          "publishedAt": "2026-10-29T21:56:27.467Z"
+        },
+        "imageMobile": null,
+        "links": [
+          {
+            "id": 509,
+            "label": "Solicítalo",
+            "href": "/productos/creditos/consumo",
+            "isExternal": false,
+            "variant": "accent"
+          }
+        ]
+      },
+      {
+        "id": 40,
+        "heading": "Becas de inglés con certificado internacional",
+        "subheading": null,
+        "theme": "dark",
+        "image": {
+          "id": 27,
+          "documentId": "ipmcla21sq9jvlapjervjjph",
+          "name": "1789502881141_Portadas Redes Julio 2026-19.jpg",
+          "alternativeText": "Becas de inglés con certificación internacional para socios",
+          "caption": null,
+          "focalPoint": null,
+          "width": 2846,
+          "height": 965,
+          "formats": {
+            "large": {
+              "ext": ".jpg",
+              "url": "https://d165cofwb4sfkk.cloudfront.net/large_1789502881141_Portadas_Redes_Julio_2026_19_dba6c2580b.jpg",
+              "etag": "f9772b07e3c299b4c292b893e16200fc",
+              "hash": "large_1789502881141_Portadas_Redes_Julio_2026_19_dba6c2580b",
+              "mime": "image/jpeg",
+              "name": "large_1789502881141_Portadas Redes Julio 2026-19.jpg",
+              "path": null,
+              "size": 55.56,
+              "width": 1000,
+              "height": 339,
+              "sizeInBytes": 55557
+            },
+            "small": {
+              "ext": ".jpg",
+              "url": "https://d165cofwb4sfkk.cloudfront.net/small_1789502881141_Portadas_Redes_Julio_2026_19_dba6c2580b.jpg",
+              "etag": "1ee31698b0f33e0ebf4a6acc6a2af73b",
+              "hash": "small_1789502881141_Portadas_Redes_Julio_2026_19_dba6c2580b",
+              "mime": "image/jpeg",
+              "name": "small_1789502881141_Portadas Redes Julio 2026-19.jpg",
+              "path": null,
+              "size": 17.42,
+              "width": 500,
+              "height": 169,
+              "sizeInBytes": 17417
+            },
+            "medium": {
+              "ext": ".jpg",
+              "url": "https://d165cofwb4sfkk.cloudfront.net/medium_1789502881141_Portadas_Redes_Julio_2026_19_dba6c2580b.jpg",
+              "etag": "98c0461fe452c98d6be6e59dc3782f41",
+              "hash": "medium_1789502881141_Portadas_Redes_Julio_2026_19_dba6c2580b",
+              "mime": "image/jpeg",
+              "name": "medium_1789502881141_Portadas Redes Julio 2026-19.jpg",
+              "path": null,
+              "size": 33.99,
+              "width": 750,
+              "height": 254,
+              "sizeInBytes": 33990
+            },
+            "thumbnail": {
+              "ext": ".jpg",
+              "url": "https://d165cofwb4sfkk.cloudfront.net/thumbnail_1789502881141_Portadas_Redes_Julio_2026_19_dba6c2580b.jpg",
+              "etag": "a74d7817c0082a84f21e37deef712727",
+              "hash": "thumbnail_1789502881141_Portadas_Redes_Julio_2026_19_dba6c2580b",
+              "mime": "image/jpeg",
+              "name": "thumbnail_1789502881141_Portadas Redes Julio 2026-19.jpg",
+              "path": null,
+              "size": 5.57,
+              "width": 245,
+              "height": 83,
+              "sizeInBytes": 5568
+            }
+          },
+          "hash": "1789502881141_Portadas_Redes_Julio_2026_19_dba6c2580b",
+          "ext": ".jpg",
+          "mime": "image/jpeg",
+          "size": 294.92,
+          "url": "https://d165cofwb4sfkk.cloudfront.net/1789502881141_Portadas_Redes_Julio_2026_19_dba6c2580b.jpg",
+          "previewUrl": null,
+          "provider": "@strapi/provider-upload-aws-s3",
+          "provider_metadata": null,
+          "createdAt": "2026-10-29T21:54:59.710Z",
+          "updatedAt": "2026-10-29T21:54:59.710Z",
+          "publishedAt": "2026-10-29T21:54:59.710Z"
+        },
+        "imageMobile": null,
+        "links": [
+          {
+            "id": 510,
+            "label": "Más información",
+            "href": "/noticias/becas-de-ingles-2026",
+            "isExternal": false,
+            "variant": "accent"
+          }
+        ]
+      }
+    ],
+    "products": [
+      {
+        "id": 37,
+        "title": "Credi Avanza",
+        "tagline": "Para hacer crecer tu negocio",
+        "icon": "trending-up",
+        "href": "/productos/creditos/credi-avanza",
+        "figure": "13,99 %",
+        "figureLabel": "tasa de interés",
+        "media": null
+      },
+      {
+        "id": 38,
+        "title": "Ahorro a la Vista",
+        "tagline": "Tu dinero disponible cuando lo necesitas",
+        "icon": "piggy-bank",
+        "href": "/productos/ahorros/ahorro-a-la-vista",
+        "figure": null,
+        "figureLabel": null,
+        "media": null
+      },
+      {
+        "id": 39,
+        "title": "Ahorro Hormiguita",
+        "tagline": "Para que los más pequeños aprendan a ahorrar",
+        "icon": "baby",
+        "href": "/productos/ahorros/ahorro-hormiguita",
+        "figure": null,
+        "figureLabel": null,
+        "media": null
+      },
+      {
+        "id": 40,
+        "title": "Depósito a Plazo Fijo",
+        "tagline": "Haz crecer tus ahorros",
+        "icon": "landmark",
+        "href": "/productos/inversiones/deposito-a-plazo-fijo",
+        "figure": null,
+        "figureLabel": null,
+        "media": null
+      }
+    ],
+    "stats": [
+      {
+        "id": 28,
+        "label": "socios",
+        "value": "50.000+",
+        "icon": "users",
+        "source": "Datos institucionales COAC Kullki Wasi (TODO-CONTENIDO: confirmar)"
+      },
+      {
+        "id": 29,
+        "label": "agencias",
+        "value": "15",
+        "icon": "map-pin",
+        "source": "TODO-CONTENIDO: confirmar"
+      },
+      {
+        "id": 30,
+        "label": "años de servicio",
+        "value": "23",
+        "icon": "calendar",
+        "source": "Fundada en 2003"
+      }
+    ],
+    "promo": null,
+    "popup": null,
+    "ctaBand": {
+      "id": 34,
+      "title": "¿Aún no eres socio?",
+      "text": "Abre tu cuenta en cualquiera de nuestras agencias.",
+      "tone": "green",
+      "links": [
+        {
+          "id": 511,
+          "label": "Encuentra tu agencia",
+          "href": "/agencias",
+          "isExternal": false,
+          "variant": "accent"
+        },
+        {
+          "id": 512,
+          "label": "Contáctanos",
+          "href": "/contacto",
+          "isExternal": false,
+          "variant": "outline"
+        }
+      ]
+    },
+    "seo": {
+      "id": 360,
+      "metaTitle": "Cooperativa de Ahorro y Crédito Kullki Wasi",
+      "metaDescription": "Ahorros, créditos e inversiones. Unidos somos fuertes.",
+      "shareImage": null
+    }
+  },
+  "meta": {}
+}

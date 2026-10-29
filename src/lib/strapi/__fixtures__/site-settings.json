@@ -1,0 +1,68 @@
+{
+  "data": {
+    "id": 6,
+    "documentId": "tepjwgn3t4p29qb87p7dw9pu",
+    "siteName": "Cooperativa de Ahorro y Crédito Kullki Wasi Ltda.",
+    "tagline": "Unidos somos fuertes",
+    "phones": [
+      {
+        "e164": "+59332821090",
+        "label": "Call center",
+        "number": "(03) 282-1090"
+      }
+    ],
+    "whatsapp": null,
+    "email": "info@kullkiwasi.com.ec",
+    "address": "Av. 12 de Noviembre y Montalvo, Ambato, Tungurahua",
+    "schedule": "Lunes a viernes 08:00–17:00 · Sábados 08:00–13:00 (TODO-CONTENIDO: confirmar)",
+    "social": {
+      "x": "https://x.com/kullkiwasiltda",
+      "tiktok": "https://www.tiktok.com/@kullkiwasiltda",
+      "youtube": "https://www.youtube.com/channel/UCJbS1od81RvXOcLCKKjW5tw/featured",
+      "facebook": "https://www.facebook.com/kullkiWasi/"
+    },
+    "kullkiOnlineUrl": null,
+    "appStoreUrl": null,
+    "playStoreUrl": null,
+    "radioStreamUrl": "https://rr5100.globalhost1.com/8636/stream",
+    "cosedeCoverage": "USD 32.000",
+    "createdAt": "2026-10-29T21:55:50.402Z",
+    "updatedAt": "2026-10-29T22:44:13.070Z",
+    "publishedAt": "2026-10-29T22:44:16.884Z",
+    "logo": {
+      "id": 34,
+      "documentId": "wp9bvgpwforblc4nnguz5hdc",
+      "name": "logo-full.svg",
+      "alternativeText": "Cooperativa de Ahorro y Crédito Kullki Wasi",
+      "caption": null,
+      "focalPoint": null,
+      "width": 454,
+      "height": 100,
+      "formats": null,
+      "hash": "logo_full_8c3d710777",
+      "ext": ".svg",
+      "mime": "image/svg+xml",
+      "size": 16.52,
+      "url": "https://d165cofwb4sfkk.cloudfront.net/logo_full_8c3d710777.svg",
+      "previewUrl": null,
+      "provider": "@strapi/provider-upload-aws-s3",
+      "provider_metadata": null,
+      "createdAt": "2026-10-29T21:55:48.576Z",
+      "updatedAt": "2026-10-29T21:55:48.576Z",
+      "publishedAt": "2026-10-29T21:55:48.576Z"
+    },
+    "defaultSeo": {
+      "id": 358,
+      "metaTitle": "Cooperativa de Ahorro y Crédito Kullki Wasi",
+      "metaDescription": "Ahorros, créditos e inversiones en Tungurahua y la sierra centro. Unidos somos fuertes.",
+      "shareImage": null
+    },
+    "announcement": {
+      "id": 10,
+      "text": "Cuida tu información: Kullki Wasi nunca te pedirá claves por teléfono ni por redes sociales.",
+      "href": "/educacion-financiera",
+      "active": false
+    }
+  },
+  "meta": {}
+}

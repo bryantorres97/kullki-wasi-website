@@ -1,0 +1,153 @@
+{
+  "data": {
+    "id": 6,
+    "documentId": "op7y3fx9dfi2qlra1nnk0wc7",
+    "createdAt": "2026-10-29T21:57:59.094Z",
+    "updatedAt": "2026-10-29T22:47:45.016Z",
+    "publishedAt": "2026-10-29T22:47:54.063Z",
+    "header": {
+      "id": 140,
+      "eyebrow": "Banca Digital",
+      "title": "Kullki Online",
+      "intro": "Tu cooperativa en la palma de tu mano. Realiza todas tus operaciones financieras desde cualquier lugar y en cualquier momento. Segura, rápida y fácil de usar.",
+      "poster": null,
+      "links": [
+        {
+          "id": 528,
+          "label": "Accede desde la web",
+          "href": "https://online.kullkiwasi.com.ec/login",
+          "isExternal": true,
+          "variant": "outline"
+        }
+      ]
+    },
+    "features": [
+      {
+        "id": 336,
+        "title": "Consulta de Saldos",
+        "description": "Revisa el saldo de tus cuentas de ahorro, créditos e inversiones en tiempo real.",
+        "icon": "credit-card",
+        "media": null
+      },
+      {
+        "id": 337,
+        "title": "Transferencias",
+        "description": "Realiza transferencias entre cuentas propias, a terceros y a otros bancos de forma inmediata.",
+        "icon": "send",
+        "media": null
+      },
+      {
+        "id": 338,
+        "title": "Pagos con QR",
+        "description": "Paga en comercios afiliados escaneando códigos QR de forma rápida y segura.",
+        "icon": "qr-code",
+        "media": null
+      },
+      {
+        "id": 339,
+        "title": "Estados de Cuenta",
+        "description": "Descarga tus estados de cuenta y comprobantes de transacciones al instante.",
+        "icon": "file-text",
+        "media": null
+      },
+      {
+        "id": 340,
+        "title": "Notificaciones",
+        "description": "Recibe alertas de movimientos, vencimientos y promociones exclusivas.",
+        "icon": "bell",
+        "media": null
+      },
+      {
+        "id": 341,
+        "title": "24/7 Disponible",
+        "description": "Accede a tu banca digital las 24 horas del día, los 7 días de la semana, sin restricciones.",
+        "icon": "clock",
+        "media": null
+      }
+    ],
+    "securityTips": [
+      {
+        "id": 342,
+        "title": "Encriptación 256 bits",
+        "description": null,
+        "icon": "lock",
+        "media": null
+      },
+      {
+        "id": 343,
+        "title": "Autenticación biométrica",
+        "description": null,
+        "icon": "fingerprint",
+        "media": null
+      },
+      {
+        "id": 344,
+        "title": "Doble factor (2FA)",
+        "description": null,
+        "icon": "shield",
+        "media": null
+      }
+    ],
+    "steps": [
+      {
+        "id": 345,
+        "title": "Regístrate",
+        "description": "Visita cualquiera de nuestras agencias con tu cédula para activar el servicio.",
+        "icon": "user-plus",
+        "media": null
+      },
+      {
+        "id": 346,
+        "title": "Descarga la App",
+        "description": "Disponible en App Store y Google Play. Busca 'Kullki Wasi'.",
+        "icon": "download",
+        "media": null
+      },
+      {
+        "id": 347,
+        "title": "Ingresa tus Credenciales",
+        "description": "Usa tu número de socio y la clave temporal que te proporcionamos.",
+        "icon": "key-round",
+        "media": null
+      },
+      {
+        "id": 348,
+        "title": "Comienza a Operar",
+        "description": "Explora todas las funciones y realiza tus operaciones de forma segura.",
+        "icon": "rocket",
+        "media": null
+      }
+    ],
+    "appScreens": [],
+    "faq": [],
+    "ctaBand": {
+      "id": 40,
+      "title": "¿Listo para Comenzar?",
+      "text": "Únete a miles de socios que ya disfrutan de la comodidad de gestionar sus finanzas desde cualquier lugar.",
+      "tone": "green",
+      "links": [
+        {
+          "id": 529,
+          "label": "Solicitar Activación",
+          "href": "/contacto",
+          "isExternal": false,
+          "variant": "primary"
+        },
+        {
+          "id": 530,
+          "label": "Acceder ahora",
+          "href": "https://online.kullkiwasi.com.ec/login",
+          "isExternal": true,
+          "variant": "primary"
+        }
+      ]
+    },
+    "seo": {
+      "id": 380,
+      "metaTitle": "Kullki Online | Kullki Wasi",
+      "metaDescription": "Tu cooperativa en el celular, las 24 horas.",
+      "shareImage": null
+    }
+  },
+  "meta": {}
+}

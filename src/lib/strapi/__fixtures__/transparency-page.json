@@ -1,0 +1,28 @@
+{
+  "data": {
+    "id": 6,
+    "documentId": "dkxcqfer3tkntqyvcs9o9wwb",
+    "intro": null,
+    "indicatorsAsOf": null,
+    "ratesNote": null,
+    "createdAt": "2026-10-29T21:58:52.950Z",
+    "updatedAt": "2026-10-29T22:49:14.429Z",
+    "publishedAt": "2026-10-29T22:49:18.264Z",
+    "header": {
+      "id": 148,
+      "eyebrow": "Transparencia",
+      "title": "Transparencia",
+      "intro": "Información financiera e institucional según la normativa de la SEPS.",
+      "poster": null,
+      "links": []
+    },
+    "indicators": [],
+    "seo": {
+      "id": 388,
+      "metaTitle": "Transparencia | Kullki Wasi",
+      "metaDescription": "Información financiera e institucional según la normativa de la SEPS.",
+      "shareImage": null
+    }
+  },
+  "meta": {}
+}

@@ -1,0 +1,255 @@
+{
+  "data": {
+    "id": 6,
+    "documentId": "denpx5jpfn5vetiu7uhdxf7i",
+    "intro": "## ¿Cómo acceder a los cursos?\n\nSigue estos sencillos pasos para registrarte y comenzar tu formación financiera gratuita.\n\n1. **Regístrate.** Haz clic en el ícono del formulario y completa tu registro. Es rápido, sencillo y te permitirá acceder a todos nuestros cursos de forma gratuita. [Ir al Formulario](https://campusvirtual.kullkiwasi.com.ec/login/signup.php)\n2. **Accede al Aula Virtual.** Ingresa a nuestra plataforma de Educación Financiera y empieza el curso. Al culminar el taller obtendrás tu certificado oficial. [Ir al Aula Virtual](https://campusvirtual.kullkiwasi.com.ec/login/index.php)\n\n> **Recuerda: Kullki Wasi nunca te pedirá datos confidenciales.** Jamás solicitaremos contraseñas, PINs o códigos OTP por teléfono, correo electrónico, SMS o redes sociales. Si recibes una solicitud sospechosa, repórtala de inmediato al (03) 282-1090.",
+    "classroomUrl": "https://campusvirtual.kullkiwasi.com.ec/login/index.php",
+    "createdAt": "2026-10-29T21:58:22.393Z",
+    "updatedAt": "2026-10-29T22:48:19.911Z",
+    "publishedAt": "2026-10-29T22:48:27.072Z",
+    "header": {
+      "id": 142,
+      "eyebrow": "Formación que transforma",
+      "title": "Educación Financiera",
+      "intro": "La Cooperativa de Ahorro y Crédito Kullki Wasi se enfoca en realizar capacitaciones que impulsen el crecimiento y desarrollo de sus socios, dirigidas a la inclusión financiera dentro del territorio nacional.",
+      "poster": {
+        "id": 40,
+        "documentId": "l4gzks5e0su1bl6mxsuo6m0y",
+        "name": "educacion-manos-tejido.webp",
+        "alternativeText": "Aprende a cuidar tu dinero",
+        "caption": null,
+        "focalPoint": null,
+        "width": 1920,
+        "height": 1280,
+        "formats": {
+          "large": {
+            "ext": ".webp",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/large_educacion_manos_tejido_221bed2ab8.webp",
+            "etag": "219bc288513a042c3da8247bd074ca24",
+            "hash": "large_educacion_manos_tejido_221bed2ab8",
+            "mime": "image/webp",
+            "name": "large_educacion-manos-tejido.webp",
+            "path": null,
+            "size": 27.15,
+            "width": 1000,
+            "height": 667,
+            "sizeInBytes": 27152
+          },
+          "small": {
+            "ext": ".webp",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/small_educacion_manos_tejido_221bed2ab8.webp",
+            "etag": "c7ca2cd052c073b6a89e6455f6f86ac6",
+            "hash": "small_educacion_manos_tejido_221bed2ab8",
+            "mime": "image/webp",
+            "name": "small_educacion-manos-tejido.webp",
+            "path": null,
+            "size": 11.97,
+            "width": 500,
+            "height": 333,
+            "sizeInBytes": 11974
+          },
+          "medium": {
+            "ext": ".webp",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/medium_educacion_manos_tejido_221bed2ab8.webp",
+            "etag": "c35c582bc25e1638b08b011967fa9cb1",
+            "hash": "medium_educacion_manos_tejido_221bed2ab8",
+            "mime": "image/webp",
+            "name": "medium_educacion-manos-tejido.webp",
+            "path": null,
+            "size": 19.24,
+            "width": 750,
+            "height": 500,
+            "sizeInBytes": 19236
+          },
+          "thumbnail": {
+            "ext": ".webp",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/thumbnail_educacion_manos_tejido_221bed2ab8.webp",
+            "etag": "fc413541c494999d6118f48d20dd4c49",
+            "hash": "thumbnail_educacion_manos_tejido_221bed2ab8",
+            "mime": "image/webp",
+            "name": "thumbnail_educacion-manos-tejido.webp",
+            "path": null,
+            "size": 4.79,
+            "width": 234,
+            "height": 156,
+            "sizeInBytes": 4786
+          }
+        },
+        "hash": "educacion_manos_tejido_221bed2ab8",
+        "ext": ".webp",
+        "mime": "image/webp",
+        "size": 65.93,
+        "url": "https://d165cofwb4sfkk.cloudfront.net/educacion_manos_tejido_221bed2ab8.webp",
+        "previewUrl": null,
+        "provider": "@strapi/provider-upload-aws-s3",
+        "provider_metadata": null,
+        "createdAt": "2026-10-29T21:58:11.856Z",
+        "updatedAt": "2026-10-29T21:58:11.856Z",
+        "publishedAt": "2026-10-29T21:58:11.856Z"
+      },
+      "links": [
+        {
+          "id": 533,
+          "label": "Registrarme",
+          "href": "https://campusvirtual.kullkiwasi.com.ec/login/signup.php",
+          "isExternal": true,
+          "variant": "primary"
+        },
+        {
+          "id": 534,
+          "label": "Aula Virtual",
+          "href": "https://campusvirtual.kullkiwasi.com.ec/login/index.php",
+          "isExternal": true,
+          "variant": "outline"
+        }
+      ]
+    },
+    "programs": [
+      {
+        "id": 355,
+        "title": "Ahorro inteligente",
+        "description": "Págate a ti primero.",
+        "icon": "piggy-bank",
+        "media": null
+      },
+      {
+        "id": 356,
+        "title": "Control de gastos",
+        "description": "Revisa tus gastos mensuales, elimina los innecesarios y establece un presupuesto realista.",
+        "icon": "wallet",
+        "media": null
+      },
+      {
+        "id": 357,
+        "title": "Metas financieras",
+        "description": "Define objetivos claros y medibles. Tener una meta te ayuda a mantener la disciplina financiera.",
+        "icon": "trending-up",
+        "media": null
+      },
+      {
+        "id": 358,
+        "title": "Fondo de emergencia",
+        "description": "Mantén un fondo para imprevistos. Es tu red de seguridad.",
+        "icon": "shield",
+        "media": null
+      },
+      {
+        "id": 359,
+        "title": "Crédito responsable",
+        "description": "Compara siempre antes de adquirir un crédito. Evita deudas para compras innecesarias o de lujo.",
+        "icon": "lightbulb",
+        "media": null
+      },
+      {
+        "id": 360,
+        "title": "Educación continua",
+        "description": "Invierte en tu conocimiento financiero. Mientras más aprendas, mejores decisiones tomarás.",
+        "icon": "graduation-cap",
+        "media": null
+      }
+    ],
+    "securityGuides": [
+      {
+        "id": 37,
+        "title": "Banca Web",
+        "icon": "monitor",
+        "tips": [
+          {
+            "id": 145,
+            "text": "Nunca accedas a tu banca en línea desde computadoras públicas o redes Wi-Fi abiertas"
+          },
+          {
+            "id": 146,
+            "text": "Verifica que la URL comience con https:// y tenga el candado de seguridad"
+          },
+          {
+            "id": 147,
+            "text": "Cierra sesión siempre al terminar tus operaciones"
+          },
+          {
+            "id": 148,
+            "text": "No guardes tus contraseñas en el navegador"
+          }
+        ]
+      },
+      {
+        "id": 38,
+        "title": "Banca Móvil",
+        "icon": "smartphone",
+        "tips": [
+          {
+            "id": 149,
+            "text": "Descarga la app solo desde tiendas oficiales (App Store o Google Play)"
+          },
+          {
+            "id": 150,
+            "text": "Activa la autenticación biométrica (huella o reconocimiento facial)"
+          },
+          {
+            "id": 151,
+            "text": "Mantén tu dispositivo actualizado con la última versión del sistema operativo"
+          },
+          {
+            "id": 152,
+            "text": "No compartas capturas de pantalla de tus transacciones"
+          }
+        ]
+      },
+      {
+        "id": 39,
+        "title": "Cajeros Automáticos",
+        "icon": "credit-card",
+        "tips": [
+          {
+            "id": 153,
+            "text": "Cubre el teclado al ingresar tu PIN, incluso si no hay nadie cerca"
+          },
+          {
+            "id": 154,
+            "text": "Verifica que no haya dispositivos extraños en la ranura de la tarjeta"
+          },
+          {
+            "id": 155,
+            "text": "No aceptes ayuda de desconocidos mientras realizas operaciones"
+          },
+          {
+            "id": 156,
+            "text": "Retira tu tarjeta y dinero antes de alejarte del cajero"
+          }
+        ]
+      },
+      {
+        "id": 40,
+        "title": "Contraseñas y Accesos",
+        "icon": "key-round",
+        "tips": [
+          {
+            "id": 157,
+            "text": "Usa contraseñas únicas para cada plataforma financiera"
+          },
+          {
+            "id": 158,
+            "text": "Combina letras mayúsculas, minúsculas, números y caracteres especiales"
+          },
+          {
+            "id": 159,
+            "text": "Cambia tus contraseñas regularmente (cada 3 meses)"
+          },
+          {
+            "id": 160,
+            "text": "Nunca compartas tus credenciales por teléfono, SMS o correo electrónico"
+          }
+        ]
+      }
+    ],
+    "kidsSection": null,
+    "resources": [],
+    "seo": {
+      "id": 382,
+      "metaTitle": "Aprende a cuidar tu dinero | Kullki Wasi",
+      "metaDescription": "Consejos, guías de seguridad y programas para socios y niños.",
+      "shareImage": null
+    }
+  },
+  "meta": {}
+}

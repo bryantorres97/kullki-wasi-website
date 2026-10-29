@@ -1,0 +1,136 @@
+{
+  "data": {
+    "id": 6,
+    "documentId": "tyx9hfo8qawu8fhzv2jr158n",
+    "slogan": null,
+    "createdAt": "2026-10-29T21:57:08.352Z",
+    "updatedAt": "2026-10-29T22:46:05.561Z",
+    "publishedAt": "2026-10-29T22:46:12.831Z",
+    "header": {
+      "id": 126,
+      "eyebrow": "Nosotros",
+      "title": "Responsabilidad Social",
+      "intro": "Nuestro compromiso con el medio ambiente y el desarrollo social de nuestras comunidades.",
+      "poster": {
+        "id": 39,
+        "documentId": "xn8h7xgks9ttmxqrvjmxx58t",
+        "name": "nosotros-madre-e-hija.webp",
+        "alternativeText": "Responsabilidad social",
+        "caption": null,
+        "focalPoint": null,
+        "width": 1920,
+        "height": 1280,
+        "formats": {
+          "large": {
+            "ext": ".webp",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/large_nosotros_madre_e_hija_a93f1e17d8.webp",
+            "etag": "86dc78d62c6b1a42bfc00a5878eec207",
+            "hash": "large_nosotros_madre_e_hija_a93f1e17d8",
+            "mime": "image/webp",
+            "name": "large_nosotros-madre-e-hija.webp",
+            "path": null,
+            "size": 34.82,
+            "width": 1000,
+            "height": 667,
+            "sizeInBytes": 34822
+          },
+          "small": {
+            "ext": ".webp",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/small_nosotros_madre_e_hija_a93f1e17d8.webp",
+            "etag": "cf4a75f8acde1ad9138fae2c961b426a",
+            "hash": "small_nosotros_madre_e_hija_a93f1e17d8",
+            "mime": "image/webp",
+            "name": "small_nosotros-madre-e-hija.webp",
+            "path": null,
+            "size": 13.15,
+            "width": 500,
+            "height": 333,
+            "sizeInBytes": 13150
+          },
+          "medium": {
+            "ext": ".webp",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/medium_nosotros_madre_e_hija_a93f1e17d8.webp",
+            "etag": "a6397347bc074200635acc2ce6b18367",
+            "hash": "medium_nosotros_madre_e_hija_a93f1e17d8",
+            "mime": "image/webp",
+            "name": "medium_nosotros-madre-e-hija.webp",
+            "path": null,
+            "size": 23.08,
+            "width": 750,
+            "height": 500,
+            "sizeInBytes": 23080
+          },
+          "thumbnail": {
+            "ext": ".webp",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/thumbnail_nosotros_madre_e_hija_a93f1e17d8.webp",
+            "etag": "f476aa7f381a388768e605378d32ab94",
+            "hash": "thumbnail_nosotros_madre_e_hija_a93f1e17d8",
+            "mime": "image/webp",
+            "name": "thumbnail_nosotros-madre-e-hija.webp",
+            "path": null,
+            "size": 4.8,
+            "width": 234,
+            "height": 156,
+            "sizeInBytes": 4804
+          }
+        },
+        "hash": "nosotros_madre_e_hija_a93f1e17d8",
+        "ext": ".webp",
+        "mime": "image/webp",
+        "size": 96.71,
+        "url": "https://d165cofwb4sfkk.cloudfront.net/nosotros_madre_e_hija_a93f1e17d8.webp",
+        "previewUrl": null,
+        "provider": "@strapi/provider-upload-aws-s3",
+        "provider_metadata": null,
+        "createdAt": "2026-10-29T21:57:05.038Z",
+        "updatedAt": "2026-10-29T21:57:05.038Z",
+        "publishedAt": "2026-10-29T21:57:05.038Z"
+      },
+      "links": []
+    },
+    "social": {
+      "id": 19,
+      "title": "Compromiso Social",
+      "body": null,
+      "video": null,
+      "gallery": []
+    },
+    "environmental": {
+      "id": 20,
+      "title": "Responsabilidad Ambiental",
+      "body": null,
+      "video": null,
+      "gallery": []
+    },
+    "programs": [
+      {
+        "id": 308,
+        "title": "Cuidado Ambiental",
+        "description": "Promovemos prácticas sostenibles, reforestación y conciencia ecológica en las comunidades donde operamos.",
+        "icon": "tree-pine",
+        "media": null
+      },
+      {
+        "id": 309,
+        "title": "Desarrollo Comunitario",
+        "description": "Invertimos en educación, salud y emprendimiento para fortalecer el tejido social de nuestras comunidades indígenas y rurales.",
+        "icon": "handshake",
+        "media": null
+      },
+      {
+        "id": 310,
+        "title": "Inclusión Financiera",
+        "description": "Acercamos servicios financieros accesibles a sectores tradicionalmente excluidos, impulsando la equidad económica.",
+        "icon": "heart",
+        "media": null
+      }
+    ],
+    "seo": {
+      "id": 366,
+      "metaTitle": "Responsabilidad social | Kullki Wasi",
+      "metaDescription": "Nuestro compromiso con las comunidades y el ambiente.",
+      "shareImage": null
+    }
+  },
+  "meta": {}
+}
