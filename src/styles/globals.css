@@ -1,8 +1,242 @@
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./patterns.css";
+@plugin "@tailwindcss/typography";
 
-/* Tokens, fuentes y patrones se definen en la fase 1 (tokens.css, patterns.css). */
+/*
+ * Mapeo de tokens a Tailwind. Las clases del sitio usan estos nombres (`bg-brand-600`,
+ * `text-accent-500`, `text-ink`…); nunca un color literal.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-white: var(--kw-white);
+  --color-transparent: transparent;
+  --color-current: currentColor;
 
-body {
-  background: #ffffff;
-  color: #171717;
+  --color-brand-50: var(--kw-green-50);
+  --color-brand-100: var(--kw-green-100);
+  --color-brand-300: var(--kw-green-300);
+  --color-brand-500: var(--kw-green-500);
+  --color-brand-600: var(--kw-green-600);
+  --color-brand-700: var(--kw-green-700);
+  --color-brand-900: var(--kw-green-900);
+
+  --color-accent-300: var(--kw-yellow-300);
+  --color-accent-500: var(--kw-yellow-500);
+  --color-accent-600: var(--kw-yellow-600);
+
+  --color-ink: var(--kw-ink);
+  --color-ink-muted: var(--kw-ink-muted);
+  --color-surface-50: var(--kw-stone-50);
+  --color-surface-100: var(--kw-stone-100);
+  --color-surface-200: var(--kw-stone-200);
+  --color-surface-300: var(--kw-stone-300);
+  --color-surface-400: var(--kw-stone-400);
+
+  --color-danger: var(--kw-danger);
+  --color-danger-50: var(--kw-danger-50);
+  --color-info: var(--kw-info);
+  --color-info-50: var(--kw-info-50);
+  --color-success: var(--kw-success);
+
+  --font-display: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: var(--kw-shadow-card);
+  --shadow-seal: var(--kw-shadow-seal);
+  --shadow-focus: var(--kw-focus-ring);
+}
+
+@theme {
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Escala tipográfica fluida */
+  --text-display-xl: clamp(2.75rem, 2rem + 3.5vw, 5rem);
+  --text-display-xl--line-height: 1.02;
+  --text-display-xl--letter-spacing: -0.02em;
+  --text-display-lg: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+  --text-display-lg--line-height: 1.08;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-md: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+  --text-display-md--line-height: 1.15;
+  --text-display-md--letter-spacing: -0.01em;
+  --text-display-sm: 1.5rem;
+  --text-display-sm--line-height: 1.25;
+  --text-figure: clamp(3rem, 2rem + 5vw, 7rem);
+  --text-figure--line-height: 0.95;
+  --text-figure--letter-spacing: -0.03em;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.6;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.45;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Entradas de overlays (Radix expone data-state=open/closed). Solo transform/opacity. */
+  --animate-fade-in: kw-fade-in 200ms var(--ease-out-soft);
+  --animate-fade-out: kw-fade-out 150ms ease-in;
+  --animate-pop-in: kw-pop-in 200ms var(--ease-out-soft);
+  --animate-pop-out: kw-pop-out 150ms ease-in;
+  --animate-slide-in-right: kw-slide-in-right 300ms var(--ease-out-soft);
+  --animate-slide-out-right: kw-slide-out-right 200ms ease-in;
+  --animate-slide-in-bottom: kw-slide-in-bottom 300ms var(--ease-out-soft);
+  --animate-slide-out-bottom: kw-slide-out-bottom 200ms ease-in;
+  --animate-accordion-down: kw-accordion-down 250ms var(--ease-out-soft);
+  --animate-accordion-up: kw-accordion-up 200ms ease-in;
+
+  @keyframes kw-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes kw-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes kw-pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.98);
+    }
+  }
+  @keyframes kw-pop-out {
+    to {
+      opacity: 0;
+      transform: translateY(4px) scale(0.98);
+    }
+  }
+  @keyframes kw-slide-in-right {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes kw-slide-out-right {
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes kw-slide-in-bottom {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes kw-slide-out-bottom {
+    to {
+      transform: translateY(100%);
+    }
+  }
+  /* El acordeón anima la altura que Radix mide; es la única excepción a «no animar height». */
+  @keyframes kw-accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes kw-accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+/* Contenedor y ritmo de sección */
+@utility shell {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility section-y {
+  padding-block: 4rem;
+  @media (width >= 64rem) {
+    padding-block: 6rem;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility focus-ring {
+  outline: none;
+  box-shadow: var(--kw-focus-ring);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--kw-white);
+    color: var(--kw-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--kw-green-600);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--kw-yellow-300);
+    color: var(--kw-ink);
+  }
+}
+
+/*
+ * Red global para quien pide menos movimiento. Además, `Reveal` y `CountUp` consultan la
+ * preferencia y renderizan directamente su estado final.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Reveal (motion) escribe opacity/transform en línea: se fija el estado final. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

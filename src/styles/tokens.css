@@ -1,0 +1,51 @@
+/*
+ * Tokens de marca «Casa abierta». ÚNICO archivo con valores de color del sitio.
+ *
+ * Todos los valores están dentro del gamut sRGB (verificado por `src/styles/tokens.test.ts`,
+ * que también exige los pares de contraste). Los del plan original recortaban en verdes
+ * y amarillos saturados; se bajó la croma al máximo que cabe en sRGB.
+ *
+ * Reglas de uso:
+ *   - Texto/botón sobre verde: `green-600` o más oscuro (blanco 4.95:1). `green-500` solo para
+ *     superficies de marca, iconos y texto ≥ 24px (blanco 3.13:1).
+ *   - Las cifras financieras van en `yellow-500` sobre `green-900`/`green-700`, o en píldora
+ *     amarilla con texto `ink`. Nunca en gris.
+ *   - Únicos degradados permitidos: green-500 → green-700 y yellow-300 → yellow-600.
+ */
+
+:root {
+  /* Marca */
+  --kw-green-50: oklch(0.97 0.03 150);
+  --kw-green-100: oklch(0.93 0.07 150);
+  --kw-green-300: oklch(0.8 0.15 150);
+  --kw-green-500: oklch(0.64 0.17 150); /* ≈ #17A750 — verde del logo */
+  --kw-green-600: oklch(0.53 0.14 150); /* acción: botones, enlaces */
+  --kw-green-700: oklch(0.46 0.12 150); /* bandas, hover */
+  --kw-green-900: oklch(0.3 0.08 150); /* footer, overlay de hero */
+
+  --kw-yellow-300: oklch(0.94 0.12 100);
+  --kw-yellow-500: oklch(0.88 0.18 95); /* ≈ #FDD506 — cifras */
+  --kw-yellow-600: oklch(0.8 0.16 85); /* hover / borde */
+
+  /* Neutros cálidos */
+  --kw-white: oklch(1 0 0);
+  --kw-ink: oklch(0.22 0.01 150);
+  --kw-ink-muted: oklch(0.45 0.01 150);
+  --kw-stone-50: oklch(0.985 0.003 120);
+  --kw-stone-100: oklch(0.96 0.005 120);
+  --kw-stone-200: oklch(0.91 0.008 120);
+  --kw-stone-300: oklch(0.84 0.01 120);
+  --kw-stone-400: oklch(0.6 0.012 120); /* bordes de campos (≥ 3:1) */
+
+  /* Semánticos */
+  --kw-danger: oklch(0.55 0.2 27);
+  --kw-danger-50: oklch(0.97 0.014 27);
+  --kw-info: oklch(0.52 0.1 240);
+  --kw-info-50: oklch(0.97 0.015 240);
+  --kw-success: var(--kw-green-600);
+
+  /* Sombras: solo dos */
+  --kw-shadow-card: 0 1px 2px oklch(0 0 0 / 0.04), 0 12px 32px -12px oklch(0.3 0.08 150 / 0.25);
+  --kw-shadow-seal: 4px 4px 0 var(--kw-green-700);
+  --kw-focus-ring: 0 0 0 3px var(--kw-white), 0 0 0 5px var(--kw-green-600);
+}

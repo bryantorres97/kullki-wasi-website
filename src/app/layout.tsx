@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { jost, manrope } from "@/styles/fonts";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
@@ -11,7 +12,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-EC" className="h-full antialiased">
+    <html lang="es-EC" className={`${jost.variable} ${manrope.variable} h-full antialiased`}>
+      <head>
+        {/* Sin JS, las entradas de Reveal no deben quedarse invisibles. */}
+        <noscript>
+          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
+      </head>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
