@@ -1,12 +1,113 @@
+import type { Metadata } from "next";
+import { kullkiOnlineLink } from "@/components/layout/header";
+import { CtaBand } from "@/components/sections/cta-band";
+import { AgencyTeaser } from "@/components/sections/home/agency-teaser";
+import { CampaignDialog } from "@/components/sections/home/campaign-dialog";
+import { DigitalBanking } from "@/components/sections/home/digital-banking";
+import { HeroSlider } from "@/components/sections/home/hero-slider";
+import { LatestNews } from "@/components/sections/home/latest-news";
+import { ProductHighlights } from "@/components/sections/home/product-highlights";
+import { PromoSpotlight } from "@/components/sections/home/promo-spotlight";
+import { QuickActions } from "@/components/sections/home/quick-actions";
+import { RadioPlayer } from "@/components/sections/home/radio-player";
+import { RateTeaser } from "@/components/sections/home/rate-teaser";
+import { RegulatoryStrip } from "@/components/sections/home/regulatory-strip";
+import { TrustStats } from "@/components/sections/home/trust-stats";
+import { AGENCIES_FALLBACK, LEGAL_NAME } from "@/config/institution";
+import { cachedNow, cachedYearsOfService } from "@/lib/clock";
+import { isBranch, trustFigures } from "@/lib/home";
+import { ORGANIZATION, pageMetadata } from "@/lib/seo/metadata";
+import { withFallback } from "@/lib/strapi/fallback";
+import { isPromoActive, mapHomePage } from "@/mappers/home.mapper";
+import { mapSiteSettings } from "@/mappers/site.mapper";
+import { getAgencies } from "@/services/agency.service";
 import { getHomePage } from "@/services/home.service";
+import { getLatestNews } from "@/services/news.service";
+import { getRatesConfig } from "@/services/rates.service";
+import { getSiteSettings } from "@/services/site.service";
+import { getOnlineBankingPage } from "@/services/support.service";
+import type { RatesResult } from "@/types/domain/rates";
 
-// TEMPORAL (fase 3.a): comprueba que `getHomePage` se prerenderiza con "use cache".
-// La portada real llega en la fase 5.
-export default async function Home() {
-  const home = await getHomePage();
+/** Portada vacía: sin CMS se ven las secciones que no dependen de él (cifras, regulación…). */
+const EMPTY_HOME = mapHomePage({ id: 0, documentId: "" });
+const RATES_UNAVAILABLE: RatesResult = { available: false, reason: "CMS no disponible" };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const home = await withFallback(getHomePage, EMPTY_HOME, "home-page");
+  return pageMetadata({
+    title: {
+      absolute: home.seo.title
+        ? `${home.seo.title} | ${ORGANIZATION.shortName}`
+        : `${ORGANIZATION.shortName} | Cooperativa de Ahorro y Crédito en Tungurahua`,
+    },
+    description: home.seo.description ?? ORGANIZATION.description,
+    path: "/",
+    image: home.seo.image?.src,
+  });
+}
+
+export default async function HomePage() {
+  const [home, settings, rates, online, news, agencies, years, now] = await Promise.all([
+    withFallback(getHomePage, EMPTY_HOME, "home-page"),
+    withFallback(getSiteSettings, mapSiteSettings({ id: 0, documentId: "" }), "site-settings"),
+    withFallback(getRatesConfig, RATES_UNAVAILABLE, "tasas"),
+    withFallback(getOnlineBankingPage, null, "online-banking-page"),
+    withFallback(() => getLatestNews(3), [], "noticias"),
+    withFallback(getAgencies, [], "agencias"),
+    cachedYearsOfService(),
+    cachedNow(),
+  ]);
+
+  const kullkiOnline = kullkiOnlineLink(settings.kullkiOnlineUrl);
+  const branches = agencies.filter(isBranch);
+  const promo = home.promo && isPromoActive(home.promo, new Date(now)) ? home.promo : undefined;
+
   return (
-    <main className="flex-1 p-8">
-      <pre className="text-xs whitespace-pre-wrap">{JSON.stringify(home, null, 2)}</pre>
-    </main>
+    <>
+      <h1 className="sr-only">{LEGAL_NAME}</h1>
+
+      {home.slides.length ? (
+        <HeroSlider slides={home.slides} intervalMs={home.slideIntervalMs} />
+      ) : (
+        <div aria-hidden className="h-24 bg-brand-900" />
+      )}
+      <QuickActions kullkiOnline={kullkiOnline} />
+
+      <ProductHighlights products={home.products} />
+
+      <TrustStats
+        figures={trustFigures({
+          years,
+          agencies: branches.length || AGENCIES_FALLBACK,
+          stats: home.stats,
+        })}
+      />
+
+      {promo ? <PromoSpotlight promo={promo} /> : null}
+
+      <RateTeaser rates={rates} />
+
+      <DigitalBanking
+        features={online?.features ?? []}
+        screen={online?.appScreens[0]}
+        kullkiOnline={kullkiOnline}
+        appStoreUrl={settings.appStoreUrl}
+        playStoreUrl={settings.playStoreUrl}
+      />
+
+      <LatestNews items={news} />
+
+      {home.showRadio && settings.radioStreamUrl ? (
+        <RadioPlayer streamUrl={settings.radioStreamUrl} />
+      ) : null}
+
+      <AgencyTeaser agencies={agencies} />
+
+      <RegulatoryStrip coverage={settings.cosedeCoverage} />
+
+      {home.ctaBand ? <CtaBand band={home.ctaBand} /> : null}
+
+      {home.popup ? <CampaignDialog popup={home.popup} /> : null}
+    </>
   );
 }

@@ -88,6 +88,7 @@
   --animate-slide-out-bottom: kw-slide-out-bottom 200ms ease-in;
   --animate-accordion-down: kw-accordion-down 250ms var(--ease-out-soft);
   --animate-accordion-up: kw-accordion-up 200ms ease-in;
+  --animate-equalizer: kw-equalizer 900ms ease-in-out infinite alternate;
 
   @keyframes kw-fade-in {
     from {
@@ -131,6 +132,14 @@
       transform: translateY(100%);
     }
   }
+  @keyframes kw-equalizer {
+    from {
+      transform: scaleY(0.25);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
   /* El acordeón anima la altura que Radix mide; es la única excepción a «no animar height». */
   @keyframes kw-accordion-down {
     from {
@@ -147,6 +156,16 @@
     to {
       height: 0;
     }
+  }
+}
+
+/* Barra de progreso del carrusel de la portada (se pausa con animation-play-state). */
+@keyframes kw-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 

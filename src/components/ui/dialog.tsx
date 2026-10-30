@@ -60,7 +60,8 @@ function PanelHeader({ title, description, hideTitle }: PanelHeaderProps) {
           </DialogPrimitive.Description>
         ) : null}
       </div>
-      <CloseButton className="-mt-1 -mr-2" />
+      {/* Sin título visible el botón flota sobre el contenido (p. ej. una imagen): fondo propio. */}
+      <CloseButton className={hideTitle ? "bg-white/90 shadow-card" : "-mt-1 -mr-2"} />
     </div>
   );
 }
