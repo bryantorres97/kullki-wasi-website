@@ -1,4 +1,5 @@
 import type { Agency } from "@/types/domain/agency";
+import type { Product } from "@/types/domain/product";
 import { absoluteUrl, ORGANIZATION } from "./metadata";
 
 /**
@@ -108,5 +109,39 @@ export function breadcrumbSchema(crumbs: Crumb[]) {
       name: crumb.name,
       item: absoluteUrl(crumb.path),
     })),
+  };
+}
+
+const PRODUCT_TYPE = {
+  credit: "LoanOrCredit",
+  savings: "BankAccount",
+  investment: "InvestmentOrDeposit",
+} as const;
+
+/**
+ * Ficha de producto. `interestRate` solo cuando el CMS publica la tasa: nunca se deduce de
+ * la cifra de marketing (`figure`), que puede ser un monto o un texto.
+ */
+export function financialProductSchema(product: Product) {
+  const rate = product.creditTerms?.annualRate ?? product.savingsTerms?.annualRate;
+  return {
+    "@context": "https://schema.org",
+    "@type": PRODUCT_TYPE[product.kind],
+    name: product.name,
+    description: product.seo.description ?? product.summary ?? product.tagline,
+    url: absoluteUrl(product.href),
+    provider: { "@id": `${absoluteUrl("/")}#organization` },
+    areaServed: { "@type": "Country", name: "Ecuador" },
+    ...(rate !== undefined ? { interestRate: rate } : {}),
+    ...(product.creditTerms
+      ? {
+          amount: {
+            "@type": "MonetaryAmount",
+            currency: "USD",
+            minValue: product.creditTerms.minAmount,
+            maxValue: product.creditTerms.maxAmount,
+          },
+        }
+      : {}),
   };
 }

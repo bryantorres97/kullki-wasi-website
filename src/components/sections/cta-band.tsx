@@ -31,7 +31,7 @@ export function CtaBand({ band }: { band: CtaBandData }) {
                 : "outline-light";
             return (
               <Button
-                key={link.href}
+                key={`${link.href}-${link.label}`}
                 asChild
                 size="lg"
                 variant={variant}

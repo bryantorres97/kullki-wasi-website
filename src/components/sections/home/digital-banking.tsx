@@ -95,7 +95,7 @@ export function DigitalBanking({
   );
 }
 
-function PhoneMockup({ screen }: { screen?: CmsImage }) {
+export function PhoneMockup({ screen }: { screen?: CmsImage }) {
   return (
     <div aria-hidden className="relative w-64 sm:w-72">
       {/* Halo amarillo detrás del teléfono: eco del sello de cifras. */}

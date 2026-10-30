@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Eyebrow } from "@/components/brand/eyebrow";
 import { MountainLines } from "@/components/brand/mountain-lines";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -24,6 +25,8 @@ export interface PageHeaderProps {
   variant?: "poster" | "plain";
   /** Foto local si el editor no subió una (fotografía provisional de `config/photos`). */
   fallbackPoster?: { src: StaticImageData; alt: string };
+  /** Columna derecha en escritorio (sello de tasa, cifras); debajo del texto en móvil. */
+  aside?: ReactNode;
 }
 
 const HOME: Crumb = { name: "Inicio", path: "/" };
@@ -32,7 +35,7 @@ const HOME: Crumb = { name: "Inicio", path: "/" };
  * Cabecera de todas las páginas internas, alimentada por `shared.page-header`. Emite el
  * JSON-LD `BreadcrumbList` con los mismos datos que la miga visible.
  */
-export function PageHeader({ header, crumbs, variant, fallbackPoster }: PageHeaderProps) {
+export function PageHeader({ header, crumbs, variant, fallbackPoster, aside }: PageHeaderProps) {
   const poster = header.poster ?? fallbackPoster;
   const mode = variant ?? (poster ? "poster" : "plain");
   const trail = [HOME, ...crumbs];
@@ -58,18 +61,28 @@ export function PageHeader({ header, crumbs, variant, fallbackPoster }: PageHead
 
       <div className="shell flex flex-col gap-6">
         <Breadcrumbs items={trail} tone={dark ? "dark" : "light"} />
-        <div className="flex max-w-3xl flex-col gap-4">
-          {header.eyebrow ? (
-            <Eyebrow tone={dark ? "light" : "brand"}>{header.eyebrow}</Eyebrow>
-          ) : null}
-          <h1 className="text-display-lg">{header.title}</h1>
-          {header.intro ? (
-            <p className={cn("text-body-lg", dark ? "text-white/90" : "text-ink-muted")}>
-              {header.intro}
-            </p>
-          ) : null}
+        <div
+          className={cn(
+            "flex flex-col gap-6",
+            aside && "lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16",
+          )}
+        >
+          <div className="flex flex-col gap-6">
+            <div className="flex max-w-3xl flex-col gap-4">
+              {header.eyebrow ? (
+                <Eyebrow tone={dark ? "light" : "brand"}>{header.eyebrow}</Eyebrow>
+              ) : null}
+              <h1 className="text-display-lg">{header.title}</h1>
+              {header.intro ? (
+                <p className={cn("text-body-lg", dark ? "text-white/90" : "text-ink-muted")}>
+                  {header.intro}
+                </p>
+              ) : null}
+            </div>
+            {header.links.length ? <HeaderLinks links={header.links} dark={dark} /> : null}
+          </div>
+          {aside}
         </div>
-        {header.links.length ? <HeaderLinks links={header.links} dark={dark} /> : null}
       </div>
 
       <JsonLd data={breadcrumbSchema(trail)} />
@@ -85,7 +98,11 @@ function PosterImage({ poster }: { poster: CmsImage | { src: StaticImageData; al
       alt=""
       fill
       priority
-      sizes="100vw"
+      // Es el LCP de las páginas internas. Bajo el velo del 70 % no se nota ni la calidad 50
+      // ni que en móvil se pida algo más pequeño que la pantalla (las fotos con mucha textura
+      // —granos, tejidos— pesaban más de 200 KB a 1200 px).
+      sizes="(max-width: 768px) 60vw, 100vw"
+      quality={50}
       className="-z-20 object-cover"
     />
   );
@@ -99,7 +116,7 @@ function HeaderLinks({ links, dark }: { links: CmsLink[]; dark: boolean }) {
         const variant =
           i === 0 ? (dark ? "accent" : "primary") : dark ? "outline-light" : "outline";
         return (
-          <Button key={link.href} asChild variant={variant}>
+          <Button key={`${link.href}-${link.label}`} asChild variant={variant}>
             {link.external ? (
               <a href={link.href} target="_blank" rel="noopener noreferrer">
                 {link.label}

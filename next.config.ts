@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
+    // 50 para fotos bajo velo (cabeceras `poster`): el velo verde oculta la pérdida.
+    qualities: [50, 75],
     remotePatterns: [
       ...(media ? [media] : []),
       { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
