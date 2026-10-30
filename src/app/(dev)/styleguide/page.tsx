@@ -37,6 +37,7 @@ import { Field } from "@/components/ui/field";
 import { Popover, PopoverContent, PopoverTrigger, Tooltip } from "@/components/ui/floating";
 import { Input, Textarea } from "@/components/ui/input";
 import { Breadcrumbs, Skeleton } from "@/components/ui/misc";
+import { PageHeader, PageHeaderSkeleton } from "@/components/layout/page-header";
 import { Pill } from "@/components/ui/pill";
 import { MarkdownProse } from "@/components/ui/prose";
 import { Select } from "@/components/ui/select";
@@ -153,6 +154,7 @@ const NAV = [
   ["bandas", "Bandas"],
   ["fotografia", "Fotografía"],
   ["movimiento", "Movimiento"],
+  ["cabeceras", "Cabeceras"],
 ] as const;
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -207,7 +209,8 @@ export default function StyleguidePage() {
   const ink = linear("ink");
 
   return (
-    <main id="contenido" className="shell pb-24">
+    // El `<main id="contenido">` lo pone el layout raíz.
+    <div className="shell pb-24">
       <header className="py-12">
         <Eyebrow>Fase 1 · solo desarrollo</Eyebrow>
         <h1 className="mt-3 font-display text-display-lg font-bold">
@@ -710,6 +713,39 @@ export default function StyleguidePage() {
           ))}
         </RevealGroup>
       </Section>
-    </main>
+      <Section id="cabeceras" title="Cabeceras de página">
+        <p className="text-body text-ink-muted">
+          `PageHeader` en sus dos variantes. Emite el JSON-LD `BreadcrumbList` de su miga.
+        </p>
+        <div className="-mx-4 flex flex-col gap-8 sm:-mx-6 lg:-mx-8">
+          <PageHeader
+            header={{
+              eyebrow: "Productos",
+              title: "Créditos para crecer",
+              intro: "Financiamiento para tu negocio, tu casa y tus planes.",
+              links: [
+                {
+                  label: "Simula tu crédito",
+                  href: "/simuladores",
+                  external: false,
+                  variant: "primary",
+                },
+                { label: "Ver requisitos", href: "#", external: false, variant: "outline" },
+              ],
+            }}
+            crumbs={[
+              { name: "Productos", path: "/productos" },
+              { name: "Créditos", path: "/productos/creditos" },
+            ]}
+            fallbackPoster={PHOTOS.productoEmprendedorComedor}
+          />
+          <PageHeader
+            header={{ eyebrow: "Atención", title: "Preguntas frecuentes", links: [] }}
+            crumbs={[{ name: "Preguntas frecuentes", path: "/preguntas-frecuentes" }]}
+          />
+          <PageHeaderSkeleton />
+        </div>
+      </Section>
+    </div>
   );
 }

@@ -24,8 +24,8 @@ export const ORGANIZATION = {
   telephone: PHONES.mainE164,
   email: EMAIL,
   address: HEADQUARTERS,
-  // Provisional hasta la vectorización del logo (fase 1.d).
-  logo: "/images/kw-logo.jpg",
+  // Raster cuadrado: es lo que Google acepta con seguridad como logo de organización.
+  logo: "/brand/icon-512.png",
   social: Object.values(SOCIAL),
 } as const;
 

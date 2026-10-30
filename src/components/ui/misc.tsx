@@ -39,23 +39,44 @@ export interface Crumb {
  * Miga de pan visible. El JSON-LD `BreadcrumbList` lo añade el `PageHeader` (fase 4) con
  * `breadcrumbSchema()` de `lib/seo`, a partir de los mismos `items`.
  */
-export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: string }) {
+export function Breadcrumbs({
+  items,
+  tone = "light",
+  className,
+}: {
+  items: Crumb[];
+  /** `dark` sobre fotos o bandas verdes. */
+  tone?: "light" | "dark";
+  className?: string;
+}) {
+  const dark = tone === "dark";
   return (
     <nav aria-label="Ruta de navegación" className={className}>
-      <ol className="flex flex-wrap items-center gap-1 text-caption text-ink-muted">
+      <ol
+        className={cn(
+          "flex flex-wrap items-center gap-1 text-caption",
+          dark ? "text-white/85" : "text-ink-muted",
+        )}
+      >
         {items.map((item, i) => {
           const last = i === items.length - 1;
           return (
             <li key={item.path} className="flex items-center gap-1">
               {last ? (
-                <span aria-current="page" className="font-semibold text-ink">
+                <span
+                  aria-current="page"
+                  className={cn("font-semibold", dark ? "text-white" : "text-ink")}
+                >
                   {item.name}
                 </span>
               ) : (
                 <>
                   <Link
                     href={item.path}
-                    className="rounded-sm underline-offset-4 hover:text-brand-700 hover:underline"
+                    className={cn(
+                      "rounded-sm underline-offset-4 hover:underline",
+                      dark ? "hover:text-white" : "hover:text-brand-700",
+                    )}
                   >
                     {item.name}
                   </Link>
