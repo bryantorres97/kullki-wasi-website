@@ -259,3 +259,24 @@
     transform: none !important;
   }
 }
+
+/* Impresión (simuladores → «Imprimir / PDF»): solo el contenido principal, en A4. Cada
+   página decide qué más ocultar con `print:hidden` y qué mostrar con `hidden print:block`. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+  body > :not(#contenido) {
+    display: none !important;
+  }
+  html,
+  body {
+    background: var(--kw-white) !important;
+  }
+  * {
+    box-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

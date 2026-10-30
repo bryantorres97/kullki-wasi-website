@@ -68,5 +68,6 @@ export const RATES_FIXTURE: RatesConfig = {
       [3.0, 6.25, 6.5, 6.75, 6.75, 7.0, 7.25],
     ],
     irf: { rate: 0.03, exemptFromDays: 180 },
+    maxDays: 720,
   },
 };

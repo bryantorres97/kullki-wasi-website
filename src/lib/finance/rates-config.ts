@@ -52,6 +52,8 @@ export interface InvestmentBands {
 export interface InvestmentSettings extends InvestmentBands {
   /** Impuesto a la Renta Financiero sobre intereses, exento desde `exemptFromDays`. */
   readonly irf: { readonly rate: number; readonly exemptFromDays: number };
+  /** Plazo máximo en días que acepta la cooperativa (tope del deslizador). Opcional en el CMS. */
+  readonly maxDays?: number;
 }
 
 export interface RatesConfig {

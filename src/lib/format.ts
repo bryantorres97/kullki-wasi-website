@@ -37,3 +37,12 @@ export const formatMonths = (n: number) => `${n} ${n === 1 ? "mes" : "meses"}`;
 
 /** ISO `YYYY-MM-DD` → «1 de enero de 2026». */
 export const formatDate = (iso: string) => date.format(new Date(iso));
+
+const localDate = new Intl.DateTimeFormat("es-EC", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+/** Fecha del navegador en su zona horaria («30 de octubre de 2026»). */
+export const formatLocalDate = (d: Date) => localDate.format(d);

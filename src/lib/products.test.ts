@@ -145,7 +145,13 @@ describe("splitBulletList", () => {
  * de productos ni en sus componentes. Todas las cifras salen de Strapi.
  */
 describe("sin cifras literales en productos", () => {
-  const roots = ["src/app/productos", "src/components/sections/products"];
+  const roots = [
+    "src/app/productos",
+    "src/components/sections/products",
+    // Fase 7: el simulador tampoco escribe tasas ni montos.
+    "src/app/simuladores",
+    "src/components/simulators",
+  ];
   const walk = (dir: string): string[] =>
     readdirSync(dir).flatMap((name) => {
       const path = join(dir, name);
@@ -166,6 +172,8 @@ describe("sin cifras literales en productos", () => {
       .filter((line) => !/^\s*(\/\/|\*|\/\*)/.test(line))
       // Clases de Tailwind con porcentajes o px (`w-[85%]`) no son cifras para el socio.
       .map((line) => line.replace(/className=("[^"]*"|\{[^}]*\})/g, ""))
+      // Márgenes de IntersectionObserver (`rootMargin: "0px 0px -40% 0px"`), tampoco.
+      .map((line) => line.replace(/rootMargin:\s*"[^"]*"/g, ""))
       .filter((line) => FIGURE.test(line));
     expect(offending).toEqual([]);
   });

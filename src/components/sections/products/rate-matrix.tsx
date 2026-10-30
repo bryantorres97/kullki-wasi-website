@@ -12,9 +12,24 @@ import { cn } from "@/lib/utils/cn";
  * Matriz capital × plazo. Al pasar el cursor o enfocar una tasa se resaltan su fila y su
  * columna y la barra superior describe la celda en palabras («USD 10.001 – 20.000 ·
  * 91 – 120 días · 6,00 %»). Cada tasa es un enlace al simulador con ese monto y plazo.
+ *
+ * Dentro del simulador (`onSelect`) las tasas son botones que eligen la celda, y `selected`
+ * la marca como la de la simulación en curso.
  */
-export function RateMatrix({ bands, caption }: { bands: InvestmentBands; caption: string }) {
-  const [active, setActive] = useState<{ row: number; col: number } | null>(null);
+export function RateMatrix({
+  bands,
+  caption,
+  selected,
+  onSelect,
+}: {
+  bands: InvestmentBands;
+  caption: string;
+  selected?: { row: number; col: number };
+  onSelect?: (cell: { row: number; col: number }) => void;
+}) {
+  const [hovered, setHovered] = useState<{ row: number; col: number } | null>(null);
+  const active = hovered ?? selected ?? null;
+  const setActive = setHovered;
   const activeCell = active ? matrixCell(bands, active.row, active.col) : undefined;
 
   return (
@@ -27,7 +42,7 @@ export function RateMatrix({ bands, caption }: { bands: InvestmentBands; caption
           <>
             <span className="tabular">{activeCell.description}</span>
             <span className="ml-auto hidden pl-4 text-accent-500 sm:inline">
-              Simular este plazo →
+              {onSelect ? "Tasa aplicada" : "Simular este plazo →"}
             </span>
           </>
         ) : (
@@ -78,19 +93,31 @@ export function RateMatrix({ bands, caption }: { bands: InvestmentBands; caption
                     )}
                   >
                     {cell ? (
-                      <Link
-                        href={cell.href}
-                        onMouseEnter={() => setActive({ row, col })}
-                        onFocus={() => setActive({ row, col })}
-                        onBlur={() => setActive(null)}
-                        aria-label={`${cell.description}. Simular este plazo`}
-                        className={cn(
-                          "block px-4 py-3 font-semibold whitespace-nowrap tabular focus-visible:focus-ring focus-visible:outline-none",
-                          isActive ? "text-white" : "text-ink hover:text-brand-700",
-                        )}
-                      >
-                        {formatRate(cell.rate)} %
-                      </Link>
+                      onSelect ? (
+                        <button
+                          type="button"
+                          onClick={() => onSelect({ row, col })}
+                          onMouseEnter={() => setActive({ row, col })}
+                          onFocus={() => setActive({ row, col })}
+                          onBlur={() => setActive(null)}
+                          aria-pressed={selected?.row === row && selected?.col === col}
+                          aria-label={cell.description}
+                          className={cellClass(isActive)}
+                        >
+                          {formatRate(cell.rate)} %
+                        </button>
+                      ) : (
+                        <Link
+                          href={cell.href}
+                          onMouseEnter={() => setActive({ row, col })}
+                          onFocus={() => setActive({ row, col })}
+                          onBlur={() => setActive(null)}
+                          aria-label={`${cell.description}. Simular este plazo`}
+                          className={cellClass(isActive)}
+                        >
+                          {formatRate(cell.rate)} %
+                        </Link>
+                      )
                     ) : (
                       <span className="block px-4 py-3 text-ink-muted">—</span>
                     )}
@@ -104,3 +131,9 @@ export function RateMatrix({ bands, caption }: { bands: InvestmentBands; caption
     </div>
   );
 }
+
+const cellClass = (isActive: boolean) =>
+  cn(
+    "block w-full px-4 py-3 text-right font-semibold whitespace-nowrap tabular focus-visible:focus-ring focus-visible:outline-none",
+    isActive ? "text-white" : "text-ink hover:text-brand-700",
+  );

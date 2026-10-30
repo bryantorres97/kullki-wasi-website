@@ -122,6 +122,7 @@ export function mapRatesConfig(rawSettings: unknown, rawProducts: unknown): Rate
       daysFrom: s.investmentDaysFrom,
       rateMatrix: s.investmentBands.map((b) => b.rates),
       irf: { rate: s.irfRate, exemptFromDays: s.irfExemptFromDays },
+      ...(s.maxInvestmentDays != null ? { maxDays: s.maxInvestmentDays } : {}),
     },
   };
   return { available: true, config };

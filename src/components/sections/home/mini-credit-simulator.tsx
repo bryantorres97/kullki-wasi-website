@@ -6,6 +6,7 @@ import { useId, useMemo, useState } from "react";
 import { Slider } from "@/components/ui/slider";
 import { simulateCredit } from "@/lib/finance/amortization";
 import type { CreditProduct, CreditSettings } from "@/lib/finance/rates-config";
+import { amountStep, defaultAmount as initialAmount } from "@/lib/simulator-params";
 
 const money = new Intl.NumberFormat("es-EC", {
   style: "currency",
@@ -20,18 +21,8 @@ const cents = new Intl.NumberFormat("es-EC", {
 
 export const months = (n: number) => `${n} ${n === 1 ? "mes" : "meses"}`;
 
-/** Paso del deslizador de monto según la amplitud del rango (100, 500 o 1.000). */
-export function amountStep(product: Pick<CreditProduct, "minAmount" | "maxAmount">): number {
-  const span = product.maxAmount - product.minAmount;
-  return span > 50_000 ? 1_000 : span > 10_000 ? 500 : 100;
-}
-
-/** Punto de partida razonable: un tercio del rango, redondeado al paso. */
-export function initialAmount(product: Pick<CreditProduct, "minAmount" | "maxAmount">): number {
-  const step = amountStep(product);
-  const raw = product.minAmount + (product.maxAmount - product.minAmount) / 3;
-  return Math.min(product.maxAmount, Math.max(product.minAmount, Math.round(raw / step) * step));
-}
+// Mismos pasos y monto inicial que el simulador completo.
+export { amountStep, defaultAmount as initialAmount } from "@/lib/simulator-params";
 
 /** Enlace al simulador completo con los valores elegidos. */
 export function simulatorHref(product: CreditProduct, amount: number, term: number): string {
