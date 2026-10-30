@@ -95,8 +95,12 @@ describe("organizationSchema", () => {
 describe("branchesSchema", () => {
   const agencia = (extra: Partial<Agency> = {}): Agency => ({
     id: "a1",
+    slug: "matriz-ambato",
     name: "Matriz Ambato",
+    type: "matriz",
+    region: "Tungurahua",
     address: "Av. 12 de Noviembre y Montalvo",
+    services: [],
     ...extra,
   });
 

@@ -1,60 +1,87 @@
 import { describe, it, expect } from "vitest";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { extractSecret, KNOWN_MODELS, mismatchHint, planFor, secretMatches } from "./revalidation";
 
-describe("planFor · mapa de modelo a etiqueta de caché", () => {
-  it("traduce los single types a su etiqueta", () => {
-    expect(planFor("inicio")).toEqual({ tags: ["home"], unmapped: false });
-    expect(planFor("gobernanza")).toEqual({ tags: ["government"], unmapped: false });
-    expect(planFor("institucion")).toEqual({ tags: ["about"], unmapped: false });
+const CMS_API = join(process.cwd(), "..", "kullki-wasi-cms", "src", "api");
+const SERVICES = join(process.cwd(), "src", "services");
+
+describe("planFor · del webhook a las etiquetas de caché", () => {
+  it("un single type invalida su etiqueta", () => {
+    expect(planFor({ event: "entry.publish", model: "home-page" })).toEqual({
+      tags: ["home-page"],
+      unmapped: false,
+    });
+    expect(planFor({ event: "entry.update", model: "simulator-settings" }).tags).toEqual([
+      "simulator-settings",
+    ]);
   });
 
-  it("una página de producto invalida su variante y la etiqueta general", () => {
-    expect(planFor("credito").tags).toEqual(["products", "products:credito"]);
-    expect(planFor("ahorro").tags).toEqual(["products", "products:ahorro"]);
-    expect(planFor("inversion").tags).toEqual(["products", "products:inversion"]);
+  it("una entrada de colección invalida la colección y su slug", () => {
+    expect(planFor({ model: "news-article", entry: { slug: "feria-2026" } }).tags).toEqual([
+      "news",
+      "news:feria-2026",
+    ]);
+    expect(planFor({ model: "product", entry: { slug: "consumo" } }).tags).toEqual([
+      "products",
+      "product:consumo",
+    ]);
+    // Sin slug (o con uno que no es texto), solo la colección.
+    expect(planFor({ model: "product", entry: { slug: 42 } }).tags).toEqual(["products"]);
   });
 
-  it("todo lo relativo a documentos refresca la categoría que los contiene", () => {
-    // `document-period` y `legal-document` son componentes, no content types: sus
-    // ediciones llegan como evento de la categoría. Se mapean igual porque apuntan a la
-    // misma etiqueta y así el mapa no depende de esa distinción.
-    for (const model of ["document-category", "document-period", "legal-document"]) {
-      expect(planFor(model).tags).toEqual(["document-categories"]);
+  it("editar una agencia refresca también las ofertas, que muestran su nombre", () => {
+    expect(planFor({ model: "agency" }).tags).toEqual(["agencies", "jobs"]);
+  });
+
+  it("un media editado invalida todo el contenido: puede estar en cualquier página", () => {
+    const { tags, unmapped } = planFor({ event: "media.update" });
+    expect(unmapped).toBe(false);
+    expect(tags).toEqual(
+      expect.arrayContaining(["home-page", "products", "news", "site-settings"]),
+    );
+  });
+
+  it("los formularios entrantes se reconocen y no invalidan nada", () => {
+    for (const model of ["contact-message", "complaint", "job-application"]) {
+      expect(planFor({ event: "entry.update", model })).toEqual({ tags: [], unmapped: false });
     }
   });
 
   it("marca como no mapeado un modelo desconocido, sin lanzar", () => {
-    expect(planFor("content-type-que-nadie-conecto")).toEqual({ tags: [], unmapped: true });
-    expect(planFor(undefined)).toEqual({ tags: [], unmapped: true });
+    expect(planFor({ model: "content-type-que-nadie-conecto" })).toEqual({
+      tags: [],
+      unmapped: true,
+    });
+    expect(planFor({})).toEqual({ tags: [], unmapped: true });
     expect(planFor(null)).toEqual({ tags: [], unmapped: true });
-    expect(planFor("")).toEqual({ tags: [], unmapped: true });
   });
 
   it("no devuelve el array interno, para que nadie lo mute por accidente", () => {
-    const primero = planFor("credito").tags;
-    primero.push("etiqueta-intrusa");
-    expect(planFor("credito").tags).toEqual(["products", "products:credito"]);
+    planFor({ model: "home-page" }).tags.push("etiqueta-intrusa");
+    expect(planFor({ model: "home-page" }).tags).toEqual(["home-page"]);
   });
 
-  it("cubre los modelos que el sitio consulta de verdad", () => {
-    // Si se añade un servicio con una etiqueta nueva, este test recuerda mapear su modelo.
-    expect(KNOWN_MODELS).toEqual(
-      expect.arrayContaining([
-        "inicio",
-        "contact",
-        "institucion",
-        "gobernanza",
-        "servicio",
-        "responsabilidad-social",
-        "oferta-laboral",
-        "ahorro",
-        "credito",
-        "inversion",
-        "agency",
-        "job-offer",
-        "document-category",
-      ]),
-    );
+  it.skipIf(!existsSync(CMS_API))("cada content type del CMS está mapeado o ignorado", () => {
+    const models = readdirSync(CMS_API).flatMap((api) => {
+      const dir = join(CMS_API, api, "content-types");
+      return readdirSync(dir).map(
+        (ct) =>
+          JSON.parse(readFileSync(join(dir, ct, "schema.json"), "utf8")).info
+            .singularName as string,
+      );
+    });
+    expect(models.filter((m) => !KNOWN_MODELS.includes(m))).toEqual([]);
+  });
+
+  it("cada etiqueta literal de los services la invalida algún modelo", () => {
+    const all = new Set(planFor({ event: "media.update" }).tags);
+    const literal = readdirSync(SERVICES)
+      .filter((f) => f.endsWith(".service.ts"))
+      .flatMap((f) => [...readFileSync(join(SERVICES, f), "utf8").matchAll(/cacheTag\(([^)]*)\)/g)])
+      .flatMap((m) => [...m[1]!.matchAll(/"([^"]+)"/g)].map((t) => t[1]!));
+    expect(literal.length).toBeGreaterThan(10);
+    expect(literal.filter((t) => !all.has(t))).toEqual([]);
   });
 });
 

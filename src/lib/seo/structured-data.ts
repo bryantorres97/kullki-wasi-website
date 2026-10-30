@@ -55,6 +55,7 @@ export function branchesSchema(agencies: Agency[]) {
       address: {
         "@type": "PostalAddress",
         streetAddress: agency.address,
+        ...(agency.city ? { addressLocality: agency.city } : {}),
         addressRegion: agency.region,
         addressCountry: "EC",
       },
@@ -69,7 +70,7 @@ export function branchesSchema(agencies: Agency[]) {
             },
           }
         : {}),
-      ...(agency.googleMapsUrl ? { hasMap: agency.googleMapsUrl } : {}),
+      ...(agency.mapsHref ? { hasMap: agency.mapsHref } : {}),
     }));
 
   if (branches.length === 0) return null;

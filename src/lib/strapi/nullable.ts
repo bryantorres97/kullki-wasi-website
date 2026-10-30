@@ -21,9 +21,17 @@ export const list = <T>(value: T[] | null | undefined): T[] => value ?? [];
 export const num = (value: number | null | undefined, fallback: number): number =>
   typeof value === "number" && Number.isFinite(value) ? value : fallback;
 
-/** Coordenada geográfica que Strapi entrega como texto. */
-export const coord = (value: string | null | undefined): number | undefined => {
+/**
+ * Coordenada geográfica. Strapi la entrega como `float`, pero la estructura heredada la
+ * guardaba como texto y un editor puede pegarla así; se aceptan ambas. Con coma decimal
+ * ("-1,2417") también, que es como la escribe cualquiera con teclado en español.
+ */
+export const coord = (
+  value: string | number | null | undefined,
+  limit = 180,
+): number | undefined => {
   if (value == null) return undefined;
-  const parsed = Number.parseFloat(value);
-  return Number.isFinite(parsed) ? parsed : undefined;
+  const parsed =
+    typeof value === "number" ? value : Number.parseFloat(value.trim().replace(",", "."));
+  return Number.isFinite(parsed) && Math.abs(parsed) <= limit ? parsed : undefined;
 };

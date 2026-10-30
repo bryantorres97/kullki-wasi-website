@@ -23,6 +23,10 @@ export default defineConfig({
           name: "unit",
           environment: "node",
           include: ["src/**/*.test.ts"],
+          alias: {
+            "next/cache": fileURLToPath(new URL("./src/test/next-cache.stub.ts", import.meta.url)),
+            "server-only": fileURLToPath(new URL("./src/test/server-only.stub.ts", import.meta.url)),
+          },
         },
       },
       {

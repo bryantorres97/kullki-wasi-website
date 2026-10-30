@@ -9,40 +9,69 @@ import { createHash, timingSafeEqual } from "node:crypto";
 /**
  * Qué etiquetas de caché invalida cada content type de Strapi.
  *
- * Las claves son los `model` que Strapi envía en el webhook (el API ID singular). Los
- * valores son las etiquetas que los servicios pasan a `getStrapiData`, así que este mapa
- * es el contrato entre el CMS y la caché del sitio.
- *
- * Sobre los documentos: `document-period` y `legal-document` son COMPONENTES dentro de
- * `document-category`, no content types —no tienen `documentId`—, así que Strapi no emite
- * webhook propio para ellos: editarlos llega como un evento de la categoría que los
- * contiene. Se mapean igualmente por si algún día se promueven a content type, y porque
- * apuntan a la misma etiqueta de todos modos.
+ * Las claves son el `model` que envía el webhook (el `singularName` del content type; para
+ * las noticias es `news-article`, no `news`). Los valores son las etiquetas que declaran
+ * los services con `cacheTag`, así que este mapa es el contrato entre el CMS y la caché.
+ * `revalidation.test.ts` comprueba que cada content type del CMS esté aquí o en `IGNORED`.
  */
 const TAGS_BY_MODEL: Record<string, readonly string[]> = {
-  // Single types
-  inicio: ["home"],
-  contact: ["contact"],
-  institucion: ["about"],
-  gobernanza: ["government"],
-  servicio: ["services"],
-  "responsabilidad-social": ["social-responsibility"],
-  "oferta-laboral": ["jobs"],
+  // Globales
+  "site-settings": ["site-settings"],
+  navigation: ["navigation"],
+  "not-found-page": ["not-found-page"],
 
-  // Páginas de producto: cada una invalida su propia variante y la etiqueta general.
-  ahorro: ["products", "products:ahorro"],
-  credito: ["products", "products:credito"],
-  inversion: ["products", "products:inversion"],
+  // Single types de página
+  "home-page": ["home-page"],
+  "savings-page": ["savings-page"],
+  "credits-page": ["credits-page"],
+  "investments-page": ["investments-page"],
+  "services-page": ["services-page"],
+  "simulators-page": ["simulators-page"],
+  "about-page": ["about-page"],
+  "governance-page": ["governance-page"],
+  "social-responsibility-page": ["social-responsibility-page"],
+  "careers-page": ["careers-page"],
+  "transparency-page": ["transparency-page"],
+  "contact-page": ["contact-page"],
+  "complaints-page": ["complaints-page"],
+  "faq-page": ["faq-page"],
+  "financial-education-page": ["financial-education-page"],
+  "online-banking-page": ["online-banking-page"],
+  "legal-privacy": ["legal-privacy"],
+  "legal-terms": ["legal-terms"],
 
-  // Colecciones
-  agency: ["agencies"],
+  // Tasas: `getRatesConfig` lleva las dos etiquetas, así que editar un producto de
+  // crédito también refresca los simuladores.
+  "simulator-settings": ["simulator-settings"],
+
+  // Colecciones (además, la etiqueta por slug la añade `planFor` desde `entry.slug`)
+  product: ["products"],
+  service: ["services"],
+  // Las ofertas muestran el nombre de su agencia.
+  agency: ["agencies", "jobs"],
+  "news-article": ["news"],
   "job-offer": ["jobs"],
   "document-category": ["document-categories"],
-
-  // Componentes de `document-category`. Hoy no emiten webhook propio; ver nota de arriba.
-  "document-period": ["document-categories"],
-  "legal-document": ["document-categories"],
+  "rate-sheet": ["rate-sheets"],
 };
+
+/** Prefijo de la etiqueta por entrada (`product:consumo`) para los modelos que la tienen. */
+const SLUG_TAG_PREFIX: Record<string, string> = {
+  product: "product",
+  service: "service",
+  "news-article": "news",
+  "document-category": "document-category",
+};
+
+/**
+ * Modelos que llegan por el webhook pero no alimentan ninguna página: los formularios
+ * entrantes (el equipo cambia su estado en el panel → `entry.update`). Reconocidos para no
+ * confundirlos con un content type nuevo sin conectar.
+ */
+const IGNORED_MODELS = new Set(["contact-message", "complaint", "job-application"]);
+
+/** Todas las etiquetas de contenido: un media editado puede aparecer en cualquier página. */
+const ALL_TAGS = [...new Set(Object.values(TAGS_BY_MODEL).flat())];
 
 export interface RevalidationPlan {
   tags: string[];
@@ -53,16 +82,32 @@ export interface RevalidationPlan {
   unmapped: boolean;
 }
 
-/** Traduce el `model` del webhook a las etiquetas de caché que hay que invalidar. */
-export function planFor(model: string | undefined | null): RevalidationPlan {
-  if (!model) return { tags: [], unmapped: true };
+export interface WebhookPayload {
+  event?: string;
+  model?: string | null;
+  entry?: { slug?: unknown } | null;
+}
+
+/** Traduce el cuerpo del webhook a las etiquetas de caché que hay que invalidar. */
+export function planFor(payload: WebhookPayload | null | undefined): RevalidationPlan {
+  const event = payload?.event ?? "";
+  const model = payload?.model ?? "";
+
+  // `media.*` no trae `model`: el archivo puede estar en cualquier página.
+  if (event.startsWith("media.")) return { tags: [...ALL_TAGS], unmapped: false };
+  if (IGNORED_MODELS.has(model)) return { tags: [], unmapped: false };
 
   const tags = TAGS_BY_MODEL[model];
-  return tags ? { tags: [...tags], unmapped: false } : { tags: [], unmapped: true };
+  if (!tags) return { tags: [], unmapped: true };
+
+  const slug = payload?.entry?.slug;
+  const prefix = SLUG_TAG_PREFIX[model];
+  const slugTag = prefix && typeof slug === "string" && slug ? [`${prefix}:${slug}`] : [];
+  return { tags: [...tags, ...slugTag], unmapped: false };
 }
 
 /** Los modelos reconocidos, para poder documentarlos y testearlos sin duplicar el mapa. */
-export const KNOWN_MODELS = Object.keys(TAGS_BY_MODEL);
+export const KNOWN_MODELS = [...Object.keys(TAGS_BY_MODEL), ...IGNORED_MODELS];
 
 /**
  * Compara el secreto recibido con el esperado sin filtrar información por el tiempo.
@@ -72,7 +117,7 @@ export const KNOWN_MODELS = Object.keys(TAGS_BY_MODEL);
  * excepción. Hashear primero iguala la longitud y elimina esa fuga.
  *
  * Se recortan los espacios de ambos lados a propósito. Copiar un secreto desde una
- * terminal arrastra un salto de línea, y tanto el panel de Vercel como el campo de
+ * terminal arrastra un salto de línea, y tanto el panel del hosting como el campo de
  * cabeceras de Strapi lo conservan: dos valores visualmente idénticos que no coinciden
  * byte a byte. Un secreto que solo difiere en espacios circundantes no es otro secreto,
  * así que tratarlos como iguales no debilita nada y elimina una tarde de depuración.

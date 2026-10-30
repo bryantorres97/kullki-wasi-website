@@ -196,3 +196,83 @@ async function fetchWithRetry<T>(endpoint: string, timeoutMs: number): Promise<S
   // Inalcanzable: el bucle o devuelve o lanza. Está por exhaustividad del tipo.
   throw new StrapiNetworkError(endpoint, { cause: lastError });
 }
+
+// ───────────────────────────── Escritura ─────────────────────────────
+//
+// Solo la usan los formularios (`services/forms.service.ts`) con el token `website-forms`,
+// que únicamente puede crear en los content types de formularios y subir archivos.
+// Sin reintentos: un POST no es idempotente y reintentar tras un timeout podría duplicar
+// una queja.
+
+const WRITE_TIMEOUT_MS = 30_000;
+
+async function send<T>(endpoint: string, init: RequestInit, token: string): Promise<T> {
+  const url = `${env.strapiUrl}${endpoint}`;
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      ...init,
+      signal: AbortSignal.timeout(WRITE_TIMEOUT_MS),
+      headers: { Accept: "application/json", Authorization: `Bearer ${token}`, ...init.headers },
+      cache: "no-store",
+    });
+  } catch (error) {
+    console.error(`🚨 [Strapi Network Error] ${init.method} ${endpoint}:`, error);
+    throw new StrapiNetworkError(endpoint, { cause: error });
+  }
+
+  if (!response.ok) {
+    const errorData = (await response.json().catch(() => null)) as StrapiErrorResponse | null;
+    const strapiMessage = errorData?.error?.message || response.statusText;
+    console.error(
+      `🚨 [Strapi HTTP Error] ${init.method} ${endpoint} | Status: ${response.status} | Mensaje: ${strapiMessage}`,
+    );
+    throw new StrapiHttpError(strapiMessage, response.status, endpoint);
+  }
+
+  try {
+    return (await response.json()) as T;
+  } catch (error) {
+    throw new StrapiNetworkError(endpoint, { cause: error });
+  }
+}
+
+/** Crea una entrada: `POST /api/<colección>` con `{ data }`. */
+export async function createStrapiEntry<T>(
+  endpoint: string,
+  data: Record<string, unknown>,
+  { token, schema }: { token: string; schema?: ZodType<T> },
+): Promise<T> {
+  const payload = await send<StrapiResponse<unknown>>(
+    endpoint,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ data }),
+    },
+    token,
+  );
+  if (!schema) return payload.data as T;
+  const result = schema.safeParse(payload.data);
+  if (!result.success) {
+    const issues = result.error.issues.map((i) => `${i.path.join(".") || "(raíz)"}: ${i.message}`);
+    throw new StrapiContractError(endpoint, issues, { cause: result.error });
+  }
+  return result.data;
+}
+
+/** Sube un archivo a la biblioteca de medios y devuelve su `id` numérico. */
+export async function uploadStrapiFile(file: File, { token }: { token: string }): Promise<number> {
+  const form = new FormData();
+  form.append("files", file, file.name);
+  const uploaded = await send<{ id?: unknown }[]>(
+    "/api/upload",
+    { method: "POST", body: form },
+    token,
+  );
+  const id = uploaded[0]?.id;
+  if (typeof id !== "number") {
+    throw new StrapiContractError("/api/upload", ["[0].id: se esperaba un número"]);
+  }
+  return id;
+}
