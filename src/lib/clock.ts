@@ -15,3 +15,10 @@ export async function cachedNow(): Promise<number> {
 export async function cachedYearsOfService(): Promise<number> {
   return yearsOfService(new Date(await cachedNow()));
 }
+
+const ecuadorDay = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Guayaquil" });
+
+/** Fecha de hoy en Ecuador como `YYYY-MM-DD` (vigencia de vacantes y promociones). */
+export async function cachedTodayInEcuador(): Promise<string> {
+  return ecuadorDay.format(new Date(await cachedNow()));
+}

@@ -1,6 +1,14 @@
 import { describe, it, expect } from "vitest";
 import { absoluteUrl, ORGANIZATION, pageMetadata } from "./metadata";
-import { branchesSchema, breadcrumbSchema, organizationSchema } from "./structured-data";
+import {
+  branchesSchema,
+  breadcrumbSchema,
+  jobPostingSchema,
+  newsArticleSchema,
+  organizationSchema,
+} from "./structured-data";
+import type { JobOffer } from "@/types/domain/institutional";
+import type { NewsItem } from "@/types/domain/news";
 import type { Agency } from "@/types/domain/agency";
 
 describe("pageMetadata", () => {
@@ -152,5 +160,64 @@ describe("breadcrumbSchema", () => {
     expect(schema.itemListElement[2]!.name).toBe("Balances");
     expect(schema.itemListElement[2]!.item).toMatch(/\/transparencia\/balances$/);
     expect(schema.itemListElement[2]!.item).toMatch(/^https?:\/\//);
+  });
+});
+
+describe("jobPostingSchema", () => {
+  const offer: JobOffer = { id: "1", slug: "asesor", title: "Asesor de crédito", requirements: [] };
+
+  it("mínimo: título como descripción, sede de la matriz, sin campos vacíos", () => {
+    const ld = jobPostingSchema(offer, "/nosotros/trabaja-con-nosotros");
+    expect(ld["@type"]).toBe("JobPosting");
+    expect(ld.description).toBe("Asesor de crédito");
+    expect(ld.jobLocation.address.addressCountry).toBe("EC");
+    expect(ld).not.toHaveProperty("employmentType");
+    expect(ld).not.toHaveProperty("validThrough");
+  });
+
+  it("tipo y cierre se traducen a schema.org con la hora de Ecuador", () => {
+    const ld = jobPostingSchema(
+      { ...offer, type: "pasantia", closesAt: "2026-11-15", location: "Riobamba" },
+      "/nosotros/trabaja-con-nosotros",
+    );
+    expect(ld).toMatchObject({
+      employmentType: "INTERN",
+      validThrough: "2026-11-15T23:59:59-05:00",
+      jobLocation: { address: { addressLocality: "Riobamba" } },
+    });
+  });
+});
+
+describe("newsArticleSchema", () => {
+  const item: NewsItem = {
+    id: "1",
+    slug: "becas",
+    title: "Becas de inglés",
+    href: "/noticias/becas",
+    excerpt: "Resumen",
+    body: "",
+    category: "campana",
+    categoryLabel: "Campaña",
+    publishedOn: "2026-07-15",
+    pinned: true,
+    attachments: [],
+    seo: {},
+  };
+
+  it("URL absoluta, fecha y organización como autor; sin imagen si no hay portada", () => {
+    const ld = newsArticleSchema(item);
+    expect(ld).toMatchObject({
+      "@type": "NewsArticle",
+      headline: "Becas de inglés",
+      description: "Resumen",
+      datePublished: "2026-07-15",
+      url: absoluteUrl("/noticias/becas"),
+    });
+    expect(ld.author).toEqual(ld.publisher);
+    expect(ld).not.toHaveProperty("image");
+  });
+
+  it("la descripción SEO tiene prioridad sobre el resumen", () => {
+    expect(newsArticleSchema({ ...item, seo: { description: "SEO" } }).description).toBe("SEO");
   });
 });

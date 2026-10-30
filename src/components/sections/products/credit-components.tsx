@@ -117,12 +117,20 @@ export function CreditCard({ product }: { product: Product }) {
 }
 
 /** Pasos para obtener el crédito (`processSteps` del CMS). Números en píldora amarilla. */
-export function ProcessTimeline({ steps }: { steps: Feature[] }) {
+export function ProcessTimeline({
+  steps,
+  eyebrow = "Así de simple",
+  title = "Pasos para obtener tu crédito",
+}: {
+  steps: Feature[];
+  eyebrow?: string;
+  title?: string;
+}) {
   if (steps.length === 0) return null;
   return (
     <section aria-labelledby="pasos" className="bg-brand-50 section-y">
       <div className="shell flex flex-col gap-12">
-        <SectionHeading id="pasos" eyebrow="Así de simple" title="Pasos para obtener tu crédito" />
+        <SectionHeading id="pasos" eyebrow={eyebrow} title={title} />
         <ol className="grid gap-10 md:grid-cols-2 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none lg:gap-6">
           {steps.map((step, i) => {
             const Icon = step.icon ? resolveIcon(step.icon) : null;

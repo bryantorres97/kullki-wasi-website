@@ -1,4 +1,7 @@
+import { HEADQUARTERS } from "@/config/institution";
 import type { Agency } from "@/types/domain/agency";
+import type { JobOffer } from "@/types/domain/institutional";
+import type { NewsItem } from "@/types/domain/news";
 import type { Product } from "@/types/domain/product";
 import { absoluteUrl, ORGANIZATION } from "./metadata";
 
@@ -143,5 +146,52 @@ export function financialProductSchema(product: Product) {
           },
         }
       : {}),
+  };
+}
+
+const JOB_EMPLOYMENT: Record<NonNullable<JobOffer["type"]>, string> = {
+  "tiempo-completo": "FULL_TIME",
+  "medio-tiempo": "PART_TIME",
+  pasantia: "INTERN",
+};
+
+/**
+ * Vacante. `datePosted` no se emite: el CMS no guarda la fecha de publicación de la oferta
+ * y una inventada sería peor que ninguna (Search Console lo marca como recomendado).
+ */
+export function jobPostingSchema(offer: JobOffer, pageUrl: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    title: offer.title,
+    description: offer.description ?? offer.title,
+    url: absoluteUrl(pageUrl),
+    hiringOrganization: { "@id": `${absoluteUrl("/")}#organization` },
+    jobLocation: {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: offer.location ?? HEADQUARTERS.city,
+        addressRegion: HEADQUARTERS.region,
+        addressCountry: "EC",
+      },
+    },
+    ...(offer.type ? { employmentType: JOB_EMPLOYMENT[offer.type] } : {}),
+    ...(offer.closesAt ? { validThrough: `${offer.closesAt}T23:59:59-05:00` } : {}),
+  };
+}
+
+export function newsArticleSchema(item: NewsItem) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: item.title,
+    description: item.seo.description ?? item.excerpt,
+    datePublished: item.publishedOn,
+    url: absoluteUrl(item.href),
+    mainEntityOfPage: absoluteUrl(item.href),
+    ...(item.cover ? { image: [item.cover.src] } : {}),
+    author: { "@id": `${absoluteUrl("/")}#organization` },
+    publisher: { "@id": `${absoluteUrl("/")}#organization` },
   };
 }

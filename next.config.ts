@@ -25,6 +25,10 @@ const media = mediaPattern(process.env.NEXT_PUBLIC_MEDIA_HOST);
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Adjuntos de formularios (CV, quejas): hasta 5 MB + margen del multipart.
+    serverActions: { bodySizeLimit: "6mb" },
+  },
   images: {
     // 50 para fotos bajo velo (cabeceras `poster`): el velo verde oculta la pérdida.
     qualities: [50, 75],
