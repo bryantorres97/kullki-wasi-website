@@ -2,6 +2,7 @@ import { z } from "zod";
 import { bool, entry, int, json, opt, str, strapiMedia } from "./primitives";
 
 export const agencyTypes = ["matriz", "agencia", "cajero", "corresponsal"] as const;
+export const agencyZones = ["sierra", "costa", "oriente", "galapagos"] as const;
 
 /**
  * `lat`/`lng` son `float` en Strapi, pero se aceptan también como texto: la estructura
@@ -14,6 +15,7 @@ export const agencySchema = z.looseObject({
   name: str,
   slug: str,
   type: opt(z.enum(agencyTypes)),
+  zone: opt(z.enum(agencyZones)),
   region: str,
   city: str,
   address: str,

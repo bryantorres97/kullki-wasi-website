@@ -2,6 +2,17 @@ import { coord, optionalText, text } from "@/lib/strapi/nullable";
 import { toImage } from "@/lib/strapi/media";
 import type { StrapiAgency } from "@/lib/strapi/schemas/agency.schema";
 import type { Agency } from "@/types/domain/agency";
+import { toE164 } from "./site.mapper";
+
+/** "(03) 3731100 ext. 690" → "tel:+59333731100,690": tras la coma, el teléfono marca la extensión. */
+export function telHref(raw: string | undefined): string | undefined {
+  if (!raw) return undefined;
+  const [number = "", extension] = raw.split(/ext/i);
+  const e164 = toE164(number);
+  if (!e164) return undefined;
+  const digits = extension?.replace(/\D/g, "");
+  return `tel:${e164}${digits ? `,${digits}` : ""}`;
+}
 
 /**
  * Enlace para "Abrir en Google Maps": el del panel si existe; si no, una búsqueda por
@@ -44,13 +55,18 @@ export function mapAgency(raw: StrapiAgency): Agency {
     lat: hasCoords ? lat : undefined,
     lng: hasCoords ? lng : undefined,
   };
+  const phone = optionalText(raw.phone);
+  const mobilePhone = optionalText(raw.mobilePhone);
   return {
     id: raw.documentId,
     slug: text(raw.slug, raw.documentId),
     type: raw.type ?? "agencia",
+    zone: raw.zone ?? undefined,
     region: text(raw.region, "Otras"),
-    phone: optionalText(raw.phone),
-    mobilePhone: optionalText(raw.mobilePhone),
+    phone,
+    phoneHref: telHref(phone),
+    mobilePhone,
+    mobileHref: telHref(mobilePhone),
     whatsapp: optionalText(raw.whatsapp)?.replace(/\D/g, "") || undefined,
     email: optionalText(raw.email),
     openingHours: optionalText(raw.openingHours),

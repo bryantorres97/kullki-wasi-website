@@ -37,13 +37,23 @@ export const MEMBERS = 50_000;
  * Agencias. Es un valor de reserva: donde la página ya consulta las agencias al CMS
  * debe usar `agencies.length`, que es el dato vivo.
  */
-export const AGENCIES_FALLBACK = 15;
+export const AGENCIES_FALLBACK = 24;
 
 /** Segmento asignado por la SEPS. No es una métrica: es una clasificación. */
 export const SEPS_SEGMENT = "1";
 
+/**
+ * Logos oficiales de los organismos de control, servidos desde `public/images/regulators/`.
+ * El web-template no los trae: hasta que el cliente los entregue quedan en `null` y los
+ * sellos muestran un icono. Preferir SVG o PNG con fondo transparente.
+ */
+export const REGULATOR_LOGOS: { cosede: string | null; seps: string | null } = {
+  cosede: null, // p. ej. "/images/regulators/cosede.svg"
+  seps: null, // p. ej. "/images/regulators/seps.svg"
+};
+
 export const HEADQUARTERS = {
-  street: "Av. 12 de Noviembre y Montalvo",
+  street: "Calles Juan Benigno Vela y Martínez (esquina)",
   city: "Ambato",
   region: "Tungurahua",
   country: "EC",
@@ -51,9 +61,13 @@ export const HEADQUARTERS = {
 
 export const PHONES = {
   /** Matriz, formato para mostrar. */
-  main: "(03) 282-1090",
+  main: "(03) 373 1100",
   /** Matriz, formato E.164 para `tel:`. */
-  mainE164: "+59332821090",
+  mainE164: "+59333731100",
+  /** Celular de la matriz, formato para mostrar. */
+  mobile: "099 913 2123",
+  /** Celular de la matriz, formato E.164 para `tel:`. */
+  mobileE164: "+593999132123",
 } as const;
 
 /**
@@ -63,6 +77,10 @@ export const PHONES = {
 export const WHATSAPP: { number: string; message: string } | null = null;
 
 export const EMAIL = "info@kullkiwasi.com.ec";
+
+/** Formulario de Google con el que la cooperativa recibe quejas y reclamos. */
+export const COMPLAINTS_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSdi3deQe7jiRaXh6boVVe9maCGv3VjP-4xm8iV4jmOAQcXVOg/viewform";
 
 export const SOCIAL = {
   facebook: "https://www.facebook.com/kullkiWasi/",

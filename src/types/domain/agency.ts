@@ -1,18 +1,24 @@
 import type { Image } from "./shared";
 
 export type AgencyType = "matriz" | "agencia" | "cajero" | "corresponsal";
+export type AgencyZone = "sierra" | "costa" | "oriente" | "galapagos";
 
 export interface Agency {
   id: string;
   slug: string;
   name: string;
   type: AgencyType;
+  /** Región natural: primer filtro de la lista. */
+  zone?: AgencyZone;
   /** Provincia: agrupa la lista. */
   region: string;
   city?: string;
   address?: string;
   phone?: string;
+  /** `tel:` del teléfono, con la extensión si la tiene. */
+  phoneHref?: string;
   mobilePhone?: string;
+  mobileHref?: string;
   whatsapp?: string;
   email?: string;
   openingHours?: string;

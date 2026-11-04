@@ -1,19 +1,24 @@
 {
   "data": {
-    "id": 6,
+    "id": 8,
     "documentId": "tepjwgn3t4p29qb87p7dw9pu",
     "siteName": "Cooperativa de Ahorro y Crédito Kullki Wasi Ltda.",
     "tagline": "Unidos somos fuertes",
     "phones": [
       {
-        "e164": "+59332821090",
+        "e164": "+59333731100",
         "label": "Call center",
-        "number": "(03) 282-1090"
+        "number": "(03) 373 1100"
+      },
+      {
+        "e164": "+593999132123",
+        "label": "Celular",
+        "number": "099 913 2123"
       }
     ],
     "whatsapp": null,
     "email": "info@kullkiwasi.com.ec",
-    "address": "Av. 12 de Noviembre y Montalvo, Ambato, Tungurahua",
+    "address": "Calles Juan Benigno Vela y Martínez (esquina), Ambato, Tungurahua",
     "schedule": "Lunes a viernes 08:00–17:00 · Sábados 08:00–13:00 (TODO-CONTENIDO: confirmar)",
     "social": {
       "x": "https://x.com/kullkiwasiltda",
@@ -27,8 +32,8 @@
     "radioStreamUrl": "https://rr5100.globalhost1.com/8636/stream",
     "cosedeCoverage": "USD 32.000",
     "createdAt": "2026-10-29T21:55:50.402Z",
-    "updatedAt": "2026-10-29T22:44:13.070Z",
-    "publishedAt": "2026-10-29T22:44:16.884Z",
+    "updatedAt": "2026-11-04T18:13:11.028Z",
+    "publishedAt": "2026-11-04T18:13:13.513Z",
     "logo": {
       "id": 34,
       "documentId": "wp9bvgpwforblc4nnguz5hdc",
@@ -52,13 +57,13 @@
       "publishedAt": "2026-10-29T21:55:48.576Z"
     },
     "defaultSeo": {
-      "id": 358,
+      "id": 399,
       "metaTitle": "Cooperativa de Ahorro y Crédito Kullki Wasi",
-      "metaDescription": "Ahorros, créditos e inversiones en Tungurahua y la sierra centro. Unidos somos fuertes.",
+      "metaDescription": "Ahorros, créditos e inversiones en la sierra, la costa, el oriente y Galápagos. Unidos somos fuertes.",
       "shareImage": null
     },
     "announcement": {
-      "id": 10,
+      "id": 12,
       "text": "Cuida tu información: Kullki Wasi nunca te pedirá claves por teléfono ni por redes sociales.",
       "href": "/educacion-financiera",
       "active": false

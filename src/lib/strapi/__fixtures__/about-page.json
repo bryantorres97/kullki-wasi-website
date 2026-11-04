@@ -1,18 +1,18 @@
 {
   "data": {
-    "id": 6,
+    "id": 8,
     "documentId": "zo1yzwvtj4giv94r99ic7wzq",
-    "story": "## Más que una cooperativa, somos familia\n\nDescubre nuestra historia, nuestro compromiso con las comunidades y cómo trabajamos cada día para construir un futuro mejor para nuestros socios.\n\n- Compromiso con la comunidad indígena\n- Más de 20 años de trayectoria\n- Responsabilidad social y ambiental",
-    "mission": null,
-    "vision": null,
-    "managerMessage": null,
+    "story": "## Más que una cooperativa, somos familia\n\nA finales del año 2002, se reúnen en la ciudad de Ambato varios dirigentes de los Pueblos Chibuleo, Salasaca y Pilahuín, con la finalidad de conformar una cooperativa de ahorro y crédito que más luego lleva el nombre de KULLKI WASI Ltda. «La casa de dinero», conformado por doce personas de apenas de instrucción primaria liderado por Lic. Juan Andagana en calidad de Gerente (Lic. en Comunicación) y Presidente de Consejo de Administración el Dr. Manuel Caizabanda de especialidad médico. La Cooperativa de Ahorro y Crédito de KULLKI WASI Ltda., fue creada en enero de 2003; y, mediante resolución número SEPS-ROEPS-2013-000266, la Superintendencia de Economía Popular y Solidaria aprobó con observaciones la adecuación de su estatuto social, a la Ley Orgánica de la Economía Popular y Solidaria. Se realizó varias reuniones en diferentes casas y comunidades como Chibuleo, Salasaca y Pilahuín.\n\nLa Cooperativa de Ahorro y Crédito de KULLKI WASI Ltda., en sus 23 años de vida institucional se encuentra en el segmento UNO, en lo que respecta a requerimientos de los entes como la Superintendencia de Economía Popular y Solidaria, estamos cumpliendo con rigurosidad conforme lo disponen, con el apoyo del Consejo de Administración y Vigilancia, quienes permanente controlan a todos los departamentos que cumplan con su rol asignado.\n\nEl Mg. Juan Andagana, Gerente General de la Institución, lleno de vivencias e imaginario, ha sido un visionario en el mundo de las finanzas que se ha entregado a la administración de la Cooperativa de Ahorro y Crédito de KULLKI WASI Ltda., ofreciendo su experiencia y transparencia con responsabilidad para el crecimiento de los socios y clientes.",
+    "mission": "Fomentar el desarrollo de nuestros socios y clientes, brindando servicios financieros inclusivos, con transparencia, calidad, responsabilidad social y ambiental.",
+    "vision": "Ser una institución innovadora, reconocida y con enfoque de calidad.",
+    "managerMessage": "La Cooperativa de Ahorro y Crédito Kullki Wasi Ltda., es una institución financiera que impulsa el desarrollo socio económico de la población rural y urbano marginal de la sierra centro norte e insular del Ecuador, regulada por la Superintendencia de la Economía Popular y Solidaria SEPS y la Junta de Regulación Monetaria y Financiera, cumple con los principios universales del cooperativismo de la economía popular y solidaria establecidas en la Constitución de la República, fue creada por líderes y dirigentes indígenas de la provincia de Tungurahua en enero del 2003, y su estatuto se adecuó a la ley según la resolución SEPS-ROEPS-2013-000266 de la Superintendencia de Economía Popular y Solidaria.\n\nAl encontrarse entre las cooperativas del Segmento 1 en el Ecuador y bajo control de la SEPS, su objetivo central es mejorar la calidad de vida de sus asociados; su accionar financiero está dirigido a lograr la sostenibilidad y crecimiento económico, promoviendo la inclusión social, compromiso, trabajo grupal, solidaridad y la confianza mutua entre socios y administradores con gestión responsable; a través de sus 24 Agencias ubicadas estratégicamente en las provincias de Tungurahua, Chimborazo, Bolívar, Cotopaxi, Pichincha, Santo Domingo, Imbabura, Napo, Guayas y Galápagos.",
     "managerName": "MSc. Juan M. Andagana G.",
     "managerRole": "Gerente General",
     "createdAt": "2026-10-29T21:56:52.603Z",
-    "updatedAt": "2026-10-29T22:45:38.475Z",
-    "publishedAt": "2026-10-29T22:45:44.929Z",
+    "updatedAt": "2026-11-04T17:30:03.934Z",
+    "publishedAt": "2026-11-04T17:30:08.570Z",
     "header": {
-      "id": 122,
+      "id": 152,
       "eyebrow": "Cooperativa de Ahorro y Crédito",
       "title": "Nosotros",
       "intro": "Conoce la historia, misión, visión y valores de la Cooperativa de Ahorro y Crédito Kullki Wasi.",
@@ -94,7 +94,56 @@
       "links": []
     },
     "storyMedia": null,
-    "values": [],
+    "values": [
+      {
+        "id": 17,
+        "title": "Respeto a la naturaleza",
+        "description": null,
+        "icon": "tree-pine"
+      },
+      {
+        "id": 18,
+        "title": "Trabajo en equipo",
+        "description": null,
+        "icon": "users"
+      },
+      {
+        "id": 19,
+        "title": "Compromiso",
+        "description": null,
+        "icon": "handshake"
+      },
+      {
+        "id": 20,
+        "title": "Solidaridad",
+        "description": null,
+        "icon": "hand-coins"
+      },
+      {
+        "id": 21,
+        "title": "Honestidad",
+        "description": null,
+        "icon": "shield-check"
+      },
+      {
+        "id": 22,
+        "title": "Disciplina",
+        "description": null,
+        "icon": "check-circle-2"
+      },
+      {
+        "id": 23,
+        "title": "Respeto",
+        "description": null,
+        "icon": "scale"
+      },
+      {
+        "id": 24,
+        "title": "Pasión",
+        "description": null,
+        "icon": "heart"
+      }
+    ],
     "milestones": [],
     "managerPhoto": {
       "id": 38,
@@ -159,13 +208,13 @@
       "publishedAt": "2026-10-29T21:56:50.330Z"
     },
     "video": {
-      "id": 10,
+      "id": 12,
       "title": "Responsabilidad Ambiental Kullki Wasi",
       "youtubeId": "ISVBx_j5bm4",
       "poster": null
     },
     "seo": {
-      "id": 362,
+      "id": 396,
       "metaTitle": "Quiénes somos | Kullki Wasi",
       "metaDescription": "Más de dos décadas de cooperativismo en la sierra centro del Ecuador.",
       "shareImage": null

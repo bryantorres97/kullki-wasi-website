@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { DocumentTable, normalize } from "./document-table";
+import { normalize } from "@/lib/utils/normalize";
+import { DocumentTable } from "./document-table";
 
 const doc = (title: string, date?: string) => ({
   title,

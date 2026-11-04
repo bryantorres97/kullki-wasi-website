@@ -1,0 +1,30 @@
+/* Ajustes de marca sobre los estilos de Leaflet. */
+.agency-map.leaflet-container {
+  background: var(--color-surface-100);
+  font-family: var(--font-sans);
+}
+
+.agency-map .leaflet-popup-content-wrapper {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.agency-map .leaflet-popup-content {
+  margin: 16px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.agency-map .leaflet-popup-content p {
+  margin: 0;
+}
+
+.agency-map .leaflet-popup-content a {
+  color: var(--color-brand-700);
+  font-weight: 600;
+}
+
+.agency-map .leaflet-popup-close-button {
+  top: 6px;
+  right: 6px;
+}

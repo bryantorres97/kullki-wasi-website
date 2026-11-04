@@ -1,6 +1,7 @@
 import "server-only";
 import { z, type ZodType } from "zod";
 import { env } from "@/config/env";
+import { PHONES } from "@/config/institution";
 import { createStrapiEntry, uploadStrapiFile } from "@/lib/strapi/client";
 import {
   COMPLAINT_ATTACHMENT,
@@ -36,8 +37,7 @@ export interface SubmissionContext {
   honeypot?: string | null;
 }
 
-const GENERIC_ERROR =
-  "No pudimos enviar tu mensaje. Inténtalo de nuevo en unos minutos o llámanos al (03) 282-1090.";
+const GENERIC_ERROR = `No pudimos enviar tu mensaje. Inténtalo de nuevo en unos minutos o llámanos al ${PHONES.main}.`;
 
 const limiter = createRateLimiter({ limit: 5, windowMs: 60_000 });
 

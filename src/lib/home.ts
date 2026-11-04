@@ -97,9 +97,8 @@ export interface MapPoint {
 }
 
 /**
- * Proyecta coordenadas a un lienzo ajustado a las propias agencias (no a todo el país): la
- * red está concentrada en la sierra centro y en un mapa nacional los puntos se amontonan.
- * Equirectangular con la misma escala en ambos ejes, centrada, con `padding` px de margen.
+ * Proyecta coordenadas a un lienzo ajustado a los puntos recibidos: quien llama deja fuera
+ * lo que encogería el resto (Galápagos). Equirectangular con la misma escala en ambos ejes, centrada, con `padding` px de margen.
  */
 export function fitProjection(
   points: readonly { lat: number; lng: number }[],

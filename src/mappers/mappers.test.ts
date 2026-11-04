@@ -10,7 +10,6 @@ import {
   jobOfferSchema,
   socialResponsibilityPageSchema,
 } from "@/lib/strapi/schemas/institutional.schema";
-import { newsArticleSchema } from "@/lib/strapi/schemas/news.schema";
 import {
   categoryPageSchema,
   productSchema,
@@ -36,7 +35,7 @@ import {
   transparencyPageSchema,
 } from "@/lib/strapi/schemas/transparency.schema";
 import { stubStrapiEnv } from "@/test/strapi-fixture";
-import { mapAgency, mapsHref } from "./agency.mapper";
+import { mapAgency, mapsHref, telHref } from "./agency.mapper";
 import { isPromoActive, mapHomePage } from "./home.mapper";
 import {
   groupPeople,
@@ -47,7 +46,6 @@ import {
   mapJobOffer,
   mapSocialResponsibilityPage,
 } from "./institutional.mapper";
-import { mapNewsArticle } from "./news.mapper";
 import {
   mapCategoryPage,
   mapCreditTerms,
@@ -58,6 +56,7 @@ import {
 import { mapLink, mapAttachment, youtubeIdFrom } from "./shared.mapper";
 import { mapSimulatorsPage } from "./simulator.mapper";
 import {
+  isRemovedPath,
   mapNavigation,
   mapNotFoundPage,
   mapPhones,
@@ -111,7 +110,6 @@ const CASES: [string, ZodType, (raw: never) => unknown][] = [
   ["rate-sheet", rateSheetSchema, mapRateSheet],
   ["simulators-page", simulatorsPageSchema, mapSimulatorsPage],
   ["agency", agencySchema, mapAgency],
-  ["news", newsArticleSchema, mapNewsArticle],
 ];
 
 const MINIMAL = { id: 1, documentId: "abc123" };
@@ -144,6 +142,36 @@ describe("mapeos con reglas propias", () => {
       external: true,
       variant: "primary",
     });
+  });
+
+  it("la navegación del CMS no enlaza secciones retiradas (noticias)", () => {
+    const nav = mapNavigation({
+      main: [
+        { label: "Noticias", href: "/noticias" },
+        {
+          label: "Nosotros",
+          href: "/nosotros",
+          children: [
+            { label: "Gobernanza", href: "/nosotros/gobernanza" },
+            { label: "Noticias", href: "/noticias" },
+            { label: "Eventos", href: "/noticias?categoria=evento" },
+          ],
+        },
+      ],
+      footerColumns: [
+        { title: "Cooperativa", links: [{ label: "Una noticia", href: "/noticias/feria/" }] },
+        { title: "Atención", links: [{ label: "Contacto", href: "/contacto" }] },
+      ],
+      legalLinks: [{ label: "Términos", href: "/legal/terminos" }],
+    } as never);
+    expect(nav.main.map((i) => i.label)).toEqual(["Nosotros"]);
+    expect(nav.main[0]!.children.map((l) => l.href)).toEqual(["/nosotros/gobernanza"]);
+    // Una columna que se queda sin enlaces desaparece entera.
+    expect(nav.footerColumns.map((c) => c.title)).toEqual(["Atención"]);
+    expect(nav.legalLinks).toHaveLength(1);
+    // Por segmento: una ruta que solo empieza igual no se descarta.
+    expect(isRemovedPath("/noticias-cooperativas")).toBe(false);
+    expect(isRemovedPath("/noticias#ultimas")).toBe(true);
   });
 
   it("acepta una URL de YouTube donde se esperaba el id", () => {
@@ -240,6 +268,19 @@ describe("mapeos con reglas propias", () => {
     );
   });
 
+  it("agencias: el enlace telefónico marca la extensión y acepta celulares", () => {
+    expect(telHref("(03) 3731100 ext. 690")).toBe("tel:+59333731100,690");
+    expect(telHref("(03) 2451204")).toBe("tel:+59332451204");
+    expect(telHref("0994533433")).toBe("tel:+593994533433");
+    expect(telHref("por confirmar")).toBeUndefined();
+    expect(telHref(undefined)).toBeUndefined();
+  });
+
+  it("agencias: conserva la región natural si viene del CMS", () => {
+    expect(mapAgency({ ...MINIMAL, zone: "galapagos" }).zone).toBe("galapagos");
+    expect(mapAgency({ ...MINIMAL }).zone).toBeUndefined();
+  });
+
   it("agencias: coordenadas en texto o con coma, y nunca media coordenada", () => {
     expect(mapAgency({ ...MINIMAL, lat: "-1,2417", lng: "-78.6197" })).toMatchObject({
       lat: -1.2417,
@@ -262,13 +303,6 @@ describe("mapeos con reglas propias", () => {
       encodeURIComponent("Matriz, Av. 12 de Noviembre, Ambato, Ecuador"),
     );
     expect(mapsHref({ name: "A" })).toBeUndefined();
-  });
-
-  it("noticia sin fecha usa publishedAt; categoría por defecto", () => {
-    const n = mapNewsArticle({ ...MINIMAL, publishedAt: "2026-05-02T10:00:00Z" } as never);
-    expect(n.publishedOn).toBe("2026-05-02");
-    expect(n.categoryLabel).toBe("Noticia");
-    expect(n.href).toBe("/noticias/abc123");
   });
 
   it("ofertas: el día de cierre todavía cuenta como abierta", () => {
