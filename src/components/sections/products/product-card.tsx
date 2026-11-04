@@ -38,7 +38,7 @@ export function ProductCard({
             alt=""
             fill
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 90vw"
-            className="object-contain p-8"
+            className="object-contain p-8 transition-transform duration-500 ease-out-soft group-hover:scale-105"
           />
         ) : product.cover ? (
           <Image
@@ -46,10 +46,10 @@ export function ProductCard({
             alt=""
             fill
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 90vw"
-            className="object-cover"
+            className="object-cover transition-transform duration-500 ease-out-soft group-hover:scale-105"
           />
         ) : (
-          <span className="absolute inset-0 flex items-center justify-center pattern-chumbi">
+          <span className="absolute inset-0 flex items-center justify-center bg-glow">
             <IconBadge icon={Icon} size="lg" />
           </span>
         )}

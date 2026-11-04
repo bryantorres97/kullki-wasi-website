@@ -10,8 +10,8 @@ const C = BRAND_HEX;
 
 /**
  * Plantilla de imagen social: banda verde 900, logo en blanco, título grande y el corte
- * diagonal de marca en amarillo al pie. La usan la imagen del sitio y, en la fase 8, las de
- * noticias y productos (`generateImageMetadata`).
+ * diagonal de marca en amarillo al pie. La usa la imagen social del sitio
+ * (`src/app/opengraph-image.tsx`) y cualquier página que genere la suya.
  */
 export function ogImage({ title, eyebrow }: { title: string; eyebrow?: string }) {
   const logo = LOGO_VARIANTS.full;

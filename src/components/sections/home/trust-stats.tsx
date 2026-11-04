@@ -18,7 +18,7 @@ const asOf = new Intl.DateTimeFormat("es-EC", {
  */
 export function TrustStats({ figures }: { figures: TrustFigure[] }) {
   return (
-    <SectionSlant tone="dark" pattern="chumbi" cut="both" aria-labelledby="cifras">
+    <SectionSlant tone="dark" pattern="glow" cut="both" aria-labelledby="cifras">
       <h2 id="cifras" className="sr-only">
         Kullki Wasi en cifras
       </h2>

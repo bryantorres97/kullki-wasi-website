@@ -1,7 +1,6 @@
 import { HEADQUARTERS } from "@/config/institution";
 import type { Agency } from "@/types/domain/agency";
 import type { JobOffer } from "@/types/domain/institutional";
-import type { NewsItem } from "@/types/domain/news";
 import type { Product } from "@/types/domain/product";
 import { absoluteUrl, ORGANIZATION } from "./metadata";
 
@@ -178,20 +177,5 @@ export function jobPostingSchema(offer: JobOffer, pageUrl: string) {
     },
     ...(offer.type ? { employmentType: JOB_EMPLOYMENT[offer.type] } : {}),
     ...(offer.closesAt ? { validThrough: `${offer.closesAt}T23:59:59-05:00` } : {}),
-  };
-}
-
-export function newsArticleSchema(item: NewsItem) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "NewsArticle",
-    headline: item.title,
-    description: item.seo.description ?? item.excerpt,
-    datePublished: item.publishedOn,
-    url: absoluteUrl(item.href),
-    mainEntityOfPage: absoluteUrl(item.href),
-    ...(item.cover ? { image: [item.cover.src] } : {}),
-    author: { "@id": `${absoluteUrl("/")}#organization` },
-    publisher: { "@id": `${absoluteUrl("/")}#organization` },
   };
 }

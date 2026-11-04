@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { IconBadge } from "@/components/brand/icon-badge";
+import { createElement } from "react";
 import { RateSeal } from "@/components/brand/rate-seal";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/sections/section-heading";
@@ -94,10 +94,7 @@ function LeadCard({ product }: { product: ProductHighlight }) {
           <span aria-hidden className="absolute inset-0 -z-10 bg-brand-900/80" />
         </>
       ) : (
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 pattern-chumbi-dark"
-        />
+        <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow-dark" />
       )}
       <div className="flex flex-1 flex-col justify-between gap-8 sm:flex-row sm:items-end">
         <div className="flex max-w-md flex-col gap-3">
@@ -123,17 +120,34 @@ function LeadCard({ product }: { product: ProductHighlight }) {
   );
 }
 
+/** Ahorros, créditos e inversiones: icono centrado en un sello verde sobre un resplandor. */
 function SmallCard({ product }: { product: ProductHighlight }) {
-  const Icon = resolveIcon(product.icon);
   return (
-    <article className={cn(cardBase, "min-h-64 border border-surface-200 bg-white p-6")}>
-      <IconBadge icon={Icon} />
+    <article
+      className={cn(
+        cardBase,
+        "min-h-72 items-center border border-surface-200 bg-white px-6 pt-10 pb-8 text-center",
+      )}
+    >
+      <span
+        aria-hidden
+        className="absolute inset-x-0 top-0 -z-10 h-32 origin-top bg-glow [mask-image:linear-gradient(to_bottom,black_45%,transparent)] transition-transform duration-500 ease-out-soft group-hover:scale-y-125"
+      />
+      <span
+        aria-hidden
+        className="relative flex size-20 items-center justify-center rounded-full bg-brand-gradient text-white shadow-card ring-8 ring-white transition-transform duration-300 ease-out-soft group-hover:-translate-y-1 group-hover:rotate-6"
+      >
+        {createElement(resolveIcon(product.icon), { className: "size-9", strokeWidth: 1.75 })}
+        <span className="absolute top-1 right-1 size-4 rounded-full bg-accent-500 ring-2 ring-white" />
+      </span>
       <h3 className="mt-6 font-display text-xl font-bold text-ink">
         <Link href={product.href} className={coverLink}>
           {product.title}
         </Link>
       </h3>
-      {product.tagline ? <p className="mt-2 text-sm text-ink-muted">{product.tagline}</p> : null}
+      {product.tagline ? (
+        <p className="mt-2 max-w-xs text-sm text-ink-muted">{product.tagline}</p>
+      ) : null}
       {product.figure ? (
         <p className="mt-3 font-display text-lg font-bold text-brand-700 tabular">
           {product.figure}

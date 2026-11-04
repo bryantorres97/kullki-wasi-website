@@ -1,5 +1,6 @@
 import { Calculator, ChevronRight, Laptop, MapPin, PiggyBank, type LucideIcon } from "lucide-react";
 import Link from "next/link";
+import { Reveal, RevealGroup } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils/cn";
 import type { Link as CmsLink } from "@/types/domain/shared";
 
@@ -49,9 +50,13 @@ export function QuickActions({ kullkiOnline }: { kullkiOnline: CmsLink }) {
 
   return (
     <nav aria-label="Accesos rápidos" className="relative z-20 shell -mt-12">
-      <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4 lg:gap-0 lg:overflow-hidden lg:rounded-lg lg:bg-white lg:shadow-card">
+      <RevealGroup
+        as="ul"
+        className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4 lg:gap-0 lg:overflow-hidden lg:rounded-lg lg:bg-white lg:shadow-card"
+      >
         {actions.map((action, i) => (
-          <li
+          <Reveal
+            as="li"
             key={action.href}
             className={cn(
               "w-[72%] shrink-0 snap-start sm:w-auto",
@@ -59,9 +64,9 @@ export function QuickActions({ kullkiOnline }: { kullkiOnline: CmsLink }) {
             )}
           >
             <ActionLink action={action} />
-          </li>
+          </Reveal>
         ))}
-      </ul>
+      </RevealGroup>
     </nav>
   );
 }
@@ -72,7 +77,7 @@ function ActionLink({ action }: { action: Action }) {
     "group flex h-full items-center gap-4 rounded-lg bg-white p-5 shadow-card transition-colors hover:bg-brand-50 focus-visible:focus-ring lg:rounded-none lg:shadow-none";
   const content = (
     <>
-      <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700 transition-colors group-hover:bg-brand-600 group-hover:text-white">
+      <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700 transition-[background-color,color,transform] duration-300 ease-out-soft group-hover:scale-110 group-hover:-rotate-6 group-hover:bg-brand-600 group-hover:text-white">
         <Icon aria-hidden className="size-6" strokeWidth={1.75} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col">

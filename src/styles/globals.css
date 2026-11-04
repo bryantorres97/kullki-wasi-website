@@ -89,6 +89,25 @@
   --animate-accordion-down: kw-accordion-down 250ms var(--ease-out-soft);
   --animate-accordion-up: kw-accordion-up 200ms ease-in;
   --animate-equalizer: kw-equalizer 900ms ease-in-out infinite alternate;
+  /* Decorativas en bucle (radio, sellos). Se detienen con `prefers-reduced-motion`. */
+  --animate-float: kw-float 6s ease-in-out infinite;
+  --animate-pulse-ring: kw-pulse-ring 2.4s var(--ease-out-soft) infinite;
+
+  @keyframes kw-float {
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes kw-pulse-ring {
+    from {
+      opacity: 0.6;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.6);
+    }
+  }
 
   @keyframes kw-fade-in {
     from {

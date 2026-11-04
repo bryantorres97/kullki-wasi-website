@@ -201,10 +201,7 @@ function InvestmentResults({
       />
 
       <div className="relative isolate flex flex-col gap-6 overflow-hidden rounded-xl bg-brand-900 p-6 text-white sm:flex-row sm:items-end sm:justify-between lg:p-8 print:bg-white print:p-0 print:text-ink">
-        <span
-          aria-hidden
-          className="absolute inset-0 -z-10 pattern-chumbi-dark opacity-40 print:hidden"
-        />
+        <span aria-hidden className="absolute inset-0 -z-10 bg-glow-dark opacity-40 print:hidden" />
         <RateSeal
           className={PRINT_SEAL}
           size="md"

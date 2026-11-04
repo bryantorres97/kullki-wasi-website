@@ -9,7 +9,7 @@ vi.mock("next/image", () => ({
 
 const popup = {
   image: { src: "https://cdn.test/becas.jpg", alt: "Becas de inglés", width: 800, height: 800 },
-  href: "/noticias/becas",
+  href: "/productos/ahorros",
 };
 
 function setViewport(small: boolean) {

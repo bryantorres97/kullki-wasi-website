@@ -9,8 +9,8 @@ import { env } from "@/config/env";
  */
 
 /**
- * Sobre de respuesta de Strapi. `meta` queda como `unknown` aquí; las colecciones
- * paginadas (noticias) declaran `meta.pagination` en su propio esquema (fase 3).
+ * Sobre de respuesta de Strapi. `meta` queda como `unknown` aquí; una colección
+ * paginada declara `meta.pagination` en su propio esquema.
  */
 export interface StrapiResponse<T> {
   data: T;

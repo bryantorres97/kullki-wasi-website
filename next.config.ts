@@ -35,6 +35,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       ...(media ? [media] : []),
       { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
+      // Miniaturas de YouTube para los videos sin póster propio en el CMS.
+      { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
     ],
   },
   turbopack: {

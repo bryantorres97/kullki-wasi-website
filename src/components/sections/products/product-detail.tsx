@@ -63,7 +63,7 @@ export function ProductDetail({
   return (
     <>
       <header className="relative isolate overflow-hidden bg-brand-900 pt-10 pb-[calc(4vw+3rem)] text-white slant-bottom lg:pt-14">
-        <span aria-hidden className="absolute inset-0 -z-10 pattern-chumbi-dark opacity-40" />
+        <span aria-hidden className="absolute inset-0 -z-10 bg-glow-dark opacity-40" />
         <div className="shell flex flex-col gap-8">
           <Breadcrumbs items={crumbs} tone="dark" />
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">

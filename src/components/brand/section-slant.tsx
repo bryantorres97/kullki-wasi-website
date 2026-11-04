@@ -17,7 +17,7 @@ const slantVariants = cva("relative isolate overflow-hidden", {
       both: "slant-both py-[calc(4vw+4rem)] lg:py-[calc(4vw+6rem)]",
       none: "section-y",
     },
-    pattern: { chumbi: "", mountain: "", none: "" },
+    pattern: { glow: "", mountain: "", none: "" },
   },
   defaultVariants: { tone: "green", cut: "bottom", pattern: "none" },
 });
@@ -39,13 +39,13 @@ export function SectionSlant({
 }: SectionSlantProps) {
   return (
     <section className={cn(slantVariants({ tone, cut, pattern }), className)} {...props}>
-      {pattern === "chumbi" ? (
-        // Capa aparte: el patrón y el degradado de marca son ambos background-image.
+      {pattern === "glow" ? (
+        // Capa aparte: el resplandor y el degradado de marca son ambos background-image.
         <span
           aria-hidden
           className={cn(
             "pointer-events-none absolute inset-0 -z-10",
-            tone === "stone" ? "pattern-chumbi" : "pattern-chumbi-dark",
+            tone === "stone" ? "bg-glow" : "bg-glow-dark",
           )}
         />
       ) : null}

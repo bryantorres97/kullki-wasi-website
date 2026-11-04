@@ -13,7 +13,6 @@ export const PRODUCT_BASE: Record<ProductKind, string> = {
 
 export const productHref = (kind: ProductKind, slug: string) => `${PRODUCT_BASE[kind]}/${slug}`;
 export const serviceHref = (slug: string) => `/productos/servicios/${slug}`;
-export const newsHref = (slug: string) => `/noticias/${slug}`;
 export const documentCategoryHref = (slug: string) => `/transparencia/${slug}`;
 
 /**
@@ -26,7 +25,7 @@ type ChangeFrequency = "daily" | "weekly" | "monthly" | "yearly";
 
 /**
  * Rutas fijas del sitio (mapa de PLAN §3) con su prioridad para el sitemap. Las dinámicas
- * (fichas, noticias, categorías) las añade `sitemap.ts` desde el CMS.
+ * (fichas, servicios, categorías) las añade `sitemap.ts` desde el CMS.
  */
 export const STATIC_ROUTES: readonly {
   path: string;
@@ -46,7 +45,6 @@ export const STATIC_ROUTES: readonly {
   { path: "/transparencia/tasas-y-tarifas", priority: 0.8, changeFrequency: "weekly" },
   { path: "/kullki-online", priority: 0.7, changeFrequency: "monthly" },
   { path: "/nosotros", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/noticias", priority: 0.7, changeFrequency: "weekly" },
   { path: "/educacion-financiera", priority: 0.6, changeFrequency: "monthly" },
   { path: "/nosotros/trabaja-con-nosotros", priority: 0.6, changeFrequency: "weekly" },
   { path: "/preguntas-frecuentes", priority: 0.6, changeFrequency: "monthly" },

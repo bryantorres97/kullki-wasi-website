@@ -23,7 +23,6 @@ import {
   getServices,
 } from "./product.service";
 import { AGENCY_POPULATE, getAgencies } from "./agency.service";
-import { NEWS_DETAIL_POPULATE, getLatestNews, getNews, getNewsBySlug } from "./news.service";
 import {
   ABOUT_POPULATE,
   CAREERS_POPULATE,
@@ -200,14 +199,6 @@ const CASES: Case[] = [
     populate: AGENCY_POPULATE,
     tags: ["agencies"],
     json: ["services"],
-  },
-  { fixture: "news", load: () => getNews(), populate: NEWS_DETAIL_POPULATE, tags: ["news"] },
-  { fixture: "news", load: () => getLatestNews(), populate: NEWS_DETAIL_POPULATE, tags: ["news"] },
-  {
-    fixture: "news",
-    load: () => getNewsBySlug("x"),
-    populate: NEWS_DETAIL_POPULATE,
-    tags: ["news", "news:x"],
   },
   { fixture: "job-offers", load: getJobOffers, populate: JOB_OFFER_POPULATE, tags: ["jobs"] },
   {

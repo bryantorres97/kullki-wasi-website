@@ -9,8 +9,8 @@ import { createHash, timingSafeEqual } from "node:crypto";
 /**
  * Qué etiquetas de caché invalida cada content type de Strapi.
  *
- * Las claves son el `model` que envía el webhook (el `singularName` del content type; para
- * las noticias es `news-article`, no `news`). Los valores son las etiquetas que declaran
+ * Las claves son el `model` que envía el webhook (el `singularName` del content type, que
+ * no siempre coincide con el nombre de la carpeta de la API). Los valores son las etiquetas que declaran
  * los services con `cacheTag`, así que este mapa es el contrato entre el CMS y la caché.
  * `revalidation.test.ts` comprueba que cada content type del CMS esté aquí o en `IGNORED`.
  */
@@ -49,7 +49,6 @@ const TAGS_BY_MODEL: Record<string, readonly string[]> = {
   service: ["services"],
   // Las ofertas muestran el nombre de su agencia.
   agency: ["agencies", "jobs"],
-  "news-article": ["news"],
   "job-offer": ["jobs"],
   "document-category": ["document-categories"],
   "rate-sheet": ["rate-sheets"],
@@ -59,16 +58,16 @@ const TAGS_BY_MODEL: Record<string, readonly string[]> = {
 const SLUG_TAG_PREFIX: Record<string, string> = {
   product: "product",
   service: "service",
-  "news-article": "news",
   "document-category": "document-category",
 };
 
 /**
  * Modelos que llegan por el webhook pero no alimentan ninguna página: los formularios
- * entrantes (el equipo cambia su estado en el panel → `entry.update`). Reconocidos para no
- * confundirlos con un content type nuevo sin conectar.
+ * entrantes (el equipo cambia su estado en el panel → `entry.update`) y `news-article`,
+ * que sigue en el CMS aunque el sitio no tiene noticias (decisión del cliente, 2026-10-30).
+ * Reconocidos para no confundirlos con un content type nuevo sin conectar.
  */
-const IGNORED_MODELS = new Set(["contact-message", "complaint", "job-application"]);
+const IGNORED_MODELS = new Set(["contact-message", "complaint", "job-application", "news-article"]);
 
 /** Todas las etiquetas de contenido: un media editado puede aparecer en cualquier página. */
 const ALL_TAGS = [...new Set(Object.values(TAGS_BY_MODEL).flat())];

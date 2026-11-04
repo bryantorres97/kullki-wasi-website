@@ -77,7 +77,7 @@ function dedupeByHref(links: Link[]): Link[] {
 /**
  * ¿La ruta actual corresponde a este enlace? Exacto para la portada; por prefijo de
  * segmento para el resto (`/productos/creditos/consumo` activa `/productos/creditos`, pero
- * `/noticias-viejas` no activa `/noticias`). La query string del enlace se ignora.
+ * `/agencias-viejas` no activa `/agencias`). La query string del enlace se ignora.
  */
 export function isActivePath(pathname: string, href: string): boolean {
   if (/^(https?:)?\/\//.test(href)) return false;

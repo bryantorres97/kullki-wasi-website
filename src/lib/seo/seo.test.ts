@@ -4,11 +4,9 @@ import {
   branchesSchema,
   breadcrumbSchema,
   jobPostingSchema,
-  newsArticleSchema,
   organizationSchema,
 } from "./structured-data";
 import type { JobOffer } from "@/types/domain/institutional";
-import type { NewsItem } from "@/types/domain/news";
 import type { Agency } from "@/types/domain/agency";
 
 describe("pageMetadata", () => {
@@ -185,39 +183,5 @@ describe("jobPostingSchema", () => {
       validThrough: "2026-11-15T23:59:59-05:00",
       jobLocation: { address: { addressLocality: "Riobamba" } },
     });
-  });
-});
-
-describe("newsArticleSchema", () => {
-  const item: NewsItem = {
-    id: "1",
-    slug: "becas",
-    title: "Becas de inglés",
-    href: "/noticias/becas",
-    excerpt: "Resumen",
-    body: "",
-    category: "campana",
-    categoryLabel: "Campaña",
-    publishedOn: "2026-07-15",
-    pinned: true,
-    attachments: [],
-    seo: {},
-  };
-
-  it("URL absoluta, fecha y organización como autor; sin imagen si no hay portada", () => {
-    const ld = newsArticleSchema(item);
-    expect(ld).toMatchObject({
-      "@type": "NewsArticle",
-      headline: "Becas de inglés",
-      description: "Resumen",
-      datePublished: "2026-07-15",
-      url: absoluteUrl("/noticias/becas"),
-    });
-    expect(ld.author).toEqual(ld.publisher);
-    expect(ld).not.toHaveProperty("image");
-  });
-
-  it("la descripción SEO tiene prioridad sobre el resumen", () => {
-    expect(newsArticleSchema({ ...item, seo: { description: "SEO" } }).description).toBe("SEO");
   });
 });

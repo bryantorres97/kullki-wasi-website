@@ -1,5 +1,6 @@
-import { Landmark, ShieldCheck } from "lucide-react";
-import { SEPS_SEGMENT } from "@/config/institution";
+import { Landmark, ShieldCheck, type LucideIcon } from "lucide-react";
+import Image from "next/image";
+import { REGULATOR_LOGOS, SEPS_SEGMENT } from "@/config/institution";
 import { cn } from "@/lib/utils/cn";
 
 const badgeBase =
@@ -9,6 +10,41 @@ const tones = {
   light: "border-surface-200 bg-white text-ink",
   dark: "border-white/20 bg-white/5 text-white",
 } as const;
+
+/**
+ * Logo del organismo sobre una pastilla blanca (los logos oficiales asumen fondo claro) o,
+ * mientras no exista el archivo, el icono de línea. Decorativo: el nombre del organismo
+ * siempre va en texto junto al sello.
+ */
+export function RegulatorMark({
+  logo,
+  icon: Icon,
+  tone = "light",
+  className,
+}: {
+  logo: string | null;
+  icon: LucideIcon;
+  tone?: keyof typeof tones;
+  className?: string;
+}) {
+  if (logo) {
+    return (
+      <span className={cn("relative block h-10 w-24 shrink-0 rounded-sm bg-white", className)}>
+        <Image src={logo} alt="" fill sizes="96px" className="object-contain p-1" />
+      </span>
+    );
+  }
+  return (
+    <Icon
+      aria-hidden
+      className={cn(
+        "size-8 shrink-0",
+        tone === "light" ? "text-brand-600" : "text-accent-500",
+        className,
+      )}
+    />
+  );
+}
 
 export const COSEDE_URL = "https://www.cosede.gob.ec";
 export const SEPS_URL = "https://www.seps.gob.ec";
@@ -39,10 +75,7 @@ export function CosedeBadge({
         className,
       )}
     >
-      <ShieldCheck
-        aria-hidden
-        className={cn("size-8 shrink-0", tone === "light" ? "text-brand-600" : "text-accent-500")}
-      />
+      <RegulatorMark logo={REGULATOR_LOGOS.cosede} icon={ShieldCheck} tone={tone} />
       <span className="flex flex-col">
         <span className="font-display text-sm font-bold">Depósitos asegurados por COSEDE</span>
         <span className={cn("text-caption", tone === "light" ? "text-ink-muted" : "text-white/80")}>
@@ -75,10 +108,7 @@ export function SepsBadge({
         className,
       )}
     >
-      <Landmark
-        aria-hidden
-        className={cn("size-8 shrink-0", tone === "light" ? "text-brand-600" : "text-accent-500")}
-      />
+      <RegulatorMark logo={REGULATOR_LOGOS.seps} icon={Landmark} tone={tone} />
       <span className="flex flex-col">
         <span className="font-display text-sm font-bold">Supervisada por la SEPS</span>
         <span className={cn("text-caption", tone === "light" ? "text-ink-muted" : "text-white/80")}>

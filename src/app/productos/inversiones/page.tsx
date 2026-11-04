@@ -111,7 +111,7 @@ export default async function InvestmentsPage() {
       </section>
 
       {investment ? (
-        <SectionSlant tone="dark" pattern="chumbi" cut="both" aria-labelledby="calcula">
+        <SectionSlant tone="dark" pattern="glow" cut="both" aria-labelledby="calcula">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-center lg:gap-20">
             <SectionHeading
               id="calcula"

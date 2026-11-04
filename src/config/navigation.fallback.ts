@@ -69,7 +69,6 @@ export const NAVIGATION_FALLBACK: Navigation = {
         link("Gobernanza", "/nosotros/gobernanza"),
         link("Responsabilidad social", "/nosotros/responsabilidad-social"),
         link("Trabaja con nosotros", "/nosotros/trabaja-con-nosotros"),
-        link("Noticias", "/noticias"),
         link("Transparencia", "/transparencia"),
       ],
     },
@@ -90,7 +89,6 @@ export const NAVIGATION_FALLBACK: Navigation = {
         link("Nosotros", "/nosotros"),
         link("Gobernanza", "/nosotros/gobernanza"),
         link("Transparencia", "/transparencia"),
-        link("Noticias", "/noticias"),
       ],
     },
     {

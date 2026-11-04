@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { MountainLines } from "@/components/brand/mountain-lines";
 import { AppStoreButtons } from "@/components/brand/social";
+import { Reveal, RevealGroup } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { resolveIcon } from "@/lib/icons";
 import type { Feature, Image as CmsImage, Link as CmsLink } from "@/types/domain/shared";
@@ -43,11 +44,11 @@ export function DigitalBanking({
             intro="Consulta, transfiere y paga desde donde estés, con la seguridad de siempre."
           />
           {features.length ? (
-            <ul className="flex flex-col gap-5">
+            <RevealGroup as="ul" className="flex flex-col gap-5">
               {features.slice(0, 3).map((feature) => {
                 const Icon = resolveIcon(feature.icon);
                 return (
-                  <li key={feature.title} className="flex items-start gap-4">
+                  <Reveal as="li" key={feature.title} className="flex items-start gap-4">
                     <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-brand-700 shadow-card">
                       <Icon aria-hidden className="size-5" strokeWidth={1.75} />
                     </span>
@@ -59,10 +60,10 @@ export function DigitalBanking({
                         <span className="text-ink-muted">{feature.description}</span>
                       ) : null}
                     </span>
-                  </li>
+                  </Reveal>
                 );
               })}
-            </ul>
+            </RevealGroup>
           ) : null}
           <div className="flex flex-wrap items-center gap-4">
             <AppStoreButtons appStoreUrl={appStoreUrl} playStoreUrl={playStoreUrl} />
@@ -97,7 +98,7 @@ export function DigitalBanking({
 
 export function PhoneMockup({ screen }: { screen?: CmsImage }) {
   return (
-    <div aria-hidden className="relative w-64 sm:w-72">
+    <div aria-hidden className="relative w-64 animate-float sm:w-72">
       {/* Halo amarillo detrás del teléfono: eco del sello de cifras. */}
       <span className="absolute inset-x-6 top-10 bottom-0 -z-10 translate-x-5 rounded-[2.75rem] bg-accent-500" />
       <div className="relative aspect-[9/19] overflow-hidden rounded-[2.75rem] border-[10px] border-ink bg-white shadow-card">

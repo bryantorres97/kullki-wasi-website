@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { buildSitemap } from "@/lib/seo/sitemap";
-import { getNewsSlugs } from "@/services/news.service";
 import { getProductSlugs, getServiceSlugs } from "@/services/product.service";
 import { getDocumentCategorySlugs } from "@/services/transparency.service";
 
@@ -18,13 +17,12 @@ async function slugs(load: () => Promise<string[]>, what: string): Promise<strin
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [savings, credits, investments, services, news, categories] = await Promise.all([
+  const [savings, credits, investments, services, categories] = await Promise.all([
     slugs(() => getProductSlugs("savings"), "ahorros"),
     slugs(() => getProductSlugs("credit"), "créditos"),
     slugs(() => getProductSlugs("investment"), "inversiones"),
     slugs(getServiceSlugs, "servicios"),
-    slugs(() => getNewsSlugs(), "noticias"),
     slugs(getDocumentCategorySlugs, "categorías de transparencia"),
   ]);
-  return buildSitemap({ savings, credits, investments, services, news, categories });
+  return buildSitemap({ savings, credits, investments, services, categories });
 }

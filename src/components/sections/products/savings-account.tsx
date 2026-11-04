@@ -212,7 +212,7 @@ function AccountImage({ product, className }: { product: Product; className?: st
           className={product.cover ? "object-cover" : "object-contain p-12"}
         />
       ) : (
-        <span aria-hidden className="absolute inset-0 pattern-chumbi" />
+        <span aria-hidden className="absolute inset-0 bg-glow" />
       )}
     </div>
   );

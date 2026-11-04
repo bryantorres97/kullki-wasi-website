@@ -56,7 +56,7 @@ describe("isActivePath", () => {
 
   it("por segmento, no por prefijo de texto", () => {
     expect(isActivePath("/productos/creditos/consumo", "/productos/creditos")).toBe(true);
-    expect(isActivePath("/noticias-viejas", "/noticias")).toBe(false);
+    expect(isActivePath("/agencias-viejas", "/agencias")).toBe(false);
   });
 
   it("ignora query y externos", () => {

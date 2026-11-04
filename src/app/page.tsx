@@ -5,12 +5,13 @@ import { AgencyTeaser } from "@/components/sections/home/agency-teaser";
 import { CampaignDialog } from "@/components/sections/home/campaign-dialog";
 import { DigitalBanking } from "@/components/sections/home/digital-banking";
 import { HeroSlider } from "@/components/sections/home/hero-slider";
-import { LatestNews } from "@/components/sections/home/latest-news";
 import { ProductHighlights } from "@/components/sections/home/product-highlights";
 import { PromoSpotlight } from "@/components/sections/home/promo-spotlight";
 import { QuickActions } from "@/components/sections/home/quick-actions";
 import { RadioPlayer } from "@/components/sections/home/radio-player";
-import { RateTeaser } from "@/components/sections/home/rate-teaser";
+// Simulador «Tasa del mes» (Credi Avanza) en pausa por decisión del cliente; se reactiva
+// descomentando este import, la carga de `rates` y el bloque <RateTeaser> de abajo.
+// import { RateTeaser } from "@/components/sections/home/rate-teaser";
 import { RegulatoryStrip } from "@/components/sections/home/regulatory-strip";
 import { TrustStats } from "@/components/sections/home/trust-stats";
 import { AGENCIES_FALLBACK, LEGAL_NAME } from "@/config/institution";
@@ -22,15 +23,14 @@ import { isPromoActive, mapHomePage } from "@/mappers/home.mapper";
 import { mapSiteSettings } from "@/mappers/site.mapper";
 import { getAgencies } from "@/services/agency.service";
 import { getHomePage } from "@/services/home.service";
-import { getLatestNews } from "@/services/news.service";
-import { getRatesConfig } from "@/services/rates.service";
+// import { getRatesConfig } from "@/services/rates.service";
 import { getSiteSettings } from "@/services/site.service";
 import { getOnlineBankingPage } from "@/services/support.service";
-import type { RatesResult } from "@/types/domain/rates";
+// import type { RatesResult } from "@/types/domain/rates";
 
 /** Portada vacía: sin CMS se ven las secciones que no dependen de él (cifras, regulación…). */
 const EMPTY_HOME = mapHomePage({ id: 0, documentId: "" });
-const RATES_UNAVAILABLE: RatesResult = { available: false, reason: "CMS no disponible" };
+// const RATES_UNAVAILABLE: RatesResult = { available: false, reason: "CMS no disponible" };
 
 export async function generateMetadata(): Promise<Metadata> {
   const home = await withFallback(getHomePage, EMPTY_HOME, "home-page");
@@ -47,12 +47,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [home, settings, rates, online, news, agencies, years, now] = await Promise.all([
+  const [home, settings, online, agencies, years, now] = await Promise.all([
     withFallback(getHomePage, EMPTY_HOME, "home-page"),
     withFallback(getSiteSettings, mapSiteSettings({ id: 0, documentId: "" }), "site-settings"),
-    withFallback(getRatesConfig, RATES_UNAVAILABLE, "tasas"),
+    // withFallback(getRatesConfig, RATES_UNAVAILABLE, "tasas"),
     withFallback(getOnlineBankingPage, null, "online-banking-page"),
-    withFallback(() => getLatestNews(3), [], "noticias"),
     withFallback(getAgencies, [], "agencias"),
     cachedYearsOfService(),
     cachedNow(),
@@ -85,7 +84,7 @@ export default async function HomePage() {
 
       {promo ? <PromoSpotlight promo={promo} /> : null}
 
-      <RateTeaser rates={rates} />
+      {/* <RateTeaser rates={rates} /> */}
 
       <DigitalBanking
         features={online?.features ?? []}
@@ -94,8 +93,6 @@ export default async function HomePage() {
         appStoreUrl={settings.appStoreUrl}
         playStoreUrl={settings.playStoreUrl}
       />
-
-      <LatestNews items={news} />
 
       {home.showRadio && settings.radioStreamUrl ? (
         <RadioPlayer streamUrl={settings.radioStreamUrl} />

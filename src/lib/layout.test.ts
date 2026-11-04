@@ -67,7 +67,6 @@ describe("buildSitemap", () => {
     credits: [],
     investments: [],
     services: [],
-    news: [],
     categories: [],
   };
 
@@ -77,16 +76,16 @@ describe("buildSitemap", () => {
     expect(map.every((e) => /^https?:\/\//.test(e.url))).toBe(true);
   });
 
-  it("añade fichas, noticias y categorías sin duplicar", () => {
+  it("añade fichas, servicios y categorías sin duplicar", () => {
     const map = buildSitemap({
       ...empty,
       credits: ["consumo"],
-      news: ["n1"],
+      services: ["kullki-giro"],
       categories: ["balances", "tasas-y-tarifas"],
     });
     const urls = map.map((e) => e.url);
     expect(urls.some((u) => u.endsWith("/productos/creditos/consumo"))).toBe(true);
-    expect(urls.some((u) => u.endsWith("/noticias/n1"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/productos/servicios/kullki-giro"))).toBe(true);
     expect(urls.filter((u) => u.endsWith("/transparencia/tasas-y-tarifas"))).toHaveLength(1);
   });
 });

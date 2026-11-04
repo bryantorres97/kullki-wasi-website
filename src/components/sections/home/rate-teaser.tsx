@@ -50,7 +50,7 @@ export function RateTeaser({ rates }: { rates: RatesResult }) {
     >
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 pattern-chumbi-dark opacity-50"
+        className="pointer-events-none absolute inset-0 -z-10 bg-glow-dark opacity-50"
       />
       <div className="shell grid gap-12 section-y lg:grid-cols-[1fr_minmax(0,28rem)] lg:items-center lg:gap-20">
         <div className="flex flex-col gap-6">

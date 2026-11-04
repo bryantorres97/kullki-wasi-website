@@ -637,15 +637,15 @@ export default function StyleguidePage() {
 
       <Section id="bandas" title="Bandas y patrones">
         <div className="space-y-0 overflow-hidden rounded-lg">
-          <SectionSlant pattern="chumbi">
-            <Eyebrow tone="light">Banda verde · chumbi</Eyebrow>
+          <SectionSlant pattern="glow">
+            <Eyebrow tone="light">Banda verde · resplandor</Eyebrow>
             <p className="mt-3 font-display text-display-md font-bold">Unidos somos fuertes</p>
           </SectionSlant>
           <SectionSlant tone="stone" cut="both" pattern="mountain" className="-mt-[4vw]">
             <Eyebrow>Banda piedra · montaña</Eyebrow>
             <p className="mt-3 font-display text-display-md font-bold">Corte superior e inferior</p>
           </SectionSlant>
-          <SectionSlant tone="dark" cut="top" pattern="chumbi" className="-mt-[4vw]">
+          <SectionSlant tone="dark" cut="top" pattern="glow" className="-mt-[4vw]">
             <Eyebrow tone="light">Banda oscura</Eyebrow>
             <div className="mt-4">
               <RateSeal value={whole.format(MEMBERS)} label="socios" />

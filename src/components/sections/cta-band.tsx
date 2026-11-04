@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { SectionSlant } from "@/components/brand/section-slant";
+import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";
 import type { CtaBand as CtaBandData } from "@/types/domain/shared";
@@ -12,7 +13,7 @@ import type { CtaBand as CtaBandData } from "@/types/domain/shared";
 export function CtaBand({ band }: { band: CtaBandData }) {
   const yellow = band.tone === "yellow";
   const content = (
-    <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+    <Reveal className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
       <div className="flex max-w-2xl flex-col gap-3">
         <h2 className={cn("text-display-md", yellow ? "text-ink" : "text-white")}>{band.title}</h2>
         {band.text ? (
@@ -50,7 +51,7 @@ export function CtaBand({ band }: { band: CtaBandData }) {
           })}
         </div>
       ) : null}
-    </div>
+    </Reveal>
   );
 
   if (yellow) {

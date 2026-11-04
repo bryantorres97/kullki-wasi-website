@@ -50,7 +50,7 @@ export async function Footer({
     <footer className="relative isolate bg-brand-900 text-white">
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 pattern-chumbi-dark opacity-60"
+        className="pointer-events-none absolute inset-0 -z-10 bg-glow-dark opacity-60"
       />
       <h2 className="sr-only">Información de la cooperativa</h2>
 

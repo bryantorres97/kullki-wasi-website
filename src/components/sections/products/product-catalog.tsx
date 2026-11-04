@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Reveal, RevealGroup } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/sections/section-heading";
 import {
   AUDIENCE_FILTERS,
@@ -83,13 +84,13 @@ export function ProductCatalog({
                 href: KIND_LABEL[kind].path,
               }}
             />
-            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <RevealGroup as="ul" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {items.map((product) => (
-                <li key={product.slug}>
+                <Reveal as="li" key={product.slug}>
                   <ProductCard product={product} />
-                </li>
+                </Reveal>
               ))}
-            </ul>
+            </RevealGroup>
           </section>
         );
       })}
@@ -102,13 +103,13 @@ export function ProductCatalog({
             title="Giros, pagos y canales para tu día a día"
             link={{ label: "Ver servicios", href: "/productos/servicios" }}
           />
-          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <RevealGroup as="ul" className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
-              <li key={service.slug}>
+              <Reveal as="li" key={service.slug}>
                 <ServiceCard service={service} />
-              </li>
+              </Reveal>
             ))}
-          </ul>
+          </RevealGroup>
         </section>
       ) : null}
     </div>

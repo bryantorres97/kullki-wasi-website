@@ -58,10 +58,7 @@ export function MobileNav({
           onClick={closeOnLink}
           className="fixed inset-0 isolate z-50 flex flex-col overflow-y-auto bg-brand-900 text-white data-[state=closed]:animate-slide-out-right data-[state=open]:animate-slide-in-right lg:hidden"
         >
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-0 -z-10 pattern-chumbi-dark"
-          />
+          <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow-dark" />
           <div className="shell flex h-16 shrink-0 items-center justify-between">
             <Logo tone="white" className="h-9 w-auto" title="" />
             <DialogPrimitive.Title className="sr-only">Menú</DialogPrimitive.Title>

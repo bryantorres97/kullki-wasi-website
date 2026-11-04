@@ -12,7 +12,7 @@ test.describe("portada", () => {
   test("tiene un único H1 y las secciones principales", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("h1")).toHaveCount(1);
-    for (const name of ["Soluciones para cada etapa de tu vida", "Lo que pasa en tu cooperativa"]) {
+    for (const name of ["Soluciones para cada etapa de tu vida", "Tu dinero, protegido y supervisado"]) {
       await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
     }
     await expect(page.getByRole("navigation", { name: "Accesos rápidos" })).toBeVisible();

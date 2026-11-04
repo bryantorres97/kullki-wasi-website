@@ -43,17 +43,17 @@ describe("POST /api/revalidate", () => {
     expect(res.status).toBe(200);
   });
 
-  it("publicar una noticia invalida `news` y su slug con stale-while-revalidate", async () => {
+  it("publicar un producto invalida `products` y su slug con stale-while-revalidate", async () => {
     const res = await POST(
-      request({ event: "entry.publish", model: "news-article", entry: { slug: "feria-2026" } }),
+      request({ event: "entry.publish", model: "product", entry: { slug: "consumo" } }),
     );
     expect(await res.json()).toEqual({
       revalidated: true,
-      tags: ["news", "news:feria-2026"],
+      tags: ["products", "product:consumo"],
       unmapped: false,
     });
-    expect(revalidateTag).toHaveBeenCalledWith("news", "max");
-    expect(revalidateTag).toHaveBeenCalledWith("news:feria-2026", "max");
+    expect(revalidateTag).toHaveBeenCalledWith("products", "max");
+    expect(revalidateTag).toHaveBeenCalledWith("product:consumo", "max");
   });
 
   it("modelo desconocido → 200 con `unmapped: true` y un aviso en el log", async () => {

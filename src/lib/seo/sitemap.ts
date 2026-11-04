@@ -1,11 +1,5 @@
 import type { MetadataRoute } from "next";
-import {
-  STATIC_ROUTES,
-  documentCategoryHref,
-  newsHref,
-  productHref,
-  serviceHref,
-} from "@/config/routes";
+import { STATIC_ROUTES, documentCategoryHref, productHref, serviceHref } from "@/config/routes";
 import { absoluteUrl } from "./metadata";
 
 export interface DynamicRoutes {
@@ -13,7 +7,6 @@ export interface DynamicRoutes {
   credits: string[];
   investments: string[];
   services: string[];
-  news: string[];
   categories: string[];
 }
 
@@ -40,7 +33,6 @@ export function buildSitemap(routes: DynamicRoutes): MetadataRoute.Sitemap {
     ...routes.credits.map((slug) => entry(productHref("credit", slug), 0.8, "monthly")),
     ...routes.investments.map((slug) => entry(productHref("investment", slug), 0.7, "monthly")),
     ...routes.services.map((slug) => entry(serviceHref(slug), 0.6, "monthly")),
-    ...routes.news.map((slug) => entry(newsHref(slug), 0.5, "monthly")),
     ...routes.categories.map((slug) => entry(documentCategoryHref(slug), 0.6, "monthly")),
   ];
 

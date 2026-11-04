@@ -62,7 +62,7 @@ export function CreditCard({ product }: { product: Product }) {
             className="object-cover"
           />
         ) : (
-          <span aria-hidden className="absolute inset-0 pattern-chumbi" />
+          <span aria-hidden className="absolute inset-0 bg-glow" />
         )}
         {terms ? (
           <span className="absolute bottom-0 left-0 flex items-baseline gap-1 rounded-tr-lg bg-brand-900 px-4 py-2 font-display text-white">

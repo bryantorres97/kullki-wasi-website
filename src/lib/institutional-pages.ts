@@ -1,4 +1,4 @@
-import { Briefcase, HandHeart, Landmark, Newspaper } from "lucide-react";
+import { Briefcase, HandHeart, Landmark } from "lucide-react";
 import type { Metadata } from "next";
 import type { SubnavItem } from "@/components/sections/institutional/subnav-cards";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -85,12 +85,6 @@ export const MORE_ABOUT: SubnavItem[] = [
     description: "Vacantes abiertas y cómo postular.",
     href: "/nosotros/trabaja-con-nosotros",
     icon: Briefcase,
-  },
-  {
-    title: "Noticias",
-    description: "Campañas, comunicados y eventos de la cooperativa.",
-    href: "/noticias",
-    icon: Newspaper,
   },
 ];
 

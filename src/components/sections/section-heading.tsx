@@ -2,11 +2,13 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Eyebrow } from "@/components/brand/eyebrow";
+import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils/cn";
 
 /**
  * Cabecera de sección: `Eyebrow` + H2 + entradilla, con un enlace opcional alineado a la
- * derecha en escritorio («Todas las noticias →»). Una sola forma en todo el sitio.
+ * derecha en escritorio («Ver todos los productos →»). Una sola forma en todo el sitio.
+ * Entra con `Reveal` al llegar al viewport.
  */
 export function SectionHeading({
   eyebrow,
@@ -28,7 +30,7 @@ export function SectionHeading({
 }) {
   const dark = tone === "dark";
   return (
-    <div
+    <Reveal
       className={cn(
         "flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10",
         className,
@@ -58,6 +60,6 @@ export function SectionHeading({
           />
         </Link>
       ) : null}
-    </div>
+    </Reveal>
   );
 }

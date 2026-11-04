@@ -1,6 +1,5 @@
-import { ArrowRight, HandHeart, Leaf } from "lucide-react";
+import { HandHeart, Leaf } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { IconBadge } from "@/components/brand/icon-badge";
 import { MountainLines } from "@/components/brand/mountain-lines";
 import { PageHeader } from "@/components/layout/page-header";
@@ -72,19 +71,6 @@ export default async function SocialResponsibilityPage() {
         eyebrow="Ambiental"
         icon="environmental"
       />
-
-      <section className="shell pb-4">
-        <Link
-          href="/noticias?categoria=evento"
-          className="group flex items-center justify-between gap-4 rounded-lg bg-brand-900 px-6 py-5 font-display font-semibold text-white hover:bg-brand-700 focus-visible:focus-ring"
-        >
-          Mira nuestros eventos y actividades en Noticias
-          <ArrowRight
-            aria-hidden
-            className="size-5 text-accent-500 transition-transform group-hover:translate-x-1"
-          />
-        </Link>
-      </section>
 
       <SubnavCards title="Conoce más de la cooperativa" items={moreAboutExcept(PATH)} />
     </>

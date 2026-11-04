@@ -18,9 +18,9 @@ describe("planFor · del webhook a las etiquetas de caché", () => {
   });
 
   it("una entrada de colección invalida la colección y su slug", () => {
-    expect(planFor({ model: "news-article", entry: { slug: "feria-2026" } }).tags).toEqual([
-      "news",
-      "news:feria-2026",
+    expect(planFor({ model: "service", entry: { slug: "seguro-vida" } }).tags).toEqual([
+      "services",
+      "service:seguro-vida",
     ]);
     expect(planFor({ model: "product", entry: { slug: "consumo" } }).tags).toEqual([
       "products",
@@ -38,12 +38,12 @@ describe("planFor · del webhook a las etiquetas de caché", () => {
     const { tags, unmapped } = planFor({ event: "media.update" });
     expect(unmapped).toBe(false);
     expect(tags).toEqual(
-      expect.arrayContaining(["home-page", "products", "news", "site-settings"]),
+      expect.arrayContaining(["home-page", "products", "services", "site-settings"]),
     );
   });
 
-  it("los formularios entrantes se reconocen y no invalidan nada", () => {
-    for (const model of ["contact-message", "complaint", "job-application"]) {
+  it("los formularios entrantes y las noticias se reconocen y no invalidan nada", () => {
+    for (const model of ["contact-message", "complaint", "job-application", "news-article"]) {
       expect(planFor({ event: "entry.update", model })).toEqual({ tags: [], unmapped: false });
     }
   });

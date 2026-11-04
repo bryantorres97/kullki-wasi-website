@@ -345,7 +345,7 @@ export function ServiceBlock({ service, reverse }: BlockProps) {
               className="object-cover"
             />
           ) : (
-            <span aria-hidden className="absolute inset-0 pattern-chumbi" />
+            <span aria-hidden className="absolute inset-0 bg-glow" />
           )}
         </div>
         <div className="flex flex-col gap-6">
