@@ -27,14 +27,14 @@
       {
         "id": 376,
         "title": "Recibe confirmación",
-        "description": "Recibirás un correo de confirmación con el número único de seguimiento de tu caso.",
+        "description": "Al enviarlo verás en pantalla el mensaje de confirmación del formulario.",
         "icon": null,
         "media": null
       },
       {
         "id": 377,
         "title": "Revisión y respuesta",
-        "description": "Nuestro equipo revisará tu caso y te contactará en un plazo máximo de 15 días hábiles.",
+        "description": "Nuestro equipo revisará tu caso y te contactará al teléfono que indicaste.",
         "icon": null,
         "media": null
       }
