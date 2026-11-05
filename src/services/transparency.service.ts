@@ -14,7 +14,12 @@ import {
   mapRateSheet,
   mapTransparencyPage,
 } from "@/mappers/transparency.mapper";
-import type { DocumentCategory, RateSheet, TransparencyPage } from "@/types/domain/transparency";
+import type {
+  DocumentCategory,
+  DocumentSection,
+  RateSheet,
+  TransparencyPage,
+} from "@/types/domain/transparency";
 
 export const TRANSPARENCY_POPULATE = { header: PAGE_HEADER, indicators: STAT, seo: SEO };
 
@@ -30,7 +35,8 @@ export async function getTransparencyPage(): Promise<TransparencyPage> {
 }
 
 export const DOCUMENT_CATEGORY_POPULATE = {
-  periods: nested({ documents: ATTACHMENT }),
+  documents: ATTACHMENT,
+  subcategories: nested({ documents: ATTACHMENT }),
 };
 
 const categoryList = (filters: Record<string, unknown>) =>
@@ -62,14 +68,17 @@ export async function getDocumentCategoryBySlug(slug: string): Promise<DocumentC
 }
 
 /**
- * Para `generateStaticParams` de `/transparencia/[categoria]`. Excluye los slugs que
- * chocan con rutas estáticas (`tasas-y-tarifas`): esa categoría se muestra dentro de la
- * página estática, no en la dinámica.
+ * Para `generateStaticParams` de `[categoria]`. En Transparencia excluye los slugs que chocan
+ * con rutas estáticas (`tasas-y-tarifas`): esa categoría se muestra dentro de la página
+ * estática, no en la dinámica.
  */
-export async function getDocumentCategorySlugs(): Promise<string[]> {
+export async function getDocumentCategorySlugs(
+  section: DocumentSection = "transparencia",
+): Promise<string[]> {
   return (await getDocumentCategories())
+    .filter((c) => c.section === section)
     .map((c) => c.slug)
-    .filter((slug) => !RESERVED_TRANSPARENCY_SLUGS.has(slug));
+    .filter((slug) => section !== "transparencia" || !RESERVED_TRANSPARENCY_SLUGS.has(slug));
 }
 
 export const RATE_SHEET_POPULATE = { file: MEDIA };

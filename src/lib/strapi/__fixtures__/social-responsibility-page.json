@@ -1,15 +1,15 @@
 {
   "data": {
-    "id": 6,
+    "id": 8,
     "documentId": "tyx9hfo8qawu8fhzv2jr158n",
     "slogan": null,
     "createdAt": "2026-10-29T21:57:08.352Z",
-    "updatedAt": "2026-10-29T22:46:05.561Z",
-    "publishedAt": "2026-10-29T22:46:12.831Z",
+    "updatedAt": "2026-11-05T16:44:58.930Z",
+    "publishedAt": "2026-11-05T16:45:09.184Z",
     "header": {
-      "id": 126,
+      "id": 170,
       "eyebrow": "Nosotros",
-      "title": "Responsabilidad Social",
+      "title": "Responsabilidad social y ambiental",
       "intro": "Nuestro compromiso con el medio ambiente y el desarrollo social de nuestras comunidades.",
       "poster": {
         "id": 39,
@@ -89,36 +89,151 @@
       "links": []
     },
     "social": {
-      "id": 19,
-      "title": "Compromiso Social",
-      "body": null,
-      "video": null,
+      "id": 27,
+      "title": "Balance Social",
+      "body": "La Cooperativa de Ahorro y Crédito Kullki Wasi Ltda. se caracteriza por su esencia social, contribuyendo activa y voluntariamente al desarrollo social, económico y ambiental de sus grupos de interés, tanto internos como externos, prevaleciendo ante todo el trabajo del ser humano y el desarrollo socioeconómico que ha permitido generar la confianza de nuestros socios, quienes día a día creen en nuestra institución.",
+      "highlights": [
+        {
+          "id": 441,
+          "title": "Desarrollo integral",
+          "description": "Social, económico y ambiental.",
+          "icon": "trending-up",
+          "media": null
+        },
+        {
+          "id": 442,
+          "title": "Grupos de interés",
+          "description": "Internos y externos.",
+          "icon": "users",
+          "media": null
+        },
+        {
+          "id": 443,
+          "title": "El ser humano primero",
+          "description": "Prevalece ante todo su trabajo.",
+          "icon": "heart",
+          "media": null
+        },
+        {
+          "id": 444,
+          "title": "Confianza",
+          "description": "La de los socios que día a día creen en nosotros.",
+          "icon": "handshake",
+          "media": null
+        }
+      ],
+      "video": {
+        "id": 21,
+        "title": "Kullki Wasi Ltda.: murales en tiempos de COVID",
+        "youtubeId": "0opuVtBhrsc",
+        "poster": null
+      },
+      "badge": null,
+      "link": null,
       "gallery": []
     },
     "environmental": {
-      "id": 20,
-      "title": "Responsabilidad Ambiental",
-      "body": null,
-      "video": null,
+      "id": 28,
+      "title": "Prácticas Ambientales",
+      "body": "La Cooperativa de Ahorro y Crédito Kullki Wasi se encamina a reciclar del ambiente y su entorno botellas plásticas, cartones y papeles, como una práctica de cultura ambiental y reducción de la contaminación, promoviendo el ahorro programado en los niños, la familia y las empresas, mediante alianzas estratégicas.",
+      "highlights": [
+        {
+          "id": 445,
+          "title": "Reciclaje",
+          "description": "Botellas plásticas, cartones y papeles.",
+          "icon": "recycle",
+          "media": null
+        },
+        {
+          "id": 446,
+          "title": "Cultura ambiental",
+          "description": "Una práctica para reducir la contaminación.",
+          "icon": "sprout",
+          "media": null
+        },
+        {
+          "id": 447,
+          "title": "Ahorro programado",
+          "description": "En niños, familias y empresas.",
+          "icon": "piggy-bank",
+          "media": null
+        },
+        {
+          "id": 448,
+          "title": "Alianzas estratégicas",
+          "description": "Para llevar estas prácticas más lejos.",
+          "icon": "handshake",
+          "media": null
+        }
+      ],
+      "video": {
+        "id": 22,
+        "title": "Hormiguita Ecológica",
+        "youtubeId": "IKOYDiHMtcM",
+        "poster": null
+      },
+      "badge": {
+        "id": 23,
+        "documentId": "h2lzhtvli9shswiwd6f3lupq",
+        "name": "ahorro ecologico.png",
+        "alternativeText": "Logotipo de Ahorro Ecológico",
+        "caption": null,
+        "focalPoint": null,
+        "width": 370,
+        "height": 147,
+        "formats": {
+          "thumbnail": {
+            "ext": ".png",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/thumbnail_ahorro_ecologico_4e9854ecfa.png",
+            "etag": "5ca9a43fe8b9ba7d4a1b3acb6c8144f9",
+            "hash": "thumbnail_ahorro_ecologico_4e9854ecfa",
+            "mime": "image/png",
+            "name": "thumbnail_ahorro ecologico.png",
+            "path": null,
+            "size": 35.44,
+            "width": 245,
+            "height": 97,
+            "sizeInBytes": 35443
+          }
+        },
+        "hash": "ahorro_ecologico_4e9854ecfa",
+        "ext": ".png",
+        "mime": "image/png",
+        "size": 21.3,
+        "url": "https://d165cofwb4sfkk.cloudfront.net/ahorro_ecologico_4e9854ecfa.png",
+        "previewUrl": null,
+        "provider": "@strapi/provider-upload-aws-s3",
+        "provider_metadata": null,
+        "createdAt": "2026-10-29T21:54:10.235Z",
+        "updatedAt": "2026-10-29T21:54:10.235Z",
+        "publishedAt": "2026-10-29T21:54:10.235Z"
+      },
+      "link": {
+        "id": 690,
+        "label": "Conoce el Ahorro Ecológico",
+        "href": "/productos/ahorros/ahorro-ecologico",
+        "isExternal": false,
+        "variant": "primary"
+      },
       "gallery": []
     },
     "programs": [
       {
-        "id": 308,
+        "id": 449,
         "title": "Cuidado Ambiental",
-        "description": "Promovemos prácticas sostenibles, reforestación y conciencia ecológica en las comunidades donde operamos.",
+        "description": "Promovemos el reciclaje, la cultura ambiental y la reducción de la contaminación en las comunidades donde operamos.",
         "icon": "tree-pine",
         "media": null
       },
       {
-        "id": 309,
+        "id": 450,
         "title": "Desarrollo Comunitario",
         "description": "Invertimos en educación, salud y emprendimiento para fortalecer el tejido social de nuestras comunidades indígenas y rurales.",
         "icon": "handshake",
         "media": null
       },
       {
-        "id": 310,
+        "id": 451,
         "title": "Inclusión Financiera",
         "description": "Acercamos servicios financieros accesibles a sectores tradicionalmente excluidos, impulsando la equidad económica.",
         "icon": "heart",
@@ -126,8 +241,8 @@
       }
     ],
     "seo": {
-      "id": 366,
-      "metaTitle": "Responsabilidad social | Kullki Wasi",
+      "id": 457,
+      "metaTitle": "Responsabilidad social y ambiental | Kullki Wasi",
       "metaDescription": "Nuestro compromiso con las comunidades y el ambiente.",
       "shareImage": null
     }

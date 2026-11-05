@@ -12,6 +12,7 @@ const cents = new Intl.NumberFormat("es-EC", {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
+const rate1 = new Intl.NumberFormat("es-EC", { maximumFractionDigits: 1 });
 const date = new Intl.DateTimeFormat("es-EC", {
   day: "numeric",
   month: "long",
@@ -46,3 +47,7 @@ const localDate = new Intl.DateTimeFormat("es-EC", {
 
 /** Fecha del navegador en su zona horaria («30 de octubre de 2026»). */
 export const formatLocalDate = (d: Date) => localDate.format(d);
+
+/** Peso de un archivo a partir de los KB de Strapi: `18 KB`, `2,4 MB`. */
+export const formatFileSize = (kb: number) =>
+  kb < 1024 ? `${Math.max(1, Math.round(kb))} KB` : `${rate1.format(kb / 1024)} MB`;

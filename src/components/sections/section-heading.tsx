@@ -42,7 +42,10 @@ export function SectionHeading({
           {title}
         </h2>
         {intro ? (
-          <p className={cn("text-body-lg", dark ? "text-white/85" : "text-ink-muted")}>{intro}</p>
+          // `div`: la entradilla puede ser markdown, y un `<p>` no admite bloques dentro.
+          <div className={cn("text-body-lg", dark ? "text-white/85" : "text-ink-muted")}>
+            {intro}
+          </div>
         ) : null}
       </div>
       {link ? (

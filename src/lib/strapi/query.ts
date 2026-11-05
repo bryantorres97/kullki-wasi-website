@@ -39,4 +39,5 @@ export const STAT: Populate = PLAIN;
 export const FAQ_ITEM: Populate = PLAIN;
 export const CTA_BAND: Populate = nested({ links: LINK });
 export const VIDEO: Populate = nested({ poster: MEDIA });
-export const ATTACHMENT: Populate = nested({ file: MEDIA });
+/** Con `size`: los documentos muestran su peso antes de abrirlos. */
+export const ATTACHMENT: Populate = nested({ file: { fields: [...mediaFields, "size"] } });

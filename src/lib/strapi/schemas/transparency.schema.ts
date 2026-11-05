@@ -1,5 +1,6 @@
 import { z } from "zod";
 import {
+  bool,
   component,
   date,
   entry,
@@ -27,9 +28,14 @@ export const transparencyPageSchema = z.looseObject({
 
 export type StrapiTransparencyPage = z.infer<typeof transparencyPageSchema>;
 
-export const strapiPeriod = z.looseObject({
+export const documentSections = ["transparencia", "gobernanza"] as const;
+
+/** `shared.subcategory`: un período («Enero 2026») o un apartado con sus archivos. */
+export const strapiSubcategory = z.looseObject({
   ...component,
-  label: str,
+  title: str,
+  description: str,
+  date,
   documents: list(strapiAttachment),
 });
 
@@ -40,7 +46,10 @@ export const documentCategorySchema = z.looseObject({
   description: str,
   icon: str,
   order: int,
-  periods: list(strapiPeriod),
+  section: opt(z.enum(documentSections)),
+  featured: bool,
+  documents: list(strapiAttachment),
+  subcategories: list(strapiSubcategory),
 });
 
 export const rateSheetKinds = ["tasas-activas", "tasas-pasivas", "tarifario", "costos"] as const;
@@ -54,6 +63,6 @@ export const rateSheetSchema = z.looseObject({
   note: str,
 });
 
-export type StrapiPeriod = z.infer<typeof strapiPeriod>;
+export type StrapiSubcategory = z.infer<typeof strapiSubcategory>;
 export type StrapiDocumentCategory = z.infer<typeof documentCategorySchema>;
 export type StrapiRateSheet = z.infer<typeof rateSheetSchema>;

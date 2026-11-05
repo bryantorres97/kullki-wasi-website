@@ -1,95 +1,845 @@
 {
   "data": [
     {
-      "id": 15,
-      "documentId": "z2ev3khy2waq63kfxgcyeol2",
-      "title": "Estados financieros",
-      "slug": "estados-financieros",
-      "description": "TODO-CONTENIDO: cargar los documentos oficiales por periodo.",
-      "icon": "file-spreadsheet",
-      "order": 0,
-      "createdAt": "2026-10-29T22:29:59.404Z",
-      "updatedAt": "2026-10-29T22:42:54.979Z",
-      "publishedAt": "2026-10-29T22:42:56.328Z",
-      "periods": []
-    },
-    {
-      "id": 16,
-      "documentId": "kwv7ljmkbnzs1oa31qzt8ar3",
-      "title": "Balances mensuales",
-      "slug": "balances",
-      "description": "TODO-CONTENIDO: cargar los documentos oficiales por periodo.",
+      "id": 40,
+      "documentId": "yonquy44ffchhal0a5lwqm59",
+      "title": "Balance general",
+      "slug": "balance-general",
+      "description": "Situación financiera de la cooperativa: activos, pasivos y patrimonio, mes a mes.",
       "icon": "scale",
-      "order": 1,
-      "createdAt": "2026-10-29T22:30:01.373Z",
-      "updatedAt": "2026-10-29T22:42:57.983Z",
-      "publishedAt": "2026-10-29T22:42:59.328Z",
-      "periods": []
+      "order": 0,
+      "createdAt": "2026-11-05T15:34:34.457Z",
+      "updatedAt": "2026-11-05T16:46:33.244Z",
+      "publishedAt": "2026-11-05T16:46:36.657Z",
+      "section": "transparencia",
+      "featured": true,
+      "documents": [],
+      "subcategories": [
+        {
+          "id": 30,
+          "title": "Noviembre 2025",
+          "date": "2025-11-30",
+          "description": null,
+          "documents": [
+            {
+              "id": 46,
+              "title": null,
+              "date": "2025-11-30",
+              "externalUrl": null,
+              "file": {
+                "id": 41,
+                "documentId": "djfcnz10gpwdp6gw37unv9kh",
+                "name": "sample.pdf",
+                "alternativeText": "Documento de ejemplo",
+                "caption": null,
+                "focalPoint": null,
+                "width": null,
+                "height": null,
+                "formats": null,
+                "hash": "sample_76682dc5f6",
+                "ext": ".pdf",
+                "mime": "application/pdf",
+                "size": 18.81,
+                "url": "https://d165cofwb4sfkk.cloudfront.net/sample_76682dc5f6.pdf",
+                "previewUrl": null,
+                "provider": "@strapi/provider-upload-aws-s3",
+                "provider_metadata": null,
+                "createdAt": "2026-11-05T15:34:29.216Z",
+                "updatedAt": "2026-11-05T15:34:29.216Z",
+                "publishedAt": "2026-11-05T15:34:29.217Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": 31,
+          "title": "Diciembre 2025",
+          "date": "2025-12-31",
+          "description": null,
+          "documents": [
+            {
+              "id": 47,
+              "title": null,
+              "date": "2025-12-31",
+              "externalUrl": null,
+              "file": {
+                "id": 41,
+                "documentId": "djfcnz10gpwdp6gw37unv9kh",
+                "name": "sample.pdf",
+                "alternativeText": "Documento de ejemplo",
+                "caption": null,
+                "focalPoint": null,
+                "width": null,
+                "height": null,
+                "formats": null,
+                "hash": "sample_76682dc5f6",
+                "ext": ".pdf",
+                "mime": "application/pdf",
+                "size": 18.81,
+                "url": "https://d165cofwb4sfkk.cloudfront.net/sample_76682dc5f6.pdf",
+                "previewUrl": null,
+                "provider": "@strapi/provider-upload-aws-s3",
+                "provider_metadata": null,
+                "createdAt": "2026-11-05T15:34:29.216Z",
+                "updatedAt": "2026-11-05T15:34:29.216Z",
+                "publishedAt": "2026-11-05T15:34:29.217Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": 32,
+          "title": "Enero 2026",
+          "date": "2026-01-31",
+          "description": null,
+          "documents": [
+            {
+              "id": 48,
+              "title": null,
+              "date": "2026-01-31",
+              "externalUrl": null,
+              "file": {
+                "id": 41,
+                "documentId": "djfcnz10gpwdp6gw37unv9kh",
+                "name": "sample.pdf",
+                "alternativeText": "Documento de ejemplo",
+                "caption": null,
+                "focalPoint": null,
+                "width": null,
+                "height": null,
+                "formats": null,
+                "hash": "sample_76682dc5f6",
+                "ext": ".pdf",
+                "mime": "application/pdf",
+                "size": 18.81,
+                "url": "https://d165cofwb4sfkk.cloudfront.net/sample_76682dc5f6.pdf",
+                "previewUrl": null,
+                "provider": "@strapi/provider-upload-aws-s3",
+                "provider_metadata": null,
+                "createdAt": "2026-11-05T15:34:29.216Z",
+                "updatedAt": "2026-11-05T15:34:29.216Z",
+                "publishedAt": "2026-11-05T15:34:29.217Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": 33,
+          "title": "Febrero 2026",
+          "date": "2026-02-28",
+          "description": null,
+          "documents": [
+            {
+              "id": 49,
+              "title": null,
+              "date": "2026-02-28",
+              "externalUrl": null,
+              "file": {
+                "id": 41,
+                "documentId": "djfcnz10gpwdp6gw37unv9kh",
+                "name": "sample.pdf",
+                "alternativeText": "Documento de ejemplo",
+                "caption": null,
+                "focalPoint": null,
+                "width": null,
+                "height": null,
+                "formats": null,
+                "hash": "sample_76682dc5f6",
+                "ext": ".pdf",
+                "mime": "application/pdf",
+                "size": 18.81,
+                "url": "https://d165cofwb4sfkk.cloudfront.net/sample_76682dc5f6.pdf",
+                "previewUrl": null,
+                "provider": "@strapi/provider-upload-aws-s3",
+                "provider_metadata": null,
+                "createdAt": "2026-11-05T15:34:29.216Z",
+                "updatedAt": "2026-11-05T15:34:29.216Z",
+                "publishedAt": "2026-11-05T15:34:29.217Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": 34,
+          "title": "Marzo 2026",
+          "date": "2026-03-31",
+          "description": null,
+          "documents": [
+            {
+              "id": 50,
+              "title": null,
+              "date": "2026-03-31",
+              "externalUrl": null,
+              "file": {
+                "id": 41,
+                "documentId": "djfcnz10gpwdp6gw37unv9kh",
+                "name": "sample.pdf",
+                "alternativeText": "Documento de ejemplo",
+                "caption": null,
+                "focalPoint": null,
+                "width": null,
+                "height": null,
+                "formats": null,
+                "hash": "sample_76682dc5f6",
+                "ext": ".pdf",
+                "mime": "application/pdf",
+                "size": 18.81,
+                "url": "https://d165cofwb4sfkk.cloudfront.net/sample_76682dc5f6.pdf",
+                "previewUrl": null,
+                "provider": "@strapi/provider-upload-aws-s3",
+                "provider_metadata": null,
+                "createdAt": "2026-11-05T15:34:29.216Z",
+                "updatedAt": "2026-11-05T15:34:29.216Z",
+                "publishedAt": "2026-11-05T15:34:29.217Z"
+              }
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": 17,
+      "id": 41,
+      "documentId": "wmdwnet5cynlr4luls438bl0",
+      "title": "Estado de resultados",
+      "slug": "estado-de-resultados",
+      "description": "Ingresos, gastos y excedentes de cada período.",
+      "icon": "bar-chart-3",
+      "order": 1,
+      "createdAt": "2026-11-05T15:34:44.711Z",
+      "updatedAt": "2026-11-05T16:46:50.055Z",
+      "publishedAt": "2026-11-05T16:46:53.413Z",
+      "section": "transparencia",
+      "featured": true,
+      "documents": [],
+      "subcategories": [
+        {
+          "id": 38,
+          "title": "Enero 2026",
+          "date": "2026-01-31",
+          "description": null,
+          "documents": [
+            {
+              "id": 55,
+              "title": null,
+              "date": "2026-01-31",
+              "externalUrl": null,
+              "file": {
+                "id": 41,
+                "documentId": "djfcnz10gpwdp6gw37unv9kh",
+                "name": "sample.pdf",
+                "alternativeText": "Documento de ejemplo",
+                "caption": null,
+                "focalPoint": null,
+                "width": null,
+                "height": null,
+                "formats": null,
+                "hash": "sample_76682dc5f6",
+                "ext": ".pdf",
+                "mime": "application/pdf",
+                "size": 18.81,
+                "url": "https://d165cofwb4sfkk.cloudfront.net/sample_76682dc5f6.pdf",
+                "previewUrl": null,
+                "provider": "@strapi/provider-upload-aws-s3",
+                "provider_metadata": null,
+                "createdAt": "2026-11-05T15:34:29.216Z",
+                "updatedAt": "2026-11-05T15:34:29.216Z",
+                "publishedAt": "2026-11-05T15:34:29.217Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": 39,
+          "title": "Febrero 2026",
+          "date": "2026-02-28",
+          "description": null,
+          "documents": [
+            {
+              "id": 56,
+              "title": null,
+              "date": "2026-02-28",
+              "externalUrl": null,
+              "file": {
+                "id": 41,
+                "documentId": "djfcnz10gpwdp6gw37unv9kh",
+                "name": "sample.pdf",
+                "alternativeText": "Documento de ejemplo",
+                "caption": null,
+                "focalPoint": null,
+                "width": null,
+                "height": null,
+                "formats": null,
+                "hash": "sample_76682dc5f6",
+                "ext": ".pdf",
+                "mime": "application/pdf",
+                "size": 18.81,
+                "url": "https://d165cofwb4sfkk.cloudfront.net/sample_76682dc5f6.pdf",
+                "previewUrl": null,
+                "provider": "@strapi/provider-upload-aws-s3",
+                "provider_metadata": null,
+                "createdAt": "2026-11-05T15:34:29.216Z",
+                "updatedAt": "2026-11-05T15:34:29.216Z",
+                "publishedAt": "2026-11-05T15:34:29.217Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": 40,
+          "title": "Marzo 2026",
+          "date": "2026-03-31",
+          "description": null,
+          "documents": [
+            {
+              "id": 57,
+              "title": "Estado de resultados",
+              "date": "2026-03-31",
+              "externalUrl": null,
+              "file": {
+                "id": 41,
+                "documentId": "djfcnz10gpwdp6gw37unv9kh",
+                "name": "sample.pdf",
+                "alternativeText": "Documento de ejemplo",
+                "caption": null,
+                "focalPoint": null,
+                "width": null,
+                "height": null,
+                "formats": null,
+                "hash": "sample_76682dc5f6",
+                "ext": ".pdf",
+                "mime": "application/pdf",
+                "size": 18.81,
+                "url": "https://d165cofwb4sfkk.cloudfront.net/sample_76682dc5f6.pdf",
+                "previewUrl": null,
+                "provider": "@strapi/provider-upload-aws-s3",
+                "provider_metadata": null,
+                "createdAt": "2026-11-05T15:34:29.216Z",
+                "updatedAt": "2026-11-05T15:34:29.216Z",
+                "publishedAt": "2026-11-05T15:34:29.217Z"
+              }
+            },
+            {
+              "id": 58,
+              "title": "Notas explicativas",
+              "date": "2026-03-31",
+              "externalUrl": null,
+              "file": {
+                "id": 41,
+                "documentId": "djfcnz10gpwdp6gw37unv9kh",
+                "name": "sample.pdf",
+                "alternativeText": "Documento de ejemplo",
+                "caption": null,
+                "focalPoint": null,
+                "width": null,
+                "height": null,
+                "formats": null,
+                "hash": "sample_76682dc5f6",
+                "ext": ".pdf",
+                "mime": "application/pdf",
+                "size": 18.81,
+                "url": "https://d165cofwb4sfkk.cloudfront.net/sample_76682dc5f6.pdf",
+                "previewUrl": null,
+                "provider": "@strapi/provider-upload-aws-s3",
+                "provider_metadata": null,
+                "createdAt": "2026-11-05T15:34:29.216Z",
+                "updatedAt": "2026-11-05T15:34:29.216Z",
+                "publishedAt": "2026-11-05T15:34:29.217Z"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "documentId": "mp483taj44l0xoglw7rqk7s4",
+      "title": "Costos financieros",
+      "slug": "costos-financieros",
+      "description": "Costos de los servicios financieros vigentes.",
+      "icon": "hand-coins",
+      "order": 2,
+      "createdAt": "2026-11-05T15:34:50.838Z",
+      "updatedAt": "2026-11-05T16:47:00.734Z",
+      "publishedAt": "2026-11-05T16:47:03.525Z",
+      "section": "transparencia",
+      "featured": true,
+      "documents": [
+        {
+          "id": 60,
+          "title": null,
+          "date": "2026-03-31",
+          "externalUrl": null,
+          "file": {
+            "id": 41,
+            "documentId": "djfcnz10gpwdp6gw37unv9kh",
+            "name": "sample.pdf",
+            "alternativeText": "Documento de ejemplo",
+            "caption": null,
+            "focalPoint": null,
+            "width": null,
+            "height": null,
+            "formats": null,
+            "hash": "sample_76682dc5f6",
+            "ext": ".pdf",
+            "mime": "application/pdf",
+            "size": 18.81,
+            "url": "https://d165cofwb4sfkk.cloudfront.net/sample_76682dc5f6.pdf",
+            "previewUrl": null,
+            "provider": "@strapi/provider-upload-aws-s3",
+            "provider_metadata": null,
+            "createdAt": "2026-11-05T15:34:29.216Z",
+            "updatedAt": "2026-11-05T15:34:29.216Z",
+            "publishedAt": "2026-11-05T15:34:29.217Z"
+          }
+        }
+      ],
+      "subcategories": []
+    },
+    {
+      "id": 43,
       "documentId": "kwgcxi514w348zkwikim7wth",
       "title": "Informes de auditoría",
       "slug": "informes-de-auditoria",
-      "description": "TODO-CONTENIDO: cargar los documentos oficiales por periodo.",
+      "description": "Dictámenes de la auditoría externa por ejercicio económico.",
       "icon": "file-search",
-      "order": 2,
+      "order": 3,
       "createdAt": "2026-10-29T22:30:03.361Z",
-      "updatedAt": "2026-10-29T22:43:00.977Z",
-      "publishedAt": "2026-10-29T22:43:02.461Z",
-      "periods": []
+      "updatedAt": "2026-11-05T16:47:10.007Z",
+      "publishedAt": "2026-11-05T16:47:13.330Z",
+      "section": "transparencia",
+      "featured": false,
+      "documents": [],
+      "subcategories": [
+        {
+          "id": 43,
+          "title": "Ejercicio 2024",
+          "date": "2024-12-31",
+          "description": null,
+          "documents": [
+            {
+              "id": 63,
+              "title": null,
+              "date": "2024-12-31",
+              "externalUrl": null,
+              "file": {
+                "id": 41,
+                "documentId": "djfcnz10gpwdp6gw37unv9kh",
+                "name": "sample.pdf",
+                "alternativeText": "Documento de ejemplo",
+                "caption": null,
+                "focalPoint": null,
+                "width": null,
+                "height": null,
+                "formats": null,
+                "hash": "sample_76682dc5f6",
+                "ext": ".pdf",
+                "mime": "application/pdf",
+                "size": 18.81,
+                "url": "https://d165cofwb4sfkk.cloudfront.net/sample_76682dc5f6.pdf",
+                "previewUrl": null,
+                "provider": "@strapi/provider-upload-aws-s3",
+                "provider_metadata": null,
+                "createdAt": "2026-11-05T15:34:29.216Z",
+                "updatedAt": "2026-11-05T15:34:29.216Z",
+                "publishedAt": "2026-11-05T15:34:29.217Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": 44,
+          "title": "Ejercicio 2025",
+          "date": "2025-12-31",
+          "description": null,
+          "documents": [
+            {
+              "id": 64,
+              "title": null,
+              "date": "2025-12-31",
+              "externalUrl": null,
+              "file": {
+                "id": 41,
+                "documentId": "djfcnz10gpwdp6gw37unv9kh",
+                "name": "sample.pdf",
+                "alternativeText": "Documento de ejemplo",
+                "caption": null,
+                "focalPoint": null,
+                "width": null,
+                "height": null,
+                "formats": null,
+                "hash": "sample_76682dc5f6",
+                "ext": ".pdf",
+                "mime": "application/pdf",
+                "size": 18.81,
+                "url": "https://d165cofwb4sfkk.cloudfront.net/sample_76682dc5f6.pdf",
+                "previewUrl": null,
+                "provider": "@strapi/provider-upload-aws-s3",
+                "provider_metadata": null,
+                "createdAt": "2026-11-05T15:34:29.216Z",
+                "updatedAt": "2026-11-05T15:34:29.216Z",
+                "publishedAt": "2026-11-05T15:34:29.217Z"
+              }
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": 18,
+      "id": 44,
       "documentId": "lvfwqckw0ut5uiplvd5lzulj",
       "title": "Calificación de riesgo",
       "slug": "calificacion-de-riesgo",
-      "description": "TODO-CONTENIDO: cargar los documentos oficiales por periodo.",
+      "description": "Informe de la calificadora de riesgos.",
       "icon": "shield-check",
-      "order": 3,
-      "createdAt": "2026-10-29T22:30:05.289Z",
-      "updatedAt": "2026-10-29T22:43:04.155Z",
-      "publishedAt": "2026-10-29T22:43:05.531Z",
-      "periods": []
-    },
-    {
-      "id": 19,
-      "documentId": "e34n5hf3rhwj9gk63u16x465",
-      "title": "Tasas y tarifas",
-      "slug": "tasas-y-tarifas",
-      "description": "TODO-CONTENIDO: cargar los documentos oficiales por periodo.",
-      "icon": "percent",
       "order": 4,
-      "createdAt": "2026-10-29T22:30:07.205Z",
-      "updatedAt": "2026-10-29T22:43:07.259Z",
-      "publishedAt": "2026-10-29T22:43:08.680Z",
-      "periods": []
+      "createdAt": "2026-10-29T22:30:05.289Z",
+      "updatedAt": "2026-11-05T16:47:19.525Z",
+      "publishedAt": "2026-11-05T16:47:22.259Z",
+      "section": "transparencia",
+      "featured": false,
+      "documents": [
+        {
+          "id": 66,
+          "title": null,
+          "date": "2026-01-15",
+          "externalUrl": null,
+          "file": {
+            "id": 41,
+            "documentId": "djfcnz10gpwdp6gw37unv9kh",
+            "name": "sample.pdf",
+            "alternativeText": "Documento de ejemplo",
+            "caption": null,
+            "focalPoint": null,
+            "width": null,
+            "height": null,
+            "formats": null,
+            "hash": "sample_76682dc5f6",
+            "ext": ".pdf",
+            "mime": "application/pdf",
+            "size": 18.81,
+            "url": "https://d165cofwb4sfkk.cloudfront.net/sample_76682dc5f6.pdf",
+            "previewUrl": null,
+            "provider": "@strapi/provider-upload-aws-s3",
+            "provider_metadata": null,
+            "createdAt": "2026-11-05T15:34:29.216Z",
+            "updatedAt": "2026-11-05T15:34:29.216Z",
+            "publishedAt": "2026-11-05T15:34:29.217Z"
+          }
+        }
+      ],
+      "subcategories": []
     },
     {
-      "id": 20,
+      "id": 45,
       "documentId": "q5t8pzkndfoxw9gqe4x46k7r",
       "title": "Informes de gestión",
       "slug": "informes-de-gestion",
-      "description": "TODO-CONTENIDO: cargar los documentos oficiales por periodo.",
+      "description": "Rendición de cuentas de la administración a socios y representantes.",
       "icon": "file-text",
       "order": 5,
       "createdAt": "2026-10-29T22:30:09.157Z",
-      "updatedAt": "2026-10-29T22:43:10.297Z",
-      "publishedAt": "2026-10-29T22:43:11.623Z",
-      "periods": []
+      "updatedAt": "2026-11-05T16:47:25.141Z",
+      "publishedAt": "2026-11-05T16:47:26.897Z",
+      "section": "transparencia",
+      "featured": false,
+      "documents": [],
+      "subcategories": []
     },
     {
-      "id": 21,
-      "documentId": "h2sojc6ll4k4p98omsk7edho",
-      "title": "Código de ética y reglamentos",
-      "slug": "codigo-de-etica",
-      "description": "TODO-CONTENIDO: cargar los documentos oficiales por periodo.",
-      "icon": "book-open",
+      "id": 46,
+      "documentId": "e34n5hf3rhwj9gk63u16x465",
+      "title": "Tasas y tarifas",
+      "slug": "tasas-y-tarifas",
+      "description": "Tablas de tasas y tarifario oficial.",
+      "icon": "percent",
       "order": 6,
-      "createdAt": "2026-10-29T22:30:11.025Z",
-      "updatedAt": "2026-10-29T22:43:13.322Z",
-      "publishedAt": "2026-10-29T22:43:14.713Z",
-      "periods": []
+      "createdAt": "2026-10-29T22:30:07.205Z",
+      "updatedAt": "2026-11-05T16:47:28.909Z",
+      "publishedAt": "2026-11-05T16:47:30.642Z",
+      "section": "transparencia",
+      "featured": false,
+      "documents": [],
+      "subcategories": []
+    },
+    {
+      "id": 47,
+      "documentId": "efku8c7ibksd6p0opmu9wabl",
+      "title": "Consejo de Administración",
+      "slug": "consejo-de-administracion",
+      "description": "Órgano de dirección de la cooperativa.",
+      "icon": "users",
+      "order": 7,
+      "createdAt": "2026-11-05T15:35:16.011Z",
+      "updatedAt": "2026-11-05T16:47:36.230Z",
+      "publishedAt": "2026-11-05T16:47:39.526Z",
+      "section": "gobernanza",
+      "featured": false,
+      "documents": [],
+      "subcategories": [
+        {
+          "id": 47,
+          "title": "Integrantes",
+          "date": null,
+          "description": null,
+          "documents": [
+            {
+              "id": 69,
+              "title": null,
+              "date": null,
+              "externalUrl": null,
+              "file": {
+                "id": 41,
+                "documentId": "djfcnz10gpwdp6gw37unv9kh",
+                "name": "sample.pdf",
+                "alternativeText": "Documento de ejemplo",
+                "caption": null,
+                "focalPoint": null,
+                "width": null,
+                "height": null,
+                "formats": null,
+                "hash": "sample_76682dc5f6",
+                "ext": ".pdf",
+                "mime": "application/pdf",
+                "size": 18.81,
+                "url": "https://d165cofwb4sfkk.cloudfront.net/sample_76682dc5f6.pdf",
+                "previewUrl": null,
+                "provider": "@strapi/provider-upload-aws-s3",
+                "provider_metadata": null,
+                "createdAt": "2026-11-05T15:34:29.216Z",
+                "updatedAt": "2026-11-05T15:34:29.216Z",
+                "publishedAt": "2026-11-05T15:34:29.217Z"
+              }
+            }
+          ]
+        },
+        {
+          "id": 48,
+          "title": "Reglamento interno",
+          "date": null,
+          "description": null,
+          "documents": [
+            {
+              "id": 70,
+              "title": null,
+              "date": null,
+              "externalUrl": null,
+              "file": {
+                "id": 41,
+                "documentId": "djfcnz10gpwdp6gw37unv9kh",
+                "name": "sample.pdf",
+                "alternativeText": "Documento de ejemplo",
+                "caption": null,
+                "focalPoint": null,
+                "width": null,
+                "height": null,
+                "formats": null,
+                "hash": "sample_76682dc5f6",
+                "ext": ".pdf",
+                "mime": "application/pdf",
+                "size": 18.81,
+                "url": "https://d165cofwb4sfkk.cloudfront.net/sample_76682dc5f6.pdf",
+                "previewUrl": null,
+                "provider": "@strapi/provider-upload-aws-s3",
+                "provider_metadata": null,
+                "createdAt": "2026-11-05T15:34:29.216Z",
+                "updatedAt": "2026-11-05T15:34:29.216Z",
+                "publishedAt": "2026-11-05T15:34:29.217Z"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "documentId": "vercpdao8xm51dzxksiuwxd2",
+      "title": "Consejo de Vigilancia",
+      "slug": "consejo-de-vigilancia",
+      "description": "Órgano de control interno de la cooperativa.",
+      "icon": "shield-check",
+      "order": 8,
+      "createdAt": "2026-11-05T15:35:20.945Z",
+      "updatedAt": "2026-11-05T16:47:45.436Z",
+      "publishedAt": "2026-11-05T16:47:48.163Z",
+      "section": "gobernanza",
+      "featured": false,
+      "documents": [
+        {
+          "id": 72,
+          "title": null,
+          "date": null,
+          "externalUrl": null,
+          "file": {
+            "id": 41,
+            "documentId": "djfcnz10gpwdp6gw37unv9kh",
+            "name": "sample.pdf",
+            "alternativeText": "Documento de ejemplo",
+            "caption": null,
+            "focalPoint": null,
+            "width": null,
+            "height": null,
+            "formats": null,
+            "hash": "sample_76682dc5f6",
+            "ext": ".pdf",
+            "mime": "application/pdf",
+            "size": 18.81,
+            "url": "https://d165cofwb4sfkk.cloudfront.net/sample_76682dc5f6.pdf",
+            "previewUrl": null,
+            "provider": "@strapi/provider-upload-aws-s3",
+            "provider_metadata": null,
+            "createdAt": "2026-11-05T15:34:29.216Z",
+            "updatedAt": "2026-11-05T15:34:29.216Z",
+            "publishedAt": "2026-11-05T15:34:29.217Z"
+          }
+        }
+      ],
+      "subcategories": []
+    },
+    {
+      "id": 49,
+      "documentId": "b5uk99touikwgjlzm8p3hj2h",
+      "title": "Organigrama institucional",
+      "slug": "organigrama-institucional",
+      "description": "Estructura organizativa de la cooperativa.",
+      "icon": "network",
+      "order": 9,
+      "createdAt": "2026-11-05T15:35:24.619Z",
+      "updatedAt": "2026-11-05T16:47:52.194Z",
+      "publishedAt": "2026-11-05T16:47:54.924Z",
+      "section": "gobernanza",
+      "featured": false,
+      "documents": [
+        {
+          "id": 74,
+          "title": null,
+          "date": null,
+          "externalUrl": null,
+          "file": {
+            "id": 41,
+            "documentId": "djfcnz10gpwdp6gw37unv9kh",
+            "name": "sample.pdf",
+            "alternativeText": "Documento de ejemplo",
+            "caption": null,
+            "focalPoint": null,
+            "width": null,
+            "height": null,
+            "formats": null,
+            "hash": "sample_76682dc5f6",
+            "ext": ".pdf",
+            "mime": "application/pdf",
+            "size": 18.81,
+            "url": "https://d165cofwb4sfkk.cloudfront.net/sample_76682dc5f6.pdf",
+            "previewUrl": null,
+            "provider": "@strapi/provider-upload-aws-s3",
+            "provider_metadata": null,
+            "createdAt": "2026-11-05T15:34:29.216Z",
+            "updatedAt": "2026-11-05T15:34:29.216Z",
+            "publishedAt": "2026-11-05T15:34:29.217Z"
+          }
+        }
+      ],
+      "subcategories": []
+    },
+    {
+      "id": 50,
+      "documentId": "emkqdbpltrpjkohp9wa7od4v",
+      "title": "Estatuto y reglamentos",
+      "slug": "normas-internas",
+      "description": "Estatuto social, reglamentos y código de ética.",
+      "icon": "book-open",
+      "order": 10,
+      "createdAt": "2026-11-05T15:35:29.042Z",
+      "updatedAt": "2026-11-05T16:48:00.700Z",
+      "publishedAt": "2026-11-05T16:48:03.449Z",
+      "section": "gobernanza",
+      "featured": false,
+      "documents": [
+        {
+          "id": 78,
+          "title": "Estatuto social",
+          "date": null,
+          "externalUrl": null,
+          "file": {
+            "id": 41,
+            "documentId": "djfcnz10gpwdp6gw37unv9kh",
+            "name": "sample.pdf",
+            "alternativeText": "Documento de ejemplo",
+            "caption": null,
+            "focalPoint": null,
+            "width": null,
+            "height": null,
+            "formats": null,
+            "hash": "sample_76682dc5f6",
+            "ext": ".pdf",
+            "mime": "application/pdf",
+            "size": 18.81,
+            "url": "https://d165cofwb4sfkk.cloudfront.net/sample_76682dc5f6.pdf",
+            "previewUrl": null,
+            "provider": "@strapi/provider-upload-aws-s3",
+            "provider_metadata": null,
+            "createdAt": "2026-11-05T15:34:29.216Z",
+            "updatedAt": "2026-11-05T15:34:29.216Z",
+            "publishedAt": "2026-11-05T15:34:29.217Z"
+          }
+        },
+        {
+          "id": 79,
+          "title": "Código de ética",
+          "date": null,
+          "externalUrl": null,
+          "file": {
+            "id": 41,
+            "documentId": "djfcnz10gpwdp6gw37unv9kh",
+            "name": "sample.pdf",
+            "alternativeText": "Documento de ejemplo",
+            "caption": null,
+            "focalPoint": null,
+            "width": null,
+            "height": null,
+            "formats": null,
+            "hash": "sample_76682dc5f6",
+            "ext": ".pdf",
+            "mime": "application/pdf",
+            "size": 18.81,
+            "url": "https://d165cofwb4sfkk.cloudfront.net/sample_76682dc5f6.pdf",
+            "previewUrl": null,
+            "provider": "@strapi/provider-upload-aws-s3",
+            "provider_metadata": null,
+            "createdAt": "2026-11-05T15:34:29.216Z",
+            "updatedAt": "2026-11-05T15:34:29.216Z",
+            "publishedAt": "2026-11-05T15:34:29.217Z"
+          }
+        },
+        {
+          "id": 80,
+          "title": "Reglamento de elecciones",
+          "date": null,
+          "externalUrl": null,
+          "file": {
+            "id": 41,
+            "documentId": "djfcnz10gpwdp6gw37unv9kh",
+            "name": "sample.pdf",
+            "alternativeText": "Documento de ejemplo",
+            "caption": null,
+            "focalPoint": null,
+            "width": null,
+            "height": null,
+            "formats": null,
+            "hash": "sample_76682dc5f6",
+            "ext": ".pdf",
+            "mime": "application/pdf",
+            "size": 18.81,
+            "url": "https://d165cofwb4sfkk.cloudfront.net/sample_76682dc5f6.pdf",
+            "previewUrl": null,
+            "provider": "@strapi/provider-upload-aws-s3",
+            "provider_metadata": null,
+            "createdAt": "2026-11-05T15:34:29.216Z",
+            "updatedAt": "2026-11-05T15:34:29.216Z",
+            "publishedAt": "2026-11-05T15:34:29.217Z"
+          }
+        }
+      ],
+      "subcategories": []
     }
   ],
   "meta": {
@@ -97,7 +847,7 @@
       "page": 1,
       "pageSize": 25,
       "pageCount": 1,
-      "total": 7
+      "total": 11
     }
   }
 }

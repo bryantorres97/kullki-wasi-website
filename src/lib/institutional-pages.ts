@@ -23,6 +23,7 @@ import {
   getTransparencyPage,
 } from "@/services/transparency.service";
 import type { PageHeader, Seo } from "@/types/domain/shared";
+import type { DocumentSection } from "@/types/domain/transparency";
 
 /**
  * Carga de las páginas institucionales con reserva: si el CMS falla, la página sale con la
@@ -45,8 +46,10 @@ export const loadCareersPage = () =>
 export const loadJobOffers = () => withFallback(getJobOffers, [], "job-offers");
 export const loadTransparencyPage = () =>
   withFallback(getTransparencyPage, mapTransparencyPage(EMPTY), "transparency-page");
-export const loadDocumentCategories = () =>
-  withFallback(getDocumentCategories, [], "document-categories");
+export const loadDocumentCategories = async (section: DocumentSection) =>
+  (await withFallback(getDocumentCategories, [], "document-categories")).filter(
+    (c) => c.section === section,
+  );
 export const loadRateSheets = () => withFallback(getRateSheets, [], "rate-sheets");
 
 /** Metadatos desde el `seo` del CMS, o la cabecera si el editor no lo llenó. */
@@ -70,12 +73,12 @@ export async function institutionalMetadata(
 export const MORE_ABOUT: SubnavItem[] = [
   {
     title: "Gobernanza",
-    description: "Quiénes dirigen la cooperativa y sus documentos de gobierno.",
+    description: "Mensaje de la gerencia, órganos de gobierno y documentos institucionales.",
     href: "/nosotros/gobernanza",
     icon: Landmark,
   },
   {
-    title: "Responsabilidad social",
+    title: "Responsabilidad social y ambiental",
     description: "Nuestro compromiso con las comunidades y el ambiente.",
     href: "/nosotros/responsabilidad-social",
     icon: HandHeart,

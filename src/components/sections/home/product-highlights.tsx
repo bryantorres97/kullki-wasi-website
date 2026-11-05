@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { createElement } from "react";
+import { IconSeal, SealGlow } from "@/components/brand/icon-seal";
 import { RateSeal } from "@/components/brand/rate-seal";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/sections/section-heading";
@@ -129,17 +129,8 @@ function SmallCard({ product }: { product: ProductHighlight }) {
         "min-h-72 items-center border border-surface-200 bg-white px-6 pt-10 pb-8 text-center",
       )}
     >
-      <span
-        aria-hidden
-        className="absolute inset-x-0 top-0 -z-10 h-32 origin-top bg-glow [mask-image:linear-gradient(to_bottom,black_45%,transparent)] transition-transform duration-500 ease-out-soft group-hover:scale-y-125"
-      />
-      <span
-        aria-hidden
-        className="relative flex size-20 items-center justify-center rounded-full bg-brand-gradient text-white shadow-card ring-8 ring-white transition-transform duration-300 ease-out-soft group-hover:-translate-y-1 group-hover:rotate-6"
-      >
-        {createElement(resolveIcon(product.icon), { className: "size-9", strokeWidth: 1.75 })}
-        <span className="absolute top-1 right-1 size-4 rounded-full bg-accent-500 ring-2 ring-white" />
-      </span>
+      <SealGlow />
+      <IconSeal icon={resolveIcon(product.icon)} />
       <h3 className="mt-6 font-display text-xl font-bold text-ink">
         <Link href={product.href} className={coverLink}>
           {product.title}

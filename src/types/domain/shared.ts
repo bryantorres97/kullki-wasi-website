@@ -66,6 +66,8 @@ export interface Document {
   href: string;
   /** `pdf`, `xlsx`… para la etiqueta del enlace. Ausente en enlaces externos. */
   ext?: string;
+  /** Tamaño en KB, como lo guarda Strapi. Ausente en enlaces externos. */
+  size?: number;
   external: boolean;
 }
 

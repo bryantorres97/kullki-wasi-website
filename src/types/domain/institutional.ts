@@ -1,4 +1,4 @@
-import type { Document, Feature, Image, Markdown, PageHeader, Seo, Video } from "./shared";
+import type { Feature, Image, Link, Markdown, PageHeader, Seo, Video } from "./shared";
 
 export interface Value {
   title: string;
@@ -29,7 +29,6 @@ export interface AboutPage {
   values: Value[];
   /** Ordenados por año ascendente. */
   milestones: Milestone[];
-  manager?: ManagerMessage;
   video?: Video;
   seo: Seo;
 }
@@ -51,17 +50,22 @@ export interface GovernanceGroup {
 
 export interface GovernancePage {
   header: PageHeader;
+  manager?: ManagerMessage;
   intro?: Markdown;
   /** Órganos en orden institucional, solo los que tienen personas. */
   groups: GovernanceGroup[];
-  documents: Document[];
   seo: Seo;
 }
 
 export interface Initiative {
   title: string;
   body?: Markdown;
+  /** Puntos clave, junto al texto. */
+  highlights: Feature[];
   video?: Video;
+  /** Imagen de un producto o campaña relacionada, junto a `link`. */
+  badge?: Image;
+  link?: Link;
   gallery: Image[];
 }
 

@@ -1,4 +1,5 @@
 import type { ProductKind } from "@/types/domain/product";
+import type { DocumentSection } from "@/types/domain/transparency";
 
 /**
  * Rutas que se construyen a partir de datos del CMS. Un solo sitio para que el sitemap, los
@@ -13,7 +14,14 @@ export const PRODUCT_BASE: Record<ProductKind, string> = {
 
 export const productHref = (kind: ProductKind, slug: string) => `${PRODUCT_BASE[kind]}/${slug}`;
 export const serviceHref = (slug: string) => `/productos/servicios/${slug}`;
-export const documentCategoryHref = (slug: string) => `/transparencia/${slug}`;
+
+export const DOCUMENT_SECTION_BASE: Record<DocumentSection, string> = {
+  transparencia: "/transparencia",
+  gobernanza: "/nosotros/gobernanza",
+};
+
+export const documentCategoryHref = (slug: string, section: DocumentSection = "transparencia") =>
+  `${DOCUMENT_SECTION_BASE[section]}/${slug}`;
 
 /**
  * Segmentos estáticos bajo `/transparencia` que una categoría NO puede ocupar: la ruta

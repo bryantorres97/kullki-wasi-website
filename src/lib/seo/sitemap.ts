@@ -8,6 +8,7 @@ export interface DynamicRoutes {
   investments: string[];
   services: string[];
   categories: string[];
+  governanceCategories?: string[];
 }
 
 /**
@@ -34,6 +35,9 @@ export function buildSitemap(routes: DynamicRoutes): MetadataRoute.Sitemap {
     ...routes.investments.map((slug) => entry(productHref("investment", slug), 0.7, "monthly")),
     ...routes.services.map((slug) => entry(serviceHref(slug), 0.6, "monthly")),
     ...routes.categories.map((slug) => entry(documentCategoryHref(slug), 0.6, "monthly")),
+    ...(routes.governanceCategories ?? []).map((slug) =>
+      entry(documentCategoryHref(slug, "gobernanza"), 0.5, "monthly"),
+    ),
   ];
 
   // Una ficha cuyo slug coincide con una ruta fija no se duplica.

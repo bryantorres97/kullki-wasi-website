@@ -9,8 +9,8 @@ import {
   markdown,
   opt,
   str,
-  strapiAttachment,
   strapiFeature,
+  strapiLink,
   strapiListItem,
   strapiMedia,
   strapiPageHeader,
@@ -48,7 +48,10 @@ export const strapiInitiative = z.looseObject({
   ...component,
   title: str,
   body: markdown,
+  highlights: list(strapiFeature),
   video: opt(strapiVideo),
+  badge: opt(strapiMedia),
+  link: opt(strapiLink),
   gallery: list(strapiMedia),
 });
 
@@ -61,10 +64,6 @@ export const aboutPageSchema = z.looseObject({
   vision: str,
   values: list(strapiValue),
   milestones: list(strapiMilestone),
-  managerMessage: markdown,
-  managerPhoto: opt(strapiMedia),
-  managerName: str,
-  managerRole: str,
   video: opt(strapiVideo),
   seo: opt(strapiSeo),
 });
@@ -72,9 +71,12 @@ export const aboutPageSchema = z.looseObject({
 export const governancePageSchema = z.looseObject({
   ...entry,
   header: opt(strapiPageHeader),
+  managerMessage: markdown,
+  managerPhoto: opt(strapiMedia),
+  managerName: str,
+  managerRole: str,
   intro: markdown,
   people: list(strapiPerson),
-  documents: list(strapiAttachment),
   seo: opt(strapiSeo),
 });
 

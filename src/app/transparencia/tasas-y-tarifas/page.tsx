@@ -2,10 +2,10 @@ import { Info } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/layout/page-header";
+import { DocumentExplorer } from "@/components/sections/documents/document-explorer";
 import { DocumentList } from "@/components/sections/institutional/document-list";
 import { RateMatrix } from "@/components/sections/products/rate-matrix";
 import { SectionHeading } from "@/components/sections/section-heading";
-import { DocumentTable } from "@/components/sections/transparency/document-table";
 import { MarkdownProse } from "@/components/ui/prose";
 import {
   Table,
@@ -15,6 +15,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { documentCount } from "@/lib/documents";
 import { formatDate, formatMonths, formatPercent, formatUsd } from "@/lib/format";
 import { loadRateSheets, loadTransparencyPage } from "@/lib/institutional-pages";
 import { loadProducts } from "@/lib/product-pages";
@@ -54,6 +55,7 @@ export default async function RatesAndFeesPage() {
     ),
     loadTransparencyPage(),
   ]);
+  const hasCategoryDocuments = category ? documentCount(category) > 0 : false;
   const savingsRates = savings.filter((p) => p.savingsTerms?.annualRate !== undefined);
   const sheetsByKind = (Object.keys(RATE_SHEET_LABELS) as RateSheetKind[])
     .map((kind) => ({
@@ -186,7 +188,7 @@ export default async function RatesAndFeesPage() {
           </section>
         ) : null}
 
-        {sheetsByKind.length || category?.periods.length ? (
+        {sheetsByKind.length || hasCategoryDocuments ? (
           <section aria-labelledby="documentos-oficiales" className="flex flex-col gap-6">
             <SectionHeading
               id="documentos-oficiales"
@@ -207,9 +209,7 @@ export default async function RatesAndFeesPage() {
                 />
               </div>
             ))}
-            {category?.periods.length ? (
-              <DocumentTable periods={category.periods} title={TITLE} />
-            ) : null}
+            {category && hasCategoryDocuments ? <DocumentExplorer category={category} /> : null}
           </section>
         ) : null}
 

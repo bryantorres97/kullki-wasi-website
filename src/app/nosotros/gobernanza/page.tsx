@@ -1,17 +1,17 @@
-import { FolderOpen } from "lucide-react";
+import { Quote } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import { PageHeader } from "@/components/layout/page-header";
-import { DocumentList } from "@/components/sections/institutional/document-list";
+import { DocumentLibrary } from "@/components/sections/documents/document-library";
 import { PersonCard } from "@/components/sections/institutional/person-card";
 import { SubnavCards } from "@/components/sections/institutional/subnav-cards";
 import { SectionHeading } from "@/components/sections/section-heading";
+import { Pill } from "@/components/ui/pill";
 import { MarkdownProse } from "@/components/ui/prose";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { SEPS_SEGMENT } from "@/config/institution";
-import { cachedYearsOfService } from "@/lib/clock";
 import {
   institutionalMetadata,
+  loadDocumentCategories,
   loadGovernancePage,
   moreAboutExcept,
 } from "@/lib/institutional-pages";
@@ -22,15 +22,10 @@ export const generateMetadata = (): Promise<Metadata> =>
   institutionalMetadata(loadGovernancePage, PATH);
 
 export default async function GovernancePage() {
-  const [page, years] = await Promise.all([loadGovernancePage(), cachedYearsOfService()]);
-  const figures = [
-    { value: String(years), label: "años de vida institucional" },
-    { value: SEPS_SEGMENT, label: "segmento de la SEPS" },
-    // Con cero documentos la cifra no informa: se omite.
-    ...(page.documents.length
-      ? [{ value: String(page.documents.length), label: "documentos públicos" }]
-      : []),
-  ];
+  const [page, categories] = await Promise.all([
+    loadGovernancePage(),
+    loadDocumentCategories("gobernanza"),
+  ]);
 
   return (
     <>
@@ -43,17 +38,51 @@ export default async function GovernancePage() {
         variant="plain"
       />
 
-      <section aria-label="Gobernanza en cifras" className="border-b border-surface-200">
-        <dl className="shell grid grid-cols-3 gap-4 py-8">
-          {figures.map((f) => (
-            <div key={f.label} className="flex flex-col gap-1">
-              <dt className="order-2 text-sm text-ink-muted">{f.label}</dt>
-              <dd className="order-1 font-display text-display-sm font-extrabold text-brand-700 tabular">
-                {f.value}
-              </dd>
+      {page.manager ? (
+        <section aria-labelledby="mensaje-gerencia" className="section-y">
+          <div className="shell grid items-start gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+            <div className="flex flex-col items-start gap-4">
+              {page.manager.photo ? (
+                <div className="relative aspect-[4/5] w-full max-w-sm overflow-hidden rounded-xl bg-brand-50">
+                  <Image
+                    src={page.manager.photo.src}
+                    alt={page.manager.photo.alt}
+                    fill
+                    sizes="(min-width: 1024px) 24rem, 90vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+              ) : null}
+              <Pill tone="dark">{page.manager.name}</Pill>
+              <Pill tone="yellow" size="sm">
+                {page.manager.role}
+              </Pill>
             </div>
-          ))}
-        </dl>
+            <div className="flex flex-col gap-6">
+              <h2 id="mensaje-gerencia" className="text-display-md text-ink">
+                Mensaje de la gerencia
+              </h2>
+              <Quote aria-hidden className="size-10 text-accent-500" />
+              <MarkdownProse source={page.manager.message} />
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <section aria-labelledby="documentos" className="bg-surface-50 section-y">
+        <div className="shell flex flex-col gap-10">
+          <SectionHeading
+            id="documentos"
+            eyebrow="Documentos"
+            title="Documentos institucionales"
+            intro={page.intro ? <MarkdownProse source={page.intro} /> : undefined}
+          />
+          {categories.length ? (
+            <DocumentLibrary categories={categories} searchLabel="Buscar en Gobernanza" />
+          ) : (
+            <p className="text-ink-muted">Los documentos se publicarán en esta sección.</p>
+          )}
+        </div>
       </section>
 
       {page.groups.length ? (
@@ -87,39 +116,6 @@ export default async function GovernancePage() {
           </div>
         </section>
       ) : null}
-
-      <section aria-label="Documentos de gobierno" className="bg-surface-50 section-y">
-        <div className="shell grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
-          <div className="flex flex-col gap-4">
-            {page.intro ? (
-              <MarkdownProse source={page.intro} />
-            ) : (
-              <h2 className="text-display-sm text-ink">Documentos de gobierno</h2>
-            )}
-          </div>
-          {page.documents.length ? (
-            <DocumentList documents={page.documents} />
-          ) : (
-            <div className="flex flex-col items-start gap-4 rounded-lg border border-dashed border-surface-400 bg-white p-8">
-              <FolderOpen aria-hidden className="size-8 text-brand-600" />
-              <p className="text-ink">
-                Estamos preparando la publicación del estatuto, los reglamentos y el código de
-                ética.
-              </p>
-              <p className="text-sm text-ink-muted">
-                Mientras tanto, la información financiera y regulatoria está en{" "}
-                <Link
-                  href="/transparencia"
-                  className="font-semibold text-brand-700 underline underline-offset-4"
-                >
-                  Transparencia
-                </Link>
-                .
-              </p>
-            </div>
-          )}
-        </div>
-      </section>
 
       <SubnavCards title="Conoce más de la cooperativa" items={moreAboutExcept(PATH)} />
     </>

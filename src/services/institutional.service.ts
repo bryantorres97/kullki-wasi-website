@@ -2,8 +2,8 @@ import { cacheLife, cacheTag } from "next/cache";
 import { z } from "zod";
 import { getStrapiData } from "@/lib/strapi/client";
 import {
-  ATTACHMENT,
   FEATURE,
+  LINK,
   LIST_ITEM,
   MEDIA,
   PAGE_HEADER,
@@ -41,19 +41,24 @@ export const ABOUT_POPULATE = {
   storyMedia: MEDIA,
   values: PLAIN,
   milestones: nested({ media: MEDIA }),
-  managerPhoto: MEDIA,
   video: VIDEO,
   seo: SEO,
 };
 
 export const GOVERNANCE_POPULATE = {
   header: PAGE_HEADER,
+  managerPhoto: MEDIA,
   people: nested({ photo: MEDIA }),
-  documents: ATTACHMENT,
   seo: SEO,
 };
 
-const INITIATIVE = nested({ video: VIDEO, gallery: MEDIA });
+const INITIATIVE = nested({
+  highlights: FEATURE,
+  video: VIDEO,
+  badge: MEDIA,
+  link: LINK,
+  gallery: MEDIA,
+});
 
 export const SOCIAL_RESPONSIBILITY_POPULATE = {
   header: PAGE_HEADER,

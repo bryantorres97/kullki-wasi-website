@@ -27,14 +27,7 @@ import type {
   SocialResponsibilityPage,
   Value,
 } from "@/types/domain/institutional";
-import {
-  compact,
-  mapAttachments,
-  mapFeatures,
-  mapPageHeader,
-  mapSeo,
-  mapVideo,
-} from "./shared.mapper";
+import { compact, mapFeatures, mapLink, mapPageHeader, mapSeo, mapVideo } from "./shared.mapper";
 
 export function mapValue(raw: StrapiValue): Value | null {
   const title = optionalText(raw.title);
@@ -54,8 +47,6 @@ export function mapMilestone(raw: StrapiMilestone): Milestone | null {
 }
 
 export function mapAboutPage(raw: StrapiAboutPage): AboutPage {
-  const message = optionalText(raw.managerMessage);
-  const managerName = text(raw.managerName, GENERAL_MANAGER.name);
   return {
     header: mapPageHeader(raw.header, "Quiénes somos"),
     story: optionalText(raw.story),
@@ -64,15 +55,6 @@ export function mapAboutPage(raw: StrapiAboutPage): AboutPage {
     vision: optionalText(raw.vision),
     values: compact(raw.values, mapValue),
     milestones: compact(raw.milestones, mapMilestone).sort((a, b) => a.year - b.year),
-    // Sin mensaje no hay sección: un nombre y una foto solos no dicen nada.
-    manager: message
-      ? {
-          name: managerName,
-          role: text(raw.managerRole, GENERAL_MANAGER.role),
-          message,
-          photo: toImage(raw.managerPhoto, managerName),
-        }
-      : undefined,
     video: mapVideo(raw.video),
     seo: mapSeo(raw.seo),
   };
@@ -117,11 +99,21 @@ export function groupPeople(raw: readonly StrapiPerson[] | null | undefined): Go
 }
 
 export function mapGovernancePage(raw: StrapiGovernancePage): GovernancePage {
+  const message = optionalText(raw.managerMessage);
+  const managerName = text(raw.managerName, GENERAL_MANAGER.name);
   return {
     header: mapPageHeader(raw.header, "Gobernanza"),
+    // Sin mensaje no hay sección: un nombre y una foto solos no dicen nada.
+    manager: message
+      ? {
+          name: managerName,
+          role: text(raw.managerRole, GENERAL_MANAGER.role),
+          message,
+          photo: toImage(raw.managerPhoto, managerName),
+        }
+      : undefined,
     intro: optionalText(raw.intro),
     groups: groupPeople(raw.people),
-    documents: mapAttachments(raw.documents),
     seo: mapSeo(raw.seo),
   };
 }
@@ -132,7 +124,10 @@ export function mapInitiative(raw: StrapiInitiative | null | undefined): Initiat
   return {
     title,
     body: optionalText(raw.body),
+    highlights: mapFeatures(raw.highlights),
     video: mapVideo(raw.video),
+    badge: toImage(raw.badge, title),
+    link: raw.link ? (mapLink(raw.link) ?? undefined) : undefined,
     gallery: toImages(raw.gallery, title),
   };
 }
@@ -141,7 +136,7 @@ export function mapSocialResponsibilityPage(
   raw: StrapiSocialResponsibilityPage,
 ): SocialResponsibilityPage {
   return {
-    header: mapPageHeader(raw.header, "Responsabilidad social"),
+    header: mapPageHeader(raw.header, "Responsabilidad social y ambiental"),
     slogan: optionalText(raw.slogan),
     social: mapInitiative(raw.social),
     environmental: mapInitiative(raw.environmental),

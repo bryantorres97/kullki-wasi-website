@@ -1,15 +1,16 @@
 import { documentCategoryHref } from "@/config/routes";
 import { optionalText, text } from "@/lib/strapi/nullable";
 import { mediaUrl } from "@/lib/strapi/media";
+import { slugify } from "@/lib/utils/normalize";
 import type {
   StrapiDocumentCategory,
-  StrapiPeriod,
   StrapiRateSheet,
+  StrapiSubcategory,
   StrapiTransparencyPage,
 } from "@/lib/strapi/schemas/transparency.schema";
 import type {
   DocumentCategory,
-  DocumentPeriod,
+  DocumentSubcategory,
   RateSheet,
   RateSheetKind,
   TransparencyPage,
@@ -27,23 +28,56 @@ export function mapTransparencyPage(raw: StrapiTransparencyPage): TransparencyPa
   };
 }
 
-/** Un periodo sin documentos descargables no se lista. */
-export function mapPeriod(raw: StrapiPeriod): DocumentPeriod | null {
-  const label = optionalText(raw.label);
-  const documents = mapAttachments(raw.documents);
-  return label && documents.length ? { label, documents } : null;
+/** Una subcategoría sin archivos que abrir no se lista. */
+export function mapSubcategory(raw: StrapiSubcategory): DocumentSubcategory | null {
+  const title = optionalText(raw.title);
+  if (!title) return null;
+  const documents = mapAttachments(raw.documents, title);
+  if (!documents.length) return null;
+  const date = optionalText(raw.date) ?? documents[0]!.date;
+  return {
+    slug: slugify(title),
+    title,
+    description: optionalText(raw.description),
+    date,
+    year: date ? Number(date.slice(0, 4)) : undefined,
+    documents,
+  };
+}
+
+/**
+ * Con fecha, de la más reciente a la más antigua: Strapi añade las entradas nuevas al final
+ * y nadie debería arrastrar «Abril» hasta arriba cada mes. Sin fecha, conservan el orden del
+ * panel, después de las fechadas. `sort` es estable.
+ */
+const byDateDesc = (a: DocumentSubcategory, b: DocumentSubcategory) =>
+  a.date && b.date ? b.date.localeCompare(a.date) : a.date ? -1 : b.date ? 1 : 0;
+
+/** Dos títulos iguales darían la misma URL: el segundo recibe un sufijo. */
+function withUniqueSlugs(subcategories: DocumentSubcategory[]): DocumentSubcategory[] {
+  const seen = new Map<string, number>();
+  return subcategories.map((sub) => {
+    const n = (seen.get(sub.slug) ?? 0) + 1;
+    seen.set(sub.slug, n);
+    return n === 1 ? sub : { ...sub, slug: `${sub.slug}-${n}` };
+  });
 }
 
 export function mapDocumentCategory(raw: StrapiDocumentCategory): DocumentCategory {
   const slug = text(raw.slug, raw.documentId);
+  const title = text(raw.title, "Documentos");
+  const section = raw.section ?? "transparencia";
   return {
     id: raw.documentId,
     slug,
-    title: text(raw.title, "Documentos"),
-    href: documentCategoryHref(slug),
+    title,
+    href: documentCategoryHref(slug, section),
+    section,
     description: optionalText(raw.description),
     icon: optionalText(raw.icon),
-    periods: compact(raw.periods, mapPeriod),
+    featured: raw.featured ?? false,
+    documents: mapAttachments(raw.documents, title),
+    subcategories: withUniqueSlugs(compact(raw.subcategories, mapSubcategory).sort(byDateDesc)),
   };
 }
 

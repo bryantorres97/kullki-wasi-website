@@ -118,21 +118,37 @@ export const mapFaq = (raw: Nullish<readonly Nullish<StrapiFaqItem>[]>): FaqItem
   compact(raw, mapFaqItem);
 
 /** Un adjunto sin archivo ni URL externa no es descargable: se descarta. */
-export function mapAttachment(raw: Nullish<StrapiAttachment>): Document | null {
-  const title = optionalText(raw?.title);
+/**
+ * `fallbackTitle`: el título del adjunto es opcional cuando su contenedor ya lo nombra
+ * («Enero 2026» con un único PDF no obliga a escribir «Enero 2026» dos veces).
+ */
+export function mapAttachment(
+  raw: Nullish<StrapiAttachment>,
+  fallbackTitle?: string,
+): Document | null {
+  const title = optionalText(raw?.title) ?? fallbackTitle;
   if (!raw || !title) return null;
   const href = mediaUrl(raw.file);
   if (href) {
     const ext = optionalText(raw.file?.ext)?.replace(/^\./, "").toLowerCase();
-    return { title, date: optionalText(raw.date), href, ext, external: false };
+    return {
+      title,
+      date: optionalText(raw.date),
+      href,
+      ext,
+      size: raw.file?.size ?? undefined,
+      external: false,
+    };
   }
   const externalUrl = optionalText(raw.externalUrl);
   if (!externalUrl) return null;
   return { title, date: optionalText(raw.date), href: externalUrl, external: true };
 }
 
-export const mapAttachments = (raw: Nullish<readonly Nullish<StrapiAttachment>[]>): Document[] =>
-  compact(raw, mapAttachment);
+export const mapAttachments = (
+  raw: Nullish<readonly Nullish<StrapiAttachment>[]>,
+  fallbackTitle?: string,
+): Document[] => compact(raw, (item) => mapAttachment(item, fallbackTitle));
 
 export function mapCtaBand(raw: Nullish<StrapiCtaBand>): CtaBand | undefined {
   const title = optionalText(raw?.title);

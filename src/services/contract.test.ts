@@ -209,9 +209,9 @@ const CASES: Case[] = [
   },
   {
     fixture: "document-categories",
-    load: () => getDocumentCategoryBySlug("balances"),
+    load: () => getDocumentCategoryBySlug("balance-general"),
     populate: DOCUMENT_CATEGORY_POPULATE,
-    tags: ["document-categories", "document-category:balances"],
+    tags: ["document-categories", "document-category:balance-general"],
   },
   {
     fixture: "rate-sheets",

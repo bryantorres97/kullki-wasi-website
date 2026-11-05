@@ -174,6 +174,25 @@ describe("mapeos con reglas propias", () => {
     expect(isRemovedPath("/noticias#ultimas")).toBe(true);
   });
 
+  it("una iniciativa lleva sus puntos clave, imagen y enlace; un enlace sin destino se descarta", () => {
+    const page = mapSocialResponsibilityPage({
+      id: 1,
+      documentId: "x",
+      environmental: {
+        title: "Prácticas Ambientales",
+        highlights: [{ title: "Reciclaje", icon: "recycle" }, { description: "sin título" }],
+        badge: { url: "/uploads/eco.png" },
+        link: { label: "Conoce el Ahorro Ecológico", href: "/productos/ahorros/ahorro-ecologico" },
+      },
+      social: { title: "Balance Social", link: { label: "Sin destino" } },
+    });
+    expect(page.environmental?.highlights.map((h) => h.title)).toEqual(["Reciclaje"]);
+    expect(page.environmental?.badge?.alt).toBe("Prácticas Ambientales");
+    expect(page.environmental?.link?.href).toBe("/productos/ahorros/ahorro-ecologico");
+    expect(page.social?.link).toBeUndefined();
+    expect(page.social?.highlights).toEqual([]);
+  });
+
   it("acepta una URL de YouTube donde se esperaba el id", () => {
     expect(youtubeIdFrom("dQw4w9WgXcQ")).toBe("dQw4w9WgXcQ");
     expect(youtubeIdFrom("https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=10")).toBe("dQw4w9WgXcQ");

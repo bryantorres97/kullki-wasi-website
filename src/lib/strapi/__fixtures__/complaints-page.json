@@ -1,15 +1,15 @@
 {
   "data": {
-    "id": 6,
+    "id": 7,
     "documentId": "lvvquufje3ek8hohiaoswgtr",
     "intro": "## Formulario de Quejas y Reclamos\n\nCompleta todos los campos requeridos.",
     "maxResponseDays": 15,
     "legalBasis": "Tu derecho está respaldado por la Ley Orgánica de Defensa del Consumidor y la normativa de la Superintendencia de Economía Popular y Solidaria (SEPS).",
     "createdAt": "2026-10-29T21:58:45.908Z",
-    "updatedAt": "2026-10-29T22:49:01.465Z",
-    "publishedAt": "2026-10-29T22:49:07.164Z",
+    "updatedAt": "2026-11-04T18:40:56.312Z",
+    "publishedAt": "2026-11-04T18:41:00.829Z",
     "header": {
-      "id": 146,
+      "id": 154,
       "eyebrow": "Tu voz importa",
       "title": "Quejas y Reclamos",
       "intro": "Tu opinión es fundamental para mejorar nuestros servicios. Presenta tu queja o reclamo y nuestro equipo te dará seguimiento oportuno.",
@@ -18,21 +18,21 @@
     },
     "steps": [
       {
-        "id": 375,
+        "id": 390,
         "title": "Completa el formulario",
         "description": "Llena todos los campos requeridos con tu información y detalle de la queja o reclamo.",
         "icon": null,
         "media": null
       },
       {
-        "id": 376,
+        "id": 391,
         "title": "Recibe confirmación",
         "description": "Al enviarlo verás en pantalla el mensaje de confirmación del formulario.",
         "icon": null,
         "media": null
       },
       {
-        "id": 377,
+        "id": 392,
         "title": "Revisión y respuesta",
         "description": "Nuestro equipo revisará tu caso y te contactará al teléfono que indicaste.",
         "icon": null,
@@ -41,21 +41,21 @@
     ],
     "alternativeChannels": [
       {
-        "id": 378,
+        "id": 393,
         "title": "Línea directa",
         "description": "(03) 242-1060 · Lunes a Viernes 8:00 – 17:00",
         "icon": "phone",
         "media": null
       },
       {
-        "id": 379,
+        "id": 394,
         "title": "Correo electrónico",
         "description": "atencioncliente@kullkiwasi.com.ec · Respuesta en máximo 48 horas",
         "icon": "mail",
         "media": null
       },
       {
-        "id": 380,
+        "id": 395,
         "title": "Presencial",
         "description": "Cualquier agencia · Acércate con tu cédula de identidad",
         "icon": "building-2",
@@ -63,7 +63,7 @@
       }
     ],
     "seo": {
-      "id": 386,
+      "id": 401,
       "metaTitle": "Quejas, reclamos y sugerencias | Kullki Wasi",
       "metaDescription": "Tu opinión nos ayuda a mejorar.",
       "shareImage": null

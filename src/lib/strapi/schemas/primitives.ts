@@ -64,6 +64,8 @@ export const strapiMedia = z.looseObject({
   height: int,
   mime: str,
   ext: str,
+  /** En KB. Solo llega si se pide (`ATTACHMENT`). */
+  size: z.number().nullish(),
 });
 
 export const strapiLink = z.looseObject({

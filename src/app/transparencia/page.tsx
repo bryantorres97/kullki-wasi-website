@@ -3,9 +3,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CosedeBadge, SepsBadge } from "@/components/brand/badges";
 import { PageHeader } from "@/components/layout/page-header";
+import { DocumentLibrary } from "@/components/sections/documents/document-library";
+import { DocumentLink } from "@/components/sections/documents/document-link";
 import { SectionHeading } from "@/components/sections/section-heading";
-import { CategoryGrid } from "@/components/sections/transparency/category-grid";
 import { MarkdownProse } from "@/components/ui/prose";
+import { RESERVED_TRANSPARENCY_SLUGS } from "@/config/routes";
+import {
+  directDocument,
+  documentCount,
+  documentMeta,
+  entryHref,
+  entryLabel,
+  latestDocuments,
+} from "@/lib/documents";
 import { formatDate } from "@/lib/format";
 import {
   institutionalMetadata,
@@ -16,27 +26,24 @@ import { withFallback } from "@/lib/strapi/fallback";
 import { getSiteSettings } from "@/services/site.service";
 
 const PATH = "/transparencia";
-
-/** Accesos rápidos a categorías concretas, si el CMS las tiene. */
-const QUICK = [
-  { slug: "estados-financieros", label: "Estados financieros" },
-  { slug: "calificacion-de-riesgo", label: "Calificación de riesgo" },
-];
+const LATEST = 4;
+const QUICK_LINK =
+  "group flex h-full items-center justify-between gap-4 rounded-lg border border-brand-600 p-5 font-display font-semibold text-brand-700 hover:bg-brand-50 focus-visible:focus-ring";
 
 export const generateMetadata = (): Promise<Metadata> =>
   institutionalMetadata(loadTransparencyPage, PATH);
 
 export default async function TransparencyPage() {
-  const [page, categories, settings] = await Promise.all([
+  const [page, allCategories, settings] = await Promise.all([
     loadTransparencyPage(),
-    loadDocumentCategories(),
+    loadDocumentCategories("transparencia"),
     withFallback(getSiteSettings, null, "site-settings"),
   ]);
   const header = { ...page.header, eyebrow: page.header.eyebrow ?? "Información pública" };
-  const quick = QUICK.flatMap((q) => {
-    const category = categories.find((c) => c.slug === q.slug);
-    return category ? [{ label: q.label, href: category.href }] : [];
-  });
+  // Tasas y tarifas tiene página fija y su propio acceso: no se repite como tarjeta.
+  const categories = allCategories.filter((c) => !RESERVED_TRANSPARENCY_SLUGS.has(c.slug));
+  const featured = categories.filter((c) => c.featured && documentCount(c) > 0);
+  const latest = latestDocuments(categories, LATEST);
 
   return (
     <>
@@ -46,8 +53,8 @@ export default async function TransparencyPage() {
         variant="plain"
       />
 
-      <section aria-label="Accesos rápidos" className="shell -mt-2 pt-10">
-        <ul className="grid gap-4 md:grid-cols-3">
+      <section aria-label="Accesos rápidos" className="shell py-10">
+        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <li>
             <Link
               href="/transparencia/tasas-y-tarifas"
@@ -63,20 +70,31 @@ export default async function TransparencyPage() {
               />
             </Link>
           </li>
-          {quick.map((q) => (
-            <li key={q.href}>
-              <Link
-                href={q.href}
-                className="group flex h-full items-center justify-between gap-4 rounded-lg border border-brand-600 p-5 font-display font-semibold text-brand-700 hover:bg-brand-50 focus-visible:focus-ring"
-              >
-                {q.label}
+          {featured.map((c) => {
+            const direct = directDocument(c);
+            const body = (
+              <>
+                {c.title}
                 <ArrowRight
                   aria-hidden
-                  className="size-5 transition-transform group-hover:translate-x-1"
+                  className="size-5 shrink-0 transition-transform group-hover:translate-x-1"
                 />
-              </Link>
-            </li>
-          ))}
+              </>
+            );
+            return (
+              <li key={c.id}>
+                {direct ? (
+                  <DocumentLink document={direct} className={QUICK_LINK}>
+                    {body}
+                  </DocumentLink>
+                ) : (
+                  <Link href={c.href} className={QUICK_LINK}>
+                    {body}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </section>
 
@@ -122,12 +140,44 @@ export default async function TransparencyPage() {
             intro={page.intro ? <MarkdownProse source={page.intro} /> : undefined}
           />
           {categories.length ? (
-            <CategoryGrid categories={categories} />
+            <DocumentLibrary categories={categories} searchLabel="Buscar en Transparencia" />
           ) : (
             <p className="text-ink-muted">Los documentos se publicarán en esta sección.</p>
           )}
         </div>
       </section>
+
+      {latest.length ? (
+        <section aria-labelledby="ultimas-publicaciones" className="section-y pb-0">
+          <div className="shell flex flex-col gap-8">
+            <SectionHeading
+              id="ultimas-publicaciones"
+              eyebrow="Novedades"
+              title="Últimas publicaciones"
+            />
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {latest.map(({ category, entry }) => (
+                <li key={`${category.id}-${entry.key}`}>
+                  <Link
+                    href={entryHref(category, entry)}
+                    className="group flex h-full flex-col gap-2 rounded-lg border border-surface-200 p-5 transition-colors hover:border-brand-300 hover:bg-brand-50 focus-visible:focus-ring"
+                  >
+                    <span className="text-caption font-semibold text-brand-700">
+                      {category.title}
+                    </span>
+                    <span className="font-display font-bold text-ink group-hover:text-brand-700">
+                      {entryLabel(category, entry)}
+                    </span>
+                    <span className="mt-auto text-caption text-ink-muted">
+                      {documentMeta(entry.document)}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       <section aria-labelledby="organismos" className="section-y">
         <div className="shell flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
