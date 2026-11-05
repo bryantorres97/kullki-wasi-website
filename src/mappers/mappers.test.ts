@@ -193,6 +193,19 @@ describe("mapeos con reglas propias", () => {
     expect(page.social?.highlights).toEqual([]);
   });
 
+  it("el curso recomendado exige título y destino; la etiqueta tiene reserva", () => {
+    const base = { id: 1, documentId: "x" };
+    expect(
+      mapFinancialEducationPage({
+        ...base,
+        partnerCourse: { title: "Edúcate", url: "https://educate.cosede.gob.ec/" },
+      }).partnerCourse?.linkLabel,
+    ).toBe("Ir al sitio");
+    expect(
+      mapFinancialEducationPage({ ...base, partnerCourse: { title: "Sin destino" } }).partnerCourse,
+    ).toBeUndefined();
+  });
+
   it("acepta una URL de YouTube donde se esperaba el id", () => {
     expect(youtubeIdFrom("dQw4w9WgXcQ")).toBe("dQw4w9WgXcQ");
     expect(youtubeIdFrom("https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=10")).toBe("dQw4w9WgXcQ");

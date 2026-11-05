@@ -52,12 +52,27 @@ export interface KidsSection {
   image?: Image;
 }
 
+export interface PartnerCourse {
+  title: string;
+  description?: string;
+  url: string;
+  linkLabel: string;
+}
+
 export interface FinancialEducationPage {
   header: PageHeader;
   intro?: Markdown;
-  programs: Feature[];
+  /** Cómo entrar a los cursos, en orden. */
+  accessSteps: Feature[];
+  signupUrl?: string;
   classroomUrl?: string;
+  partnerCourse?: PartnerCourse;
+  programs: Feature[];
+  /** Por qué conviene pagar a tiempo. */
+  creditTips: Feature[];
   securityGuides: SecurityGuide[];
+  securityNote?: string;
+  glossary: FaqItem[];
   kidsSection?: KidsSection;
   resources: Document[];
   seo: Seo;

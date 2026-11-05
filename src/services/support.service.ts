@@ -4,6 +4,7 @@ import {
   ATTACHMENT,
   CTA_BAND,
   FAQ_ITEM,
+  PLAIN,
   FEATURE,
   LIST_ITEM,
   MEDIA,
@@ -54,7 +55,11 @@ export const FAQ_POPULATE = {
 
 export const FINANCIAL_EDUCATION_POPULATE = {
   header: PAGE_HEADER,
+  accessSteps: FEATURE,
+  partnerCourse: PLAIN,
   programs: FEATURE,
+  creditTips: FEATURE,
+  glossary: FAQ_ITEM,
   securityGuides: nested({ tips: LIST_ITEM }),
   kidsSection: nested({ media: MEDIA }),
   resources: ATTACHMENT,

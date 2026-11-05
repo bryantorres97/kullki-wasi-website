@@ -1,17 +1,19 @@
 {
   "data": {
-    "id": 6,
+    "id": 8,
     "documentId": "denpx5jpfn5vetiu7uhdxf7i",
-    "intro": "## ¿Cómo acceder a los cursos?\n\nSigue estos sencillos pasos para registrarte y comenzar tu formación financiera gratuita.\n\n1. **Regístrate.** Haz clic en el ícono del formulario y completa tu registro. Es rápido, sencillo y te permitirá acceder a todos nuestros cursos de forma gratuita. [Ir al Formulario](https://campusvirtual.kullkiwasi.com.ec/login/signup.php)\n2. **Accede al Aula Virtual.** Ingresa a nuestra plataforma de Educación Financiera y empieza el curso. Al culminar el taller obtendrás tu certificado oficial. [Ir al Aula Virtual](https://campusvirtual.kullkiwasi.com.ec/login/index.php)\n\n> **Recuerda: Kullki Wasi nunca te pedirá datos confidenciales.** Jamás solicitaremos contraseñas, PINs o códigos OTP por teléfono, correo electrónico, SMS o redes sociales. Si recibes una solicitud sospechosa, repórtala de inmediato al (03) 373 1100.",
+    "intro": "La Cooperativa de Ahorro y Crédito Kullki Wasi realiza capacitaciones que impulsan el crecimiento y desarrollo de sus socios, orientadas a la inclusión financiera en todo el territorio nacional.",
     "classroomUrl": "https://campusvirtual.kullkiwasi.com.ec/login/index.php",
     "createdAt": "2026-10-29T21:58:22.393Z",
-    "updatedAt": "2026-10-29T22:48:19.911Z",
-    "publishedAt": "2026-10-29T22:48:27.072Z",
+    "updatedAt": "2026-11-05T17:50:35.516Z",
+    "publishedAt": "2026-11-05T17:50:47.339Z",
+    "signupUrl": "https://campusvirtual.kullkiwasi.com.ec/login/signup.php",
+    "securityNote": "Si recibes una solicitud sospechosa o crees que alguien accedió a tu cuenta, llama a nuestro Contact Center, disponible las 24 horas, los 365 días del año. Marca 4 para bloquear tus cuentas, tu tarjeta de débito y tus canales electrónicos.",
     "header": {
-      "id": 142,
+      "id": 185,
       "eyebrow": "Formación que transforma",
       "title": "Educación Financiera",
-      "intro": "La Cooperativa de Ahorro y Crédito Kullki Wasi se enfoca en realizar capacitaciones que impulsen el crecimiento y desarrollo de sus socios, dirigidas a la inclusión financiera dentro del territorio nacional.",
+      "intro": "Aprende a administrar y fortalecer tus finanzas personales, y lleva tu negocio al siguiente nivel. Porque tus sueños merecen un plan sólido para crecer.",
       "poster": {
         "id": 40,
         "documentId": "l4gzks5e0su1bl6mxsuo6m0y",
@@ -89,163 +91,284 @@
       },
       "links": [
         {
-          "id": 533,
-          "label": "Registrarme",
-          "href": "https://campusvirtual.kullkiwasi.com.ec/login/signup.php",
+          "id": 843,
+          "label": "Ir al Aula Virtual",
+          "href": "https://campusvirtual.kullkiwasi.com.ec/login/index.php",
           "isExternal": true,
-          "variant": "primary"
+          "variant": "accent"
         },
         {
-          "id": 534,
-          "label": "Aula Virtual",
-          "href": "https://campusvirtual.kullkiwasi.com.ec/login/index.php",
+          "id": 844,
+          "label": "Registrarme",
+          "href": "https://campusvirtual.kullkiwasi.com.ec/login/signup.php",
           "isExternal": true,
           "variant": "outline"
         }
       ]
     },
+    "accessSteps": [
+      {
+        "id": 486,
+        "title": "Regístrate",
+        "description": "Completa el formulario para crear tu cuenta en nuestra plataforma.",
+        "icon": "clipboard-list",
+        "media": null
+      },
+      {
+        "id": 487,
+        "title": "Empieza el curso",
+        "description": "Ingresa al Aula Virtual, toma el curso y obtén tu certificado al culminar el taller.",
+        "icon": "graduation-cap",
+        "media": null
+      }
+    ],
+    "partnerCourse": {
+      "id": 3,
+      "title": "Cursos gratuitos de COSEDE en Edúcate",
+      "description": "La Corporación del Seguro de Depósitos ofrece su propia plataforma para aprender desde la comodidad de tu hogar.",
+      "url": "https://educate.cosede.gob.ec/",
+      "linkLabel": "Ir a Edúcate"
+    },
     "programs": [
       {
-        "id": 355,
+        "id": 488,
         "title": "Ahorro inteligente",
-        "description": "Págate a ti primero.",
+        "description": "Separa una parte de tus ingresos antes de cubrir tus gastos: págate a ti primero.",
         "icon": "piggy-bank",
         "media": null
       },
       {
-        "id": 356,
+        "id": 489,
         "title": "Control de gastos",
-        "description": "Revisa tus gastos mensuales, elimina los innecesarios y establece un presupuesto realista.",
+        "description": "Revisa tus gastos del mes, elimina los innecesarios y establece un presupuesto realista.",
         "icon": "wallet",
         "media": null
       },
       {
-        "id": 357,
+        "id": 490,
         "title": "Metas financieras",
-        "description": "Define objetivos claros y medibles. Tener una meta te ayuda a mantener la disciplina financiera.",
+        "description": "Define objetivos claros y medibles. Tener una meta te ayuda a mantener la disciplina.",
         "icon": "trending-up",
         "media": null
       },
       {
-        "id": 358,
+        "id": 491,
         "title": "Fondo de emergencia",
-        "description": "Mantén un fondo para imprevistos. Es tu red de seguridad.",
-        "icon": "shield",
+        "description": "Reúne el equivalente a entre 3 y 6 meses de gastos para imprevistos. Es tu red de seguridad.",
+        "icon": "shield-check",
         "media": null
       },
       {
-        "id": 359,
+        "id": 492,
         "title": "Crédito responsable",
-        "description": "Compara siempre antes de adquirir un crédito. Evita deudas para compras innecesarias o de lujo.",
-        "icon": "lightbulb",
+        "description": "Compara antes de adquirir un crédito y evita endeudarte por compras innecesarias.",
+        "icon": "hand-coins",
         "media": null
       },
       {
-        "id": 360,
+        "id": 493,
         "title": "Educación continua",
-        "description": "Invierte en tu conocimiento financiero. Mientras más aprendas, mejores decisiones tomarás.",
+        "description": "Mientras más aprendas sobre tu dinero, mejores decisiones tomarás.",
         "icon": "graduation-cap",
+        "media": null
+      }
+    ],
+    "creditTips": [
+      {
+        "id": 494,
+        "title": "Mantienes un buen historial crediticio",
+        "description": "Tu forma de pagar habla por ti cuando solicitas un nuevo financiamiento.",
+        "icon": "badge-check",
+        "media": null
+      },
+      {
+        "id": 495,
+        "title": "Evitas recargos",
+        "description": "Pagar a tiempo te ahorra valores adicionales sobre tu crédito.",
+        "icon": "calendar",
+        "media": null
+      },
+      {
+        "id": 496,
+        "title": "Accedes a montos más altos",
+        "description": "Cumplir con tus cuotas abre la puerta a créditos de mayor monto.",
+        "icon": "trending-up",
         "media": null
       }
     ],
     "securityGuides": [
       {
-        "id": 37,
+        "id": 55,
+        "title": "Estafas comunes",
+        "icon": "shield-alert",
+        "tips": [
+          {
+            "id": 559,
+            "text": "Todo trámite de crédito es gratuito: está prohibido pagar a los asesores de crédito o a otras personas por tramitarlo."
+          },
+          {
+            "id": 560,
+            "text": "Kullki Wasi nunca te pedirá contraseñas, PIN ni códigos OTP por teléfono, correo, SMS o redes sociales."
+          },
+          {
+            "id": 561,
+            "text": "Desconfía de los mensajes que anuncian premios o urgencias y te piden datos o dinero por adelantado."
+          },
+          {
+            "id": 562,
+            "text": "No abras enlaces que lleguen por mensaje para entrar a tu cuenta: escribe tú mismo la dirección oficial."
+          }
+        ]
+      },
+      {
+        "id": 56,
         "title": "Banca Web",
         "icon": "monitor",
         "tips": [
           {
-            "id": 145,
-            "text": "Nunca accedas a tu banca en línea desde computadoras públicas o redes Wi-Fi abiertas"
+            "id": 563,
+            "text": "Nunca accedas a tu banca en línea desde computadoras públicas o redes Wi-Fi abiertas."
           },
           {
-            "id": 146,
-            "text": "Verifica que la URL comience con https:// y tenga el candado de seguridad"
+            "id": 564,
+            "text": "Verifica que la dirección comience con https:// y muestre el candado de seguridad."
           },
           {
-            "id": 147,
-            "text": "Cierra sesión siempre al terminar tus operaciones"
+            "id": 565,
+            "text": "Cierra sesión siempre al terminar tus operaciones."
           },
           {
-            "id": 148,
-            "text": "No guardes tus contraseñas en el navegador"
+            "id": 566,
+            "text": "No guardes tus contraseñas en el navegador."
           }
         ]
       },
       {
-        "id": 38,
+        "id": 57,
         "title": "Banca Móvil",
         "icon": "smartphone",
         "tips": [
           {
-            "id": 149,
-            "text": "Descarga la app solo desde tiendas oficiales (App Store o Google Play)"
+            "id": 567,
+            "text": "Descarga la app solo desde las tiendas oficiales (App Store o Google Play)."
           },
           {
-            "id": 150,
-            "text": "Activa la autenticación biométrica (huella o reconocimiento facial)"
+            "id": 568,
+            "text": "Protege tu celular con bloqueo de pantalla, huella o reconocimiento facial."
           },
           {
-            "id": 151,
-            "text": "Mantén tu dispositivo actualizado con la última versión del sistema operativo"
+            "id": 569,
+            "text": "Mantén tu dispositivo actualizado con la última versión del sistema operativo."
           },
           {
-            "id": 152,
-            "text": "No compartas capturas de pantalla de tus transacciones"
+            "id": 570,
+            "text": "No compartas capturas de pantalla de tus transacciones."
           }
         ]
       },
       {
-        "id": 39,
-        "title": "Cajeros Automáticos",
+        "id": 58,
+        "title": "Cajeros",
         "icon": "credit-card",
         "tips": [
           {
-            "id": 153,
-            "text": "Cubre el teclado al ingresar tu PIN, incluso si no hay nadie cerca"
+            "id": 571,
+            "text": "Cubre el teclado al ingresar tu PIN, incluso si no hay nadie cerca."
           },
           {
-            "id": 154,
-            "text": "Verifica que no haya dispositivos extraños en la ranura de la tarjeta"
+            "id": 572,
+            "text": "Verifica que no haya dispositivos extraños en la ranura de la tarjeta."
           },
           {
-            "id": 155,
-            "text": "No aceptes ayuda de desconocidos mientras realizas operaciones"
+            "id": 573,
+            "text": "No aceptes ayuda de desconocidos mientras realizas operaciones."
           },
           {
-            "id": 156,
-            "text": "Retira tu tarjeta y dinero antes de alejarte del cajero"
+            "id": 574,
+            "text": "Retira tu tarjeta y tu dinero antes de alejarte del cajero."
           }
         ]
       },
       {
-        "id": 40,
-        "title": "Contraseñas y Accesos",
+        "id": 59,
+        "title": "Contraseñas",
         "icon": "key-round",
         "tips": [
           {
-            "id": 157,
-            "text": "Usa contraseñas únicas para cada plataforma financiera"
+            "id": 575,
+            "text": "Usa contraseñas únicas para cada plataforma financiera."
           },
           {
-            "id": 158,
-            "text": "Combina letras mayúsculas, minúsculas, números y caracteres especiales"
+            "id": 576,
+            "text": "Combina letras mayúsculas, minúsculas, números y caracteres especiales."
           },
           {
-            "id": 159,
-            "text": "Cambia tus contraseñas regularmente (cada 3 meses)"
+            "id": 577,
+            "text": "Cambia tus contraseñas con regularidad."
           },
           {
-            "id": 160,
-            "text": "Nunca compartas tus credenciales por teléfono, SMS o correo electrónico"
+            "id": 578,
+            "text": "Nunca compartas tus credenciales por teléfono, SMS o correo electrónico."
           }
         ]
       }
     ],
-    "kidsSection": null,
+    "kidsSection": {
+      "id": 3,
+      "title": "El ahorro también se aprende desde pequeños",
+      "body": "Acompaña a tus hijos con la Hormiguita a dar sus primeros pasos con el dinero:\n\n- **Pónganse una meta juntos**, algo pequeño que quieran alcanzar.\n- **Ahorren poco, pero seguido.** La constancia pesa más que el monto.\n- **Reciclen en familia.** Con el [Ahorro Ecológico](/productos/ahorros/ahorro-ecologico), las botellas plásticas también se convierten en ahorro.\n\nConoce la [cuenta Ahorro Hormiguita](/productos/ahorros/ahorro-hormiguita).",
+      "media": null
+    },
+    "glossary": [
+      {
+        "id": 19,
+        "question": "Tasa de interés nominal",
+        "answer": "Porcentaje anual que se aplica al capital para calcular los intereses, sin considerar otros costos ni la frecuencia con que se pagan."
+      },
+      {
+        "id": 20,
+        "question": "Tasa de interés efectiva",
+        "answer": "Porcentaje que refleja el costo o el rendimiento real en un año, porque considera la frecuencia con que se pagan los intereses."
+      },
+      {
+        "id": 21,
+        "question": "Capital",
+        "answer": "Monto de dinero que recibes en un crédito o que depositas en una inversión, sin contar los intereses."
+      },
+      {
+        "id": 22,
+        "question": "Cuota y amortización",
+        "answer": "La cuota es cada pago de tu crédito. La amortización es la forma en que esos pagos reducen tu deuda poco a poco: cada cuota incluye una parte de capital y otra de intereses."
+      },
+      {
+        "id": 23,
+        "question": "Depósito a plazo fijo",
+        "answer": "Inversión en la que dejas tu dinero durante un tiempo acordado, a cambio de una tasa de interés definida desde el inicio."
+      },
+      {
+        "id": 24,
+        "question": "Garante",
+        "answer": "Persona que se compromete a responder por un crédito si quien lo solicitó no cumple con los pagos."
+      },
+      {
+        "id": 25,
+        "question": "Historial crediticio",
+        "answer": "Registro de cómo has cumplido con tus créditos y obligaciones. Las instituciones financieras lo consideran al evaluar una solicitud."
+      },
+      {
+        "id": 26,
+        "question": "COSEDE",
+        "answer": "Corporación del Seguro de Depósitos, entidad pública ecuatoriana que protege los depósitos de las personas dentro de los límites legales vigentes."
+      },
+      {
+        "id": 27,
+        "question": "SEPS",
+        "answer": "Superintendencia de Economía Popular y Solidaria, organismo que supervisa a las cooperativas de ahorro y crédito en Ecuador."
+      }
+    ],
     "resources": [],
     "seo": {
-      "id": 382,
+      "id": 511,
       "metaTitle": "Aprende a cuidar tu dinero | Kullki Wasi",
       "metaDescription": "Consejos, guías de seguridad y programas para socios y niños.",
       "shareImage": null

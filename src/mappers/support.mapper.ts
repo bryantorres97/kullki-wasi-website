@@ -18,6 +18,7 @@ import type {
   FaqGroup,
   FaqPage,
   FinancialEducationPage,
+  PartnerCourse,
   KidsSection,
   LegalPage,
   OnlineBankingPage,
@@ -91,15 +92,36 @@ export function mapKidsSection(raw: StrapiKidsSection | null | undefined): KidsS
   return { title, body: optionalText(raw.body), image: toImage(raw.media, title) };
 }
 
+/** Sin título o sin destino, la recomendación no lleva a ninguna parte: no se muestra. */
+export function mapPartnerCourse(
+  raw: StrapiFinancialEducationPage["partnerCourse"],
+): PartnerCourse | undefined {
+  const title = optionalText(raw?.title);
+  const url = optionalText(raw?.url);
+  if (!title || !url) return undefined;
+  return {
+    title,
+    url,
+    description: optionalText(raw?.description),
+    linkLabel: optionalText(raw?.linkLabel) ?? "Ir al sitio",
+  };
+}
+
 export function mapFinancialEducationPage(
   raw: StrapiFinancialEducationPage,
 ): FinancialEducationPage {
   return {
     header: mapPageHeader(raw.header, "Educación financiera"),
     intro: optionalText(raw.intro),
-    programs: mapFeatures(raw.programs),
+    accessSteps: mapFeatures(raw.accessSteps),
+    signupUrl: optionalText(raw.signupUrl),
     classroomUrl: optionalText(raw.classroomUrl),
+    partnerCourse: mapPartnerCourse(raw.partnerCourse),
+    programs: mapFeatures(raw.programs),
+    creditTips: mapFeatures(raw.creditTips),
     securityGuides: compact(raw.securityGuides, mapSecurityGuide),
+    securityNote: optionalText(raw.securityNote),
+    glossary: mapFaq(raw.glossary),
     kidsSection: mapKidsSection(raw.kidsSection),
     resources: mapAttachments(raw.resources),
     seo: mapSeo(raw.seo),

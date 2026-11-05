@@ -66,13 +66,27 @@ export const strapiKidsSection = z.looseObject({
   media: opt(strapiMedia),
 });
 
+export const strapiPartnerCourse = z.looseObject({
+  ...component,
+  title: str,
+  description: str,
+  url: str,
+  linkLabel: str,
+});
+
 export const financialEducationPageSchema = z.looseObject({
   ...entry,
   header: opt(strapiPageHeader),
   intro: markdown,
+  accessSteps: list(strapiFeature),
+  signupUrl: str,
+  partnerCourse: opt(strapiPartnerCourse),
   programs: list(strapiFeature),
+  creditTips: list(strapiFeature),
   classroomUrl: str,
   securityGuides: list(strapiSecurityGuide),
+  securityNote: str,
+  glossary: list(strapiFaqItem),
   kidsSection: opt(strapiKidsSection),
   resources: list(strapiAttachment),
   seo: opt(strapiSeo),
