@@ -133,6 +133,7 @@ export function mapOnlineBankingPage(raw: StrapiOnlineBankingPage): OnlineBankin
     header: mapPageHeader(raw.header, "Kullki Online"),
     features: mapFeatures(raw.features),
     securityTips: mapFeatures(raw.securityTips),
+    securityNote: optionalText(raw.securityNote),
     steps: mapFeatures(raw.steps),
     appScreens: toImages(raw.appScreens, "Pantalla de la aplicación Kullki Online"),
     faq: mapFaq(raw.faq),

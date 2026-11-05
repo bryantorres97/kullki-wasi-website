@@ -82,6 +82,7 @@ export interface OnlineBankingPage {
   header: PageHeader;
   features: Feature[];
   securityTips: Feature[];
+  securityNote?: string;
   steps: Feature[];
   appScreens: Image[];
   faq: FaqItem[];

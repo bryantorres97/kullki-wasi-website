@@ -38,6 +38,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { NEW_TAB } from "@/components/layout/nav-link";
 import { AppStoreButtons } from "@/components/brand/social";
 import { PhoneMockup } from "@/components/sections/home/digital-banking";
 import { Button } from "@/components/ui/button";
@@ -349,7 +350,8 @@ export function AppBlock({
             {...(kullkiOnline.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className="group inline-flex items-center gap-2 self-start rounded-sm font-display font-semibold text-brand-600 underline-offset-4 hover:underline focus-visible:focus-ring"
           >
-            {kullkiOnline.label}
+            {kullkiOnline.external ? `Ingresar a ${kullkiOnline.label}` : kullkiOnline.label}
+            {kullkiOnline.external ? <span className="sr-only">{NEW_TAB}</span> : null}
             <ArrowRight
               aria-hidden
               className="size-4 transition-transform group-hover:translate-x-0.5"

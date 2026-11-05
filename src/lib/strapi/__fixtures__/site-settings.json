@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": 8,
+    "id": 9,
     "documentId": "tepjwgn3t4p29qb87p7dw9pu",
     "siteName": "Cooperativa de Ahorro y Crédito Kullki Wasi Ltda.",
     "tagline": "Unidos somos fuertes",
@@ -26,14 +26,14 @@
       "youtube": "https://www.youtube.com/channel/UCJbS1od81RvXOcLCKKjW5tw/featured",
       "facebook": "https://www.facebook.com/kullkiWasi/"
     },
-    "kullkiOnlineUrl": null,
-    "appStoreUrl": null,
-    "playStoreUrl": null,
+    "kullkiOnlineUrl": "https://online.kullkiwasi.com.ec/",
+    "appStoreUrl": "https://apps.apple.com/app/kullki-movil/id6450283410",
+    "playStoreUrl": "https://play.google.com/store/apps/details?id=com.bltech.kullkimovil",
     "radioStreamUrl": "https://rr5100.globalhost1.com/8636/stream",
     "cosedeCoverage": "USD 32.000",
     "createdAt": "2026-10-29T21:55:50.402Z",
-    "updatedAt": "2026-11-04T18:13:11.028Z",
-    "publishedAt": "2026-11-04T18:13:13.513Z",
+    "updatedAt": "2026-11-05T18:29:07.913Z",
+    "publishedAt": "2026-11-05T18:29:10.493Z",
     "logo": {
       "id": 34,
       "documentId": "wp9bvgpwforblc4nnguz5hdc",
@@ -57,13 +57,13 @@
       "publishedAt": "2026-10-29T21:55:48.576Z"
     },
     "defaultSeo": {
-      "id": 399,
+      "id": 562,
       "metaTitle": "Cooperativa de Ahorro y Crédito Kullki Wasi",
       "metaDescription": "Ahorros, créditos e inversiones en la sierra, la costa, el oriente y Galápagos. Unidos somos fuertes.",
       "shareImage": null
     },
     "announcement": {
-      "id": 12,
+      "id": 13,
       "text": "Cuida tu información: Kullki Wasi nunca te pedirá claves por teléfono ni por redes sociales.",
       "href": "/educacion-financiera",
       "active": false

@@ -97,6 +97,7 @@ export const onlineBankingPageSchema = z.looseObject({
   header: opt(strapiPageHeader),
   features: list(strapiFeature),
   securityTips: list(strapiFeature),
+  securityNote: str,
   steps: list(strapiFeature),
   appScreens: list(strapiMedia),
   faq: list(strapiFaqItem),

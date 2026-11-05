@@ -1,151 +1,206 @@
 {
   "data": {
-    "id": 6,
+    "id": 7,
     "documentId": "op7y3fx9dfi2qlra1nnk0wc7",
     "createdAt": "2026-10-29T21:57:59.094Z",
-    "updatedAt": "2026-10-29T22:47:45.016Z",
-    "publishedAt": "2026-10-29T22:47:54.063Z",
+    "updatedAt": "2026-11-05T18:28:46.145Z",
+    "publishedAt": "2026-11-05T18:28:56.169Z",
+    "securityNote": "¿Ves un movimiento que no reconoces o no puedes ingresar? Llama a nuestro Contact Center, disponible las 24 horas, los 365 días del año. Marca 3 para canales electrónicos o 4 para bloquear tus cuentas, tu tarjeta de débito y tus canales electrónicos.",
     "header": {
-      "id": 140,
-      "eyebrow": "Banca Digital",
+      "id": 195,
+      "eyebrow": "Banca digital",
       "title": "Kullki Online",
-      "intro": "Tu cooperativa en la palma de tu mano. Realiza todas tus operaciones financieras desde cualquier lugar y en cualquier momento. Segura, rápida y fácil de usar.",
+      "intro": "Tu banca web: consulta tus cuentas y realiza tus operaciones desde el navegador, sin acercarte a una agencia.",
       "poster": null,
       "links": [
         {
-          "id": 528,
-          "label": "Accede desde la web",
-          "href": "https://online.kullkiwasi.com.ec/login",
+          "id": 1001,
+          "label": "Ingresar a Kullki Online",
+          "href": "https://online.kullkiwasi.com.ec/",
           "isExternal": true,
+          "variant": "primary"
+        },
+        {
+          "id": 1002,
+          "label": "Descargar la app",
+          "href": "#app",
+          "isExternal": false,
           "variant": "outline"
         }
       ]
     },
     "features": [
       {
-        "id": 336,
-        "title": "Consulta de Saldos",
-        "description": "Revisa el saldo de tus cuentas de ahorro, créditos e inversiones en tiempo real.",
-        "icon": "credit-card",
+        "id": 525,
+        "title": "Ahorros e inversiones",
+        "description": "Revisa tus cuentas de ahorro y tus inversiones.",
+        "icon": "piggy-bank",
         "media": null
       },
       {
-        "id": 337,
+        "id": 526,
+        "title": "Préstamos vigentes",
+        "description": "Consulta los créditos que tienes activos.",
+        "icon": "hand-coins",
+        "media": null
+      },
+      {
+        "id": 527,
+        "title": "Créditos en línea",
+        "description": "Gestiona tu crédito desde tus canales digitales.",
+        "icon": "banknote",
+        "media": null
+      },
+      {
+        "id": 528,
         "title": "Transferencias",
-        "description": "Realiza transferencias entre cuentas propias, a terceros y a otros bancos de forma inmediata.",
+        "description": "Envía dinero desde donde estés.",
         "icon": "send",
         "media": null
       },
       {
-        "id": 338,
-        "title": "Pagos con QR",
-        "description": "Paga en comercios afiliados escaneando códigos QR de forma rápida y segura.",
-        "icon": "qr-code",
+        "id": 529,
+        "title": "Pago de servicios",
+        "description": "Paga tus servicios sin hacer filas.",
+        "icon": "wallet",
         "media": null
       },
       {
-        "id": 339,
-        "title": "Estados de Cuenta",
-        "description": "Descarga tus estados de cuenta y comprobantes de transacciones al instante.",
+        "id": 530,
+        "title": "Tarjetas de crédito",
+        "description": "Realiza el pago de tus tarjetas de crédito.",
+        "icon": "credit-card",
+        "media": null
+      },
+      {
+        "id": 531,
+        "title": "Certificaciones",
+        "description": "Obtén tus certificaciones cuando las necesites.",
         "icon": "file-text",
         "media": null
       },
       {
-        "id": 340,
-        "title": "Notificaciones",
-        "description": "Recibe alertas de movimientos, vencimientos y promociones exclusivas.",
-        "icon": "bell",
+        "id": 532,
+        "title": "Recargas",
+        "description": "Haz tus recargas en pocos pasos.",
+        "icon": "smartphone",
         "media": null
       },
       {
-        "id": 341,
-        "title": "24/7 Disponible",
-        "description": "Accede a tu banca digital las 24 horas del día, los 7 días de la semana, sin restricciones.",
-        "icon": "clock",
+        "id": 533,
+        "title": "Pagos con QR",
+        "description": "Paga con QR de Deuna.",
+        "icon": "qr-code",
         "media": null
       }
     ],
     "securityTips": [
       {
-        "id": 342,
-        "title": "Encriptación 256 bits",
-        "description": null,
+        "id": 534,
+        "title": "Verifica la dirección",
+        "description": "Antes de ingresar, confirma que la dirección del navegador comience con https.",
         "icon": "lock",
         "media": null
       },
       {
-        "id": 343,
-        "title": "Autenticación biométrica",
-        "description": null,
-        "icon": "fingerprint",
+        "id": 535,
+        "title": "Código en cada ingreso",
+        "description": "El sistema envía un código temporal a tu correo y a tu celular registrados.",
+        "icon": "key-round",
         "media": null
       },
       {
-        "id": 344,
-        "title": "Doble factor (2FA)",
-        "description": null,
-        "icon": "shield",
+        "id": 536,
+        "title": "No entregues tus claves",
+        "description": "Kullki Wasi no solicita tu usuario ni tu contraseña por correo, llamadas o mensajes.",
+        "icon": "shield-alert",
+        "media": null
+      },
+      {
+        "id": 537,
+        "title": "Cuida tu correo",
+        "description": "Actualiza periódicamente la clave de tu email, con suficientes caracteres y combinaciones.",
+        "icon": "mail",
         "media": null
       }
     ],
     "steps": [
       {
-        "id": 345,
+        "id": 538,
         "title": "Regístrate",
-        "description": "Visita cualquiera de nuestras agencias con tu cédula para activar el servicio.",
+        "description": "Entra a Kullki Online, elige «Regístrese» e identifícate con tu cédula o pasaporte.",
         "icon": "user-plus",
         "media": null
       },
       {
-        "id": 346,
-        "title": "Descarga la App",
-        "description": "Disponible en App Store y Google Play. Busca 'Kullki Wasi'.",
-        "icon": "download",
+        "id": 539,
+        "title": "Inicia sesión",
+        "description": "Escribe el email con el que te registraste y sigue las indicaciones en pantalla.",
+        "icon": "mail",
         "media": null
       },
       {
-        "id": 347,
-        "title": "Ingresa tus Credenciales",
-        "description": "Usa tu número de socio y la clave temporal que te proporcionamos.",
+        "id": 540,
+        "title": "Confirma que eres tú",
+        "description": "En cada ingreso recibes un código de seguridad temporal en tu correo y tu celular registrados.",
         "icon": "key-round",
-        "media": null
-      },
-      {
-        "id": 348,
-        "title": "Comienza a Operar",
-        "description": "Explora todas las funciones y realiza tus operaciones de forma segura.",
-        "icon": "rocket",
         "media": null
       }
     ],
     "appScreens": [],
-    "faq": [],
+    "faq": [
+      {
+        "id": 33,
+        "question": "¿Qué diferencia hay entre Kullki Online y Kullki Móvil?",
+        "answer": "Kullki Online es la banca web: se abre en el navegador de tu computadora o celular. Kullki Móvil es la aplicación que descargas en Google Play o App Store."
+      },
+      {
+        "id": 34,
+        "question": "¿Cómo me registro?",
+        "answer": "Entra a Kullki Online, elige «Regístrese» y selecciona tu tipo de identificación: cédula o pasaporte."
+      },
+      {
+        "id": 35,
+        "question": "¿Puedo registrarme si todavía no soy socio?",
+        "answer": "Sí. Al registrarte, elige la opción «Registrarme como cliente y aperturar una cuenta». También puedes acercarte a cualquiera de nuestras [agencias](/agencias)."
+      },
+      {
+        "id": 36,
+        "question": "¿Por qué me piden un código cada vez que ingreso?",
+        "answer": "Es una medida de seguridad: el sistema envía un código temporal a tu correo y a tu número de celular registrados para confirmar que eres tú."
+      },
+      {
+        "id": 37,
+        "question": "¿Qué hago si alguien me pide mis claves?",
+        "answer": "No las entregues. Kullki Wasi no solicita tu usuario ni tu contraseña por enlaces de correos electrónicos, llamadas o mensajes. Si ya las compartiste, llama de inmediato a nuestro Contact Center y marca 4 para bloquear tus canales."
+      }
+    ],
     "ctaBand": {
-      "id": 40,
-      "title": "¿Listo para Comenzar?",
-      "text": "Únete a miles de socios que ya disfrutan de la comodidad de gestionar sus finanzas desde cualquier lugar.",
+      "id": 54,
+      "title": "¿Necesitas ayuda para empezar?",
+      "text": "Ingresa a tu banca web o acércate a la agencia más cercana.",
       "tone": "green",
       "links": [
         {
-          "id": 529,
-          "label": "Solicitar Activación",
-          "href": "/contacto",
-          "isExternal": false,
+          "id": 1003,
+          "label": "Ingresar a Kullki Online",
+          "href": "https://online.kullkiwasi.com.ec/",
+          "isExternal": true,
           "variant": "primary"
         },
         {
-          "id": 530,
-          "label": "Acceder ahora",
-          "href": "https://online.kullkiwasi.com.ec/login",
-          "isExternal": true,
-          "variant": "primary"
+          "id": 1004,
+          "label": "Ver agencias",
+          "href": "/agencias",
+          "isExternal": false,
+          "variant": "outline"
         }
       ]
     },
     "seo": {
-      "id": 380,
+      "id": 561,
       "metaTitle": "Kullki Online | Kullki Wasi",
-      "metaDescription": "Tu cooperativa en el celular, las 24 horas.",
+      "metaDescription": "Tu banca web: consulta tus cuentas y realiza tus operaciones desde el navegador.",
       "shareImage": null
     }
   },
