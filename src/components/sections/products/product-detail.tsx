@@ -63,19 +63,36 @@ export function ProductDetail({
   return (
     <>
       <header className="relative isolate overflow-hidden bg-brand-900 pt-10 pb-[calc(4vw+3rem)] text-white slant-bottom lg:pt-14">
-        <span aria-hidden className="absolute inset-0 -z-10 bg-glow-dark opacity-40" />
+        {product.cover ? (
+          <>
+            <Image
+              src={product.cover.src}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="-z-20 object-cover"
+            />
+            <span
+              aria-hidden
+              className="absolute inset-0 -z-10 bg-linear-to-r from-brand-900 via-brand-900/90 to-brand-900/55"
+            />
+          </>
+        ) : (
+          <span aria-hidden className="absolute inset-0 -z-10 bg-glow-dark opacity-40" />
+        )}
         <div className="shell flex flex-col gap-8">
           <Breadcrumbs items={crumbs} tone="dark" />
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
             <div className="flex flex-col gap-5">
               {product.logo ? (
-                <span className="relative size-20 overflow-hidden rounded-lg bg-white">
+                <span className="relative h-24 w-56 overflow-hidden rounded-lg bg-white">
                   <Image
                     src={product.logo.src}
                     alt=""
                     fill
-                    sizes="80px"
-                    className="object-contain p-2"
+                    sizes="224px"
+                    className="object-contain p-3"
                   />
                 </span>
               ) : (
@@ -153,20 +170,22 @@ export function ProductDetail({
               <h2 id="requisitos" className="text-display-sm text-ink">
                 Requisitos
               </h2>
-              <Accordion type="multiple" defaultValue={["r0"]}>
-                {product.requirements.map((group, i) => (
-                  <AccordionItem key={group.title} value={`r${i}`}>
-                    <AccordionTrigger>{group.title}</AccordionTrigger>
-                    <AccordionContent>
-                      <ul className="flex list-disc flex-col gap-2 pl-5 marker:text-brand-600">
-                        {group.items.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
+              {product.requirements.length === 1 ? (
+                <div className="mt-3">
+                  <RequirementList items={product.requirements[0]!.items} />
+                </div>
+              ) : (
+                <Accordion type="multiple" defaultValue={["r0"]}>
+                  {product.requirements.map((group, i) => (
+                    <AccordionItem key={group.title} value={`r${i}`}>
+                      <AccordionTrigger>{group.title}</AccordionTrigger>
+                      <AccordionContent>
+                        <RequirementList items={group.items} />
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              )}
             </section>
           ) : null}
 
@@ -210,6 +229,19 @@ export function ProductDetail({
       <JsonLd data={financialProductSchema(product)} />
       <JsonLd data={breadcrumbSchema(crumbs)} />
     </>
+  );
+}
+
+function RequirementList({ items }: { items: string[] }) {
+  return (
+    <ul className="flex flex-col gap-3">
+      {items.map((item) => (
+        <li key={item} className="flex gap-3">
+          <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-brand-600" strokeWidth={2.5} />
+          {item}
+        </li>
+      ))}
+    </ul>
   );
 }
 

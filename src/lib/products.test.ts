@@ -22,6 +22,7 @@ const product = (over: Partial<Product>): Product => ({
   name: "Producto",
   kind: "savings",
   href: "/productos/ahorros/p",
+  facts: [],
   benefits: [],
   requirements: [],
   conditions: [],
@@ -80,6 +81,17 @@ describe("cifras", () => {
   it("keyFacts muestra un costo de mantenimiento 0 y omite lo que el CMS no publica", () => {
     const facts = keyFacts(product({ savingsTerms: { maintenanceFee: 0 } }));
     expect(facts).toEqual([{ label: "Costo de mantenimiento", value: "USD 0,00" }]);
+  });
+
+  it("keyFacts pone primero las cifras propias del producto", () => {
+    const facts = keyFacts(
+      product({
+        facts: [{ label: "Apertura, personas naturales", value: "USD 30,00" }],
+        savingsTerms: { minBalance: 10 },
+      }),
+    );
+    expect(facts[0]).toEqual({ label: "Apertura, personas naturales", value: "USD 30,00" });
+    expect(facts).toHaveLength(2);
   });
 
   it("keyFacts de un crédito: tasa, monto y plazo", () => {

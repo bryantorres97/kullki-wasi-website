@@ -30,7 +30,7 @@ export async function productMetadata(kind: ProductKind, params: Params): Promis
   const product = await getProductBySlug(kind, slug);
   if (!product) return {};
   return pageMetadata({
-    title: product.seo.title?.replace(/\s*\|\s*Kullki Wasi$/i, "") ?? product.name,
+    title: product.seo.title ?? product.name,
     description:
       product.seo.description ??
       product.summary ??

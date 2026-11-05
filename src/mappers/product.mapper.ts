@@ -17,6 +17,7 @@ import type {
   RequirementGroup,
   SavingsTerms,
   Service,
+  ProductFact,
 } from "@/types/domain/product";
 import {
   compact,
@@ -89,6 +90,15 @@ export function mapSavingsTerms(raw: Nullish<StrapiSavingsTerms>): SavingsTerms 
   return hasFigures ? terms : undefined;
 }
 
+export function mapProductFact(raw: {
+  label?: string | null;
+  value?: string | null;
+}): ProductFact | null {
+  const label = optionalText(raw.label);
+  const value = optionalText(raw.value);
+  return label && value ? { label, value } : null;
+}
+
 export function mapRequirementGroup(raw: StrapiRequirementGroup): RequirementGroup | null {
   const title = optionalText(raw.title);
   const items = texts(raw.items);
@@ -114,6 +124,7 @@ export function mapProduct(raw: StrapiProduct): Product | null {
     logo: toImage(raw.logo, name),
     figure: optionalText(raw.figure),
     figureLabel: optionalText(raw.figureLabel),
+    facts: compact(raw.facts, mapProductFact),
     benefits: texts(raw.benefits),
     requirements: compact(raw.requirements, mapRequirementGroup),
     conditions: texts(raw.conditions),

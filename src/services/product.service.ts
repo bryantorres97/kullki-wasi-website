@@ -78,6 +78,7 @@ export async function getCategoryPage(kind: CategoryKind): Promise<CategoryPage>
 export const PRODUCT_POPULATE = {
   cover: MEDIA,
   logo: MEDIA,
+  facts: PLAIN,
   benefits: LIST_ITEM,
   requirements: nested({ items: LIST_ITEM }),
   conditions: LIST_ITEM,

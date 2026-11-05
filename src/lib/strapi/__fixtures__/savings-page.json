@@ -1,35 +1,35 @@
 {
   "data": {
-    "id": 6,
+    "id": 9,
     "documentId": "hjcrj537n1bnf6mfonj4j8hn",
     "intro": "## Elige el plan ideal para tus objetivos\n\nDescubre nuestras opciones diseñadas tanto para tus necesidades del día a día como para proyectos a futuro.\n\n## ¿Por qué ahorrar con Kullki Wasi?\n\nMás que guardar tu dinero, te ofrecemos herramientas, beneficios y facilidades para que tus ahorros te liberen de preocupaciones.\n\n- **Banca Móvil 24/7:** Control total de tus ahorros desde tu celular. Realiza transferencias, pagos y consultas sin ir a la agencia.\n- **Tarjeta de Débito:** Accede a tu dinero en cajeros automáticos a nivel nacional y realiza compras en miles de establecimientos.\n- **Sin Costos Ocultos:** Tus cuentas de ahorro no tienen costos de mantenimiento. Lo que ahorras, se queda y crece contigo.\n- **Seguridad COSEDE:** Tus ahorros están protegidos por el Seguro de Depósitos del Estado ecuatoriano para tu total tranquilidad.\n- **Intereses Rentables:** Genera rendimientos atractivos sobre tus saldos mensuales, haciendo que tu dinero trabaje para ti.\n- **Sorteos y Beneficios:** Por mantener tus ahorros con nosotros, participas constantemente en sorteos y promociones exclusivas.",
     "createdAt": "2026-10-29T21:57:22.766Z",
-    "updatedAt": "2026-10-29T22:46:31.751Z",
-    "publishedAt": "2026-10-29T22:46:37.022Z",
+    "updatedAt": "2026-11-05T18:03:37.207Z",
+    "publishedAt": "2026-11-05T18:03:42.961Z",
     "header": {
-      "id": 130,
+      "id": 187,
       "eyebrow": "Multiplica tu dinero",
       "title": "Ahorros",
-      "intro": "Descubre nuestras cuentas de ahorro con los mejores beneficios. Ahorro a la Vista, Ahorro Programado, Ahorro Infantil y más.",
+      "intro": "Cuentas para tu día a día, para tus hijos, para tu negocio y hasta para tus botellas recicladas.",
       "poster": null,
       "links": []
     },
     "faq": [],
     "ctaBand": {
-      "id": 36,
+      "id": 50,
       "title": "Es momento de hacer que tu dinero crezca",
       "text": "Abre tu cuenta de ahorros en minutos visitando cualquiera de nuestras agencias. Solo necesitas tu cédula y planilla de servicios.",
       "tone": "green",
       "links": [
         {
-          "id": 517,
+          "id": 919,
           "label": "Agencias cercanas",
           "href": "/contacto",
           "isExternal": false,
           "variant": "primary"
         },
         {
-          "id": 518,
+          "id": 920,
           "label": "Contactar Asesor",
           "href": "/contacto",
           "isExternal": false,
@@ -38,7 +38,7 @@
       ]
     },
     "seo": {
-      "id": 370,
+      "id": 553,
       "metaTitle": "Cuentas de ahorro | Kullki Wasi",
       "metaDescription": "Ahorra con seguridad: tus depósitos están protegidos por COSEDE.",
       "shareImage": null

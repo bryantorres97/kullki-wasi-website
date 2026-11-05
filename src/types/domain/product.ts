@@ -39,6 +39,12 @@ export interface SavingsTerms {
   effectiveFrom?: string;
 }
 
+/** Cifra clave de la ficha que no encaja en las condiciones tipadas. */
+export interface ProductFact {
+  label: string;
+  value: string;
+}
+
 export interface RequirementGroup {
   title: string;
   items: string[];
@@ -59,6 +65,7 @@ export interface Product {
   logo?: Image;
   figure?: string;
   figureLabel?: string;
+  facts: ProductFact[];
   benefits: string[];
   requirements: RequirementGroup[];
   conditions: string[];

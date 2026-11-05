@@ -26,7 +26,7 @@ export async function generateMetadata({
   const service = await getServiceBySlug(slug);
   if (!service) return {};
   return pageMetadata({
-    title: service.seo.title?.replace(/\s*\|\s*Kullki Wasi$/i, "") ?? service.name,
+    title: service.seo.title ?? service.name,
     description:
       service.seo.description ??
       service.summary ??

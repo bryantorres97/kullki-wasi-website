@@ -2,23 +2,35 @@ import {
   ArrowLeftRight,
   ArrowRight,
   BadgeCheck,
+  BookOpen,
   Building,
   Building2,
   Bus,
+  Car,
   Check,
+  CreditCard,
   Droplets,
+  FileCheck,
   Gift,
   Globe,
   GraduationCap,
   HandCoins,
+  HandHeart,
+  Handshake,
   Landmark,
   LocateFixed,
   MapPin,
   MonitorPlay,
+  Phone,
+  PiggyBank,
+  QrCode,
+  Receipt,
   Repeat,
   Shield,
+  ShieldCheck,
   Smartphone,
   Timer,
+  TrendingUp,
   Tv,
   Wifi,
   Zap,
@@ -35,21 +47,30 @@ import { cn } from "@/lib/utils/cn";
 import type { Service } from "@/types/domain/product";
 import type { Link as CmsLink } from "@/types/domain/shared";
 
-export type ServiceKind = "remittances" | "payments" | "app" | "generic";
-
-/** Qué diseño corresponde a cada servicio, por palabras de su slug. */
-export function serviceKind(slug: string): ServiceKind {
-  if (/giro|remesa/.test(slug)) return "remittances";
-  if (/app|movil|banca/.test(slug)) return "app";
-  if (/pago|recarga|recaud/.test(slug)) return "payments";
-  return "generic";
-}
+export { serviceKind } from "@/lib/products";
 
 /** Icono para cada categoría de una lista del CMS («Agua potable» → gota). */
 const ITEM_ICONS: [RegExp, LucideIcon][] = [
+  [/supa|pensi[óo]n/i, HandHeart],
+  [/\biess\b/i, ShieldCheck],
+  [/rimpe/i, Receipt],
+  [/tr[áa]nsito/i, Car],
+  [/\bbono\b/i, HandCoins],
+  [/tarjetas? de cr[ée]dito/i, CreditCard],
+  [/pago de servicios/i, Receipt],
+  [/recarga/i, Smartphone],
+  [/cat[áa]logo/i, BookOpen],
+  [/certificaci/i, FileCheck],
+  [/\bqr\b/i, QrCode],
+  [/moneygram/i, Handshake],
+  [/ahorro|cuenta/i, PiggyBank],
+  [/inversi/i, TrendingUp],
+  [/pr[ée]stamo/i, HandCoins],
+  [/transferencia/i, ArrowLeftRight],
   [/agua/i, Droplets],
   [/energ|luz|el[ée]ctric/i, Zap],
-  [/tel[ée]fon|internet/i, Wifi],
+  [/tel[ée]fon/i, Phone],
+  [/internet/i, Wifi],
   [/tv|cable|televis/i, Tv],
   [/impuesto|municip|sri/i, Landmark],
   [/colegio|universidad|escuela/i, GraduationCap],
@@ -212,6 +233,35 @@ function Description({ service, dark }: { service: Service; dark?: boolean }) {
   );
 }
 
+function Partners({ service, dark }: { service: Service; dark?: boolean }) {
+  if (service.partners.length === 0) return null;
+  return (
+    <div className="flex flex-col gap-3">
+      <p
+        className={cn(
+          "font-display text-sm font-semibold tracking-[0.18em] uppercase",
+          dark ? "text-accent-500" : "text-brand-700",
+        )}
+      >
+        Nuestros aliados
+      </p>
+      <ul className="flex flex-wrap gap-3">
+        {service.partners.map((p) => (
+          <li
+            key={p.src}
+            className={cn(
+              "relative h-16 w-32 overflow-hidden rounded-md bg-white",
+              !dark && "border border-surface-200",
+            )}
+          >
+            <Image src={p.src} alt={p.alt} fill sizes="128px" className="object-contain p-2" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** Remesas: banda verde 900 con un globo punteado y los aliados en tarjetas blancas. */
 export function RemittancesBlock({ service }: BlockProps) {
   return (
@@ -224,29 +274,7 @@ export function RemittancesBlock({ service }: BlockProps) {
       <div className="shell grid gap-12 lg:grid-cols-2 lg:gap-20">
         <div className="flex flex-col gap-8">
           <BlockHeading service={service} dark />
-          {service.partners.length ? (
-            <div className="flex flex-col gap-3">
-              <p className="font-display text-sm font-semibold tracking-[0.18em] text-accent-500 uppercase">
-                Nuestros aliados
-              </p>
-              <ul className="flex flex-wrap gap-3">
-                {service.partners.map((p) => (
-                  <li
-                    key={p.src}
-                    className="relative h-16 w-32 overflow-hidden rounded-md bg-white"
-                  >
-                    <Image
-                      src={p.src}
-                      alt={p.alt}
-                      fill
-                      sizes="128px"
-                      className="object-contain p-3"
-                    />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
+          <Partners service={service} dark />
           <ServiceLinks links={service.links} dark />
         </div>
         <div className="flex flex-col gap-8">
@@ -269,6 +297,18 @@ export function PaymentsBlock({ service, reverse }: BlockProps) {
       <div className="shell grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
         <div className={cn("flex flex-col gap-6", reverse && "lg:order-2")}>
           <BlockHeading service={service} />
+          {service.cover ? (
+            <div className="relative aspect-2/1 overflow-hidden rounded-xl bg-surface-100">
+              <Image
+                src={service.cover.src}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 40vw, 90vw"
+                className="object-cover"
+              />
+            </div>
+          ) : null}
+          <Partners service={service} />
           <StepList service={service} />
           <ServiceLinks links={service.links} />
         </div>

@@ -1,6 +1,6 @@
 {
   "data": {
-    "id": 6,
+    "id": 9,
     "documentId": "rqzv6xh322dx3rwwdpemj3us",
     "effectiveFrom": "2026-01-01",
     "source": "Resolución JPRM · tasas máximas BCE",
@@ -20,11 +20,11 @@
     "maxInvestmentDays": 720,
     "notes": "**TODO-CONTENIDO:** valores de ejemplo tomados del sitio anterior. Cumplimiento debe confirmarlos antes de publicar el sitio.",
     "createdAt": "2026-10-29T21:54:40.710Z",
-    "updatedAt": "2026-10-29T22:42:33.361Z",
-    "publishedAt": "2026-10-29T22:42:35.564Z",
+    "updatedAt": "2026-11-05T18:02:51.071Z",
+    "publishedAt": "2026-11-05T18:02:53.237Z",
     "investmentBands": [
       {
-        "id": 46,
+        "id": 76,
         "capitalFrom": 300,
         "rates": [
           3,
@@ -37,7 +37,7 @@
         ]
       },
       {
-        "id": 47,
+        "id": 77,
         "capitalFrom": 3001,
         "rates": [
           3,
@@ -50,7 +50,7 @@
         ]
       },
       {
-        "id": 48,
+        "id": 78,
         "capitalFrom": 10001,
         "rates": [
           3,
@@ -63,7 +63,7 @@
         ]
       },
       {
-        "id": 49,
+        "id": 79,
         "capitalFrom": 20001,
         "rates": [
           3,
@@ -76,7 +76,7 @@
         ]
       },
       {
-        "id": 50,
+        "id": 80,
         "capitalFrom": 50001,
         "rates": [
           3,

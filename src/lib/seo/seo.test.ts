@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { absoluteUrl, ORGANIZATION, pageMetadata } from "./metadata";
+import { absoluteUrl, ORGANIZATION, pageMetadata, withoutBrandSuffix } from "./metadata";
 import {
   branchesSchema,
   breadcrumbSchema,
@@ -183,5 +183,19 @@ describe("jobPostingSchema", () => {
       validThrough: "2026-11-15T23:59:59-05:00",
       jobLocation: { address: { addressLocality: "Riobamba" } },
     });
+  });
+});
+
+describe("withoutBrandSuffix", () => {
+  it("quita la marca del final del título del CMS, y nada más", () => {
+    expect(withoutBrandSuffix("Gobernanza | Kullki Wasi")).toBe("Gobernanza");
+    expect(withoutBrandSuffix("Gobernanza | COAC Kullki Wasi")).toBe("Gobernanza");
+    expect(withoutBrandSuffix("Kullki Wasi en cifras")).toBe("Kullki Wasi en cifras");
+  });
+
+  it("pageMetadata no repite la marca", () => {
+    expect(
+      pageMetadata({ title: "Gobernanza | Kullki Wasi", description: "x", path: "/a" }).title,
+    ).toBe("Gobernanza");
   });
 });

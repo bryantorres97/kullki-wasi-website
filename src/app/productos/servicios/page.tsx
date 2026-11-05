@@ -12,6 +12,7 @@ import {
   ServiceBlock,
   serviceKind,
 } from "@/components/sections/products/service-blocks";
+import { ServiceCard } from "@/components/sections/products/service-card";
 import { PHOTOS } from "@/config/photos";
 import { categoryMetadata, loadCategoryPage, loadServices } from "@/lib/product-pages";
 import { withFallback } from "@/lib/strapi/fallback";
@@ -39,6 +40,21 @@ export default async function ServicesPage() {
         ]}
         fallbackPoster={PHOTOS.heroComercianteTextiles}
       />
+
+      {services.length > 1 ? (
+        <section aria-labelledby="servicios-indice" className="shell py-12 lg:py-16">
+          <h2 id="servicios-indice" className="text-display-sm text-ink">
+            ¿Qué necesitas hacer hoy?
+          </h2>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            {services.map((service) => (
+              <li key={service.slug}>
+                <ServiceCard service={service} href={`#${service.slug}`} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {services.length ? (
         services.map((service, i) => {

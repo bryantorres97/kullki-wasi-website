@@ -1,7 +1,7 @@
 {
   "data": [
     {
-      "id": 62,
+      "id": 110,
       "documentId": "jmm3jmfjqg4236p53p2s4art",
       "name": "Microcrédito Acumulación Ampliada",
       "slug": "microcredito-acumulacion-ampliada",
@@ -15,10 +15,10 @@
       "simulable": true,
       "audience": "personas",
       "featured": false,
-      "order": 4,
+      "order": 7,
       "createdAt": "2026-10-29T21:53:05.110Z",
-      "updatedAt": "2026-10-29T22:40:27.042Z",
-      "publishedAt": "2026-10-29T22:40:32.164Z",
+      "updatedAt": "2026-11-05T17:57:53.877Z",
+      "publishedAt": "2026-11-05T17:58:00.075Z",
       "cover": {
         "id": 13,
         "documentId": "p5ky5iitjqqgu2xxi0hmxw4z",
@@ -95,11 +95,12 @@
         "publishedAt": "2026-10-29T21:53:03.027Z"
       },
       "logo": null,
+      "facts": [],
       "benefits": [],
       "requirements": [],
       "conditions": [],
       "creditTerms": {
-        "id": 45,
+        "id": 75,
         "annualRate": 16,
         "minAmount": 30000,
         "maxAmount": 100000,
@@ -112,21 +113,21 @@
       "savingsTerms": null,
       "faq": [],
       "seo": {
-        "id": 318,
-        "metaTitle": "Microcrédito Acumulación Ampliada | Kullki Wasi",
+        "id": 513,
+        "metaTitle": "Microcrédito Acumulación Ampliada",
         "metaDescription": "Microcrédito Acumulación Ampliada de la Cooperativa Kullki Wasi.",
         "shareImage": null
       }
     },
     {
-      "id": 63,
+      "id": 111,
       "documentId": "bsi3fh7u43k3gbykxrv9tqhq",
-      "name": "Crédito de Consumo",
+      "name": "Credi Consumo",
       "slug": "consumo",
       "kind": "credit",
-      "tagline": null,
+      "tagline": "Para adquirir bienes, servicios o cubrir gastos personales.",
       "summary": null,
-      "description": null,
+      "description": "Crédito para socios, destinado a la adquisición de bienes, servicios o gastos no relacionados con una actividad productiva.",
       "icon": "hand-coins",
       "figure": null,
       "figureLabel": null,
@@ -135,8 +136,8 @@
       "featured": false,
       "order": 1,
       "createdAt": "2026-10-29T21:53:13.320Z",
-      "updatedAt": "2026-10-29T22:40:37.936Z",
-      "publishedAt": "2026-10-29T22:40:43.001Z",
+      "updatedAt": "2026-11-05T17:58:09.739Z",
+      "publishedAt": "2026-11-05T17:58:16.900Z",
       "cover": {
         "id": 14,
         "documentId": "lml817rjc2p0yt7lbxmgq3jd",
@@ -213,11 +214,39 @@
         "publishedAt": "2026-10-29T21:53:11.476Z"
       },
       "logo": null,
+      "facts": [],
       "benefits": [],
-      "requirements": [],
+      "requirements": [
+        {
+          "id": 62,
+          "title": "Requisitos",
+          "items": [
+            {
+              "id": 584,
+              "text": "Fotografía del socio."
+            },
+            {
+              "id": 585,
+              "text": "Copia a color de la cédula y del certificado de votación actualizados del socio, cónyuge y garante."
+            },
+            {
+              "id": 586,
+              "text": "Planilla de servicio básico actualizada del socio y del garante."
+            },
+            {
+              "id": 587,
+              "text": "Copia del pago del impuesto predial actualizado y de la escritura o títulos de propiedad de bienes muebles o títulos valores, del deudor y del garante."
+            },
+            {
+              "id": 588,
+              "text": "Justificativos de ingresos."
+            }
+          ]
+        }
+      ],
       "conditions": [],
       "creditTerms": {
-        "id": 47,
+        "id": 77,
         "annualRate": 15.5,
         "minAmount": 300,
         "maxAmount": 50000,
@@ -230,14 +259,14 @@
       "savingsTerms": null,
       "faq": [],
       "seo": {
-        "id": 320,
-        "metaTitle": "Crédito de Consumo | Kullki Wasi",
-        "metaDescription": "Crédito de Consumo de la Cooperativa Kullki Wasi.",
+        "id": 515,
+        "metaTitle": "Credi Consumo",
+        "metaDescription": "Para adquirir bienes, servicios o cubrir gastos personales.",
         "shareImage": null
       }
     },
     {
-      "id": 64,
+      "id": 112,
       "documentId": "oifwj9dy1yc6hq43v2xx3ubl",
       "name": "Microcrédito Acumulación Simple",
       "slug": "microcredito-acumulacion-simple",
@@ -251,10 +280,10 @@
       "simulable": true,
       "audience": "personas",
       "featured": false,
-      "order": 3,
+      "order": 6,
       "createdAt": "2026-10-29T21:53:22.125Z",
-      "updatedAt": "2026-10-29T22:40:47.939Z",
-      "publishedAt": "2026-10-29T22:40:53.075Z",
+      "updatedAt": "2026-11-05T17:58:25.906Z",
+      "publishedAt": "2026-11-05T17:58:31.687Z",
       "cover": {
         "id": 15,
         "documentId": "h3827pcr7seckmqxic4uqkkp",
@@ -331,11 +360,12 @@
         "publishedAt": "2026-10-29T21:53:20.306Z"
       },
       "logo": null,
+      "facts": [],
       "benefits": [],
       "requirements": [],
       "conditions": [],
       "creditTerms": {
-        "id": 49,
+        "id": 79,
         "annualRate": 17.49,
         "minAmount": 10001,
         "maxAmount": 30000,
@@ -348,14 +378,14 @@
       "savingsTerms": null,
       "faq": [],
       "seo": {
-        "id": 322,
-        "metaTitle": "Microcrédito Acumulación Simple | Kullki Wasi",
+        "id": 517,
+        "metaTitle": "Microcrédito Acumulación Simple",
         "metaDescription": "Microcrédito Acumulación Simple de la Cooperativa Kullki Wasi.",
         "shareImage": null
       }
     },
     {
-      "id": 65,
+      "id": 113,
       "documentId": "xcu1hxvq99qbt3ns1wigtp2m",
       "name": "Microcrédito Minorista",
       "slug": "microcredito-minorista",
@@ -369,10 +399,10 @@
       "simulable": true,
       "audience": "personas",
       "featured": false,
-      "order": 2,
+      "order": 5,
       "createdAt": "2026-10-29T21:53:29.721Z",
-      "updatedAt": "2026-10-29T22:40:57.817Z",
-      "publishedAt": "2026-10-29T22:41:02.932Z",
+      "updatedAt": "2026-11-05T17:58:38.696Z",
+      "publishedAt": "2026-11-05T17:58:44.430Z",
       "cover": {
         "id": 16,
         "documentId": "qj2m4y7w7sfz9jj86myysg1z",
@@ -449,11 +479,12 @@
         "publishedAt": "2026-10-29T21:53:27.972Z"
       },
       "logo": null,
+      "facts": [],
       "benefits": [],
       "requirements": [],
       "conditions": [],
       "creditTerms": {
-        "id": 51,
+        "id": 81,
         "annualRate": 18.49,
         "minAmount": 300,
         "maxAmount": 10000,
@@ -466,14 +497,14 @@
       "savingsTerms": null,
       "faq": [],
       "seo": {
-        "id": 324,
-        "metaTitle": "Microcrédito Minorista | Kullki Wasi",
+        "id": 519,
+        "metaTitle": "Microcrédito Minorista",
         "metaDescription": "Microcrédito Minorista de la Cooperativa Kullki Wasi.",
         "shareImage": null
       }
     },
     {
-      "id": 66,
+      "id": 114,
       "documentId": "nr0e7eq21xdg9nqzrci82056",
       "name": "Credi Avanza",
       "slug": "credi-avanza",
@@ -489,8 +520,8 @@
       "featured": true,
       "order": 0,
       "createdAt": "2026-10-29T21:53:38.777Z",
-      "updatedAt": "2026-10-29T22:41:07.722Z",
-      "publishedAt": "2026-10-29T22:41:13.289Z",
+      "updatedAt": "2026-11-05T17:58:51.477Z",
+      "publishedAt": "2026-11-05T17:58:57.468Z",
       "cover": {
         "id": 17,
         "documentId": "s8x145dixy21eorofr60kv1q",
@@ -567,11 +598,12 @@
         "publishedAt": "2026-10-29T21:53:37.003Z"
       },
       "logo": null,
+      "facts": [],
       "benefits": [],
       "requirements": [],
       "conditions": [],
       "creditTerms": {
-        "id": 53,
+        "id": 83,
         "annualRate": 13.99,
         "minAmount": 10000,
         "maxAmount": 50000,
@@ -584,31 +616,365 @@
       "savingsTerms": null,
       "faq": [],
       "seo": {
-        "id": 326,
-        "metaTitle": "Credi Avanza | Kullki Wasi",
+        "id": 521,
+        "metaTitle": "Credi Avanza",
         "metaDescription": "Desde 10.000 hasta 50.000 dólares para hacer crecer tu negocio.",
         "shareImage": null
       }
     },
     {
-      "id": 67,
-      "documentId": "e1u4u144xkv3ad2w18fnid3w",
-      "name": "Ahorro a la Vista",
-      "slug": "ahorro-a-la-vista",
-      "kind": "savings",
-      "tagline": null,
+      "id": 115,
+      "documentId": "ot1lpx28x942sfg8ghj564bf",
+      "name": "Credi Auto",
+      "slug": "credi-auto",
+      "kind": "credit",
+      "tagline": "Financia hasta el 80 % de tu vehículo, de trabajo o de uso particular.",
       "summary": null,
-      "description": null,
-      "icon": "piggy-bank",
+      "description": "Crédito prendario, con destino a consumo o microcrédito, para adquirir vehículos de trabajo o de uso particular.",
+      "icon": "car",
+      "figure": "80 %",
+      "figureLabel": "financiamiento máximo",
+      "simulable": false,
+      "audience": "personas",
+      "featured": false,
+      "order": 2,
+      "createdAt": "2026-11-05T16:38:48.161Z",
+      "updatedAt": "2026-11-05T17:59:08.250Z",
+      "publishedAt": "2026-11-05T17:59:15.365Z",
+      "cover": null,
+      "logo": null,
+      "facts": [
+        {
+          "id": 42,
+          "label": "Financiamiento",
+          "value": "Hasta 80 %"
+        },
+        {
+          "id": 43,
+          "label": "Vehículos",
+          "value": "Nuevos o seminuevos"
+        },
+        {
+          "id": 44,
+          "label": "Base",
+          "value": "Sin base"
+        }
+      ],
+      "benefits": [],
+      "requirements": [
+        {
+          "id": 64,
+          "title": "Requisitos",
+          "items": [
+            {
+              "id": 594,
+              "text": "Fotografía del socio."
+            },
+            {
+              "id": 595,
+              "text": "Copia a color de la cédula y del certificado de votación actualizados del socio, cónyuge y garante."
+            },
+            {
+              "id": 596,
+              "text": "Planilla de servicio básico actualizada del socio y del garante."
+            },
+            {
+              "id": 597,
+              "text": "Copia del pago del impuesto predial actualizado y de la escritura o títulos de propiedad de bienes muebles o títulos valores, del deudor y del garante."
+            },
+            {
+              "id": 598,
+              "text": "Proforma en caso de vehículos usados y factura en vehículos nuevos."
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "creditTerms": null,
+      "savingsTerms": null,
+      "faq": [],
+      "seo": {
+        "id": 523,
+        "metaTitle": "Credi Auto",
+        "metaDescription": "Financia hasta el 80 % de tu vehículo, de trabajo o de uso particular.",
+        "shareImage": null
+      }
+    },
+    {
+      "id": 116,
+      "documentId": "a1z3wi2z062r8zs3pie7klr3",
+      "name": "Credi Efectivo",
+      "slug": "credi-efectivo",
+      "kind": "credit",
+      "tagline": "Crédito inmediato con el respaldo de tu depósito a plazo fijo.",
+      "summary": null,
+      "description": "Se entrega de manera inmediata, en base al certificado y al monto del depósito a plazo fijo que mantienes en la cooperativa. Puede otorgarse como consumo o microcrédito, según su destino.",
+      "icon": "banknote",
       "figure": null,
       "figureLabel": null,
       "simulable": false,
       "audience": "personas",
+      "featured": false,
+      "order": 3,
+      "createdAt": "2026-11-05T16:38:59.376Z",
+      "updatedAt": "2026-11-05T17:59:25.738Z",
+      "publishedAt": "2026-11-05T17:59:32.241Z",
+      "cover": {
+        "id": 40,
+        "documentId": "l4gzks5e0su1bl6mxsuo6m0y",
+        "name": "educacion-manos-tejido.webp",
+        "alternativeText": "Aprende a cuidar tu dinero",
+        "caption": null,
+        "focalPoint": null,
+        "width": 1920,
+        "height": 1280,
+        "formats": {
+          "large": {
+            "ext": ".webp",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/large_educacion_manos_tejido_221bed2ab8.webp",
+            "etag": "219bc288513a042c3da8247bd074ca24",
+            "hash": "large_educacion_manos_tejido_221bed2ab8",
+            "mime": "image/webp",
+            "name": "large_educacion-manos-tejido.webp",
+            "path": null,
+            "size": 27.15,
+            "width": 1000,
+            "height": 667,
+            "sizeInBytes": 27152
+          },
+          "small": {
+            "ext": ".webp",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/small_educacion_manos_tejido_221bed2ab8.webp",
+            "etag": "c7ca2cd052c073b6a89e6455f6f86ac6",
+            "hash": "small_educacion_manos_tejido_221bed2ab8",
+            "mime": "image/webp",
+            "name": "small_educacion-manos-tejido.webp",
+            "path": null,
+            "size": 11.97,
+            "width": 500,
+            "height": 333,
+            "sizeInBytes": 11974
+          },
+          "medium": {
+            "ext": ".webp",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/medium_educacion_manos_tejido_221bed2ab8.webp",
+            "etag": "c35c582bc25e1638b08b011967fa9cb1",
+            "hash": "medium_educacion_manos_tejido_221bed2ab8",
+            "mime": "image/webp",
+            "name": "medium_educacion-manos-tejido.webp",
+            "path": null,
+            "size": 19.24,
+            "width": 750,
+            "height": 500,
+            "sizeInBytes": 19236
+          },
+          "thumbnail": {
+            "ext": ".webp",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/thumbnail_educacion_manos_tejido_221bed2ab8.webp",
+            "etag": "fc413541c494999d6118f48d20dd4c49",
+            "hash": "thumbnail_educacion_manos_tejido_221bed2ab8",
+            "mime": "image/webp",
+            "name": "thumbnail_educacion-manos-tejido.webp",
+            "path": null,
+            "size": 4.79,
+            "width": 234,
+            "height": 156,
+            "sizeInBytes": 4786
+          }
+        },
+        "hash": "educacion_manos_tejido_221bed2ab8",
+        "ext": ".webp",
+        "mime": "image/webp",
+        "size": 65.93,
+        "url": "https://d165cofwb4sfkk.cloudfront.net/educacion_manos_tejido_221bed2ab8.webp",
+        "previewUrl": null,
+        "provider": "@strapi/provider-upload-aws-s3",
+        "provider_metadata": null,
+        "createdAt": "2026-10-29T21:58:11.856Z",
+        "updatedAt": "2026-10-29T21:58:11.856Z",
+        "publishedAt": "2026-10-29T21:58:11.856Z"
+      },
+      "logo": null,
+      "facts": [],
+      "benefits": [],
+      "requirements": [
+        {
+          "id": 66,
+          "title": "Requisitos",
+          "items": [
+            {
+              "id": 602,
+              "text": "Ser socio de la Cooperativa."
+            },
+            {
+              "id": 603,
+              "text": "Copia a color de la cédula y del certificado de votación actualizados del socio y su cónyuge."
+            },
+            {
+              "id": 604,
+              "text": "Planilla de un servicio básico de los últimos tres meses."
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "creditTerms": null,
+      "savingsTerms": null,
+      "faq": [],
+      "seo": {
+        "id": 525,
+        "metaTitle": "Credi Efectivo",
+        "metaDescription": "Crédito inmediato con el respaldo de tu depósito a plazo fijo.",
+        "shareImage": null
+      }
+    },
+    {
+      "id": 117,
+      "documentId": "f0hzgmyx2vgly88vnymk88lg",
+      "name": "Credi Inversión",
+      "slug": "credi-inversion",
+      "kind": "credit",
+      "tagline": "Crédito inmediato con el respaldo de tu depósito a plazo fijo.",
+      "summary": null,
+      "description": "Se entrega de manera inmediata, en base al certificado y al monto del depósito a plazo fijo que mantienes en la cooperativa. Puede otorgarse como consumo o microcrédito, según su destino.",
+      "icon": "trending-up",
+      "figure": null,
+      "figureLabel": null,
+      "simulable": false,
+      "audience": "personas",
+      "featured": false,
+      "order": 4,
+      "createdAt": "2026-11-05T16:39:11.622Z",
+      "updatedAt": "2026-11-05T17:59:41.394Z",
+      "publishedAt": "2026-11-05T17:59:47.908Z",
+      "cover": {
+        "id": 42,
+        "documentId": "k6hr7jpnrrsqv0y2m7tlp5rg",
+        "name": "hero-ladera-andina-cultivo.webp",
+        "alternativeText": "Ladera andina cultivada",
+        "caption": null,
+        "focalPoint": null,
+        "width": 1920,
+        "height": 2880,
+        "formats": {
+          "large": {
+            "ext": ".webp",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/large_hero_ladera_andina_cultivo_99d66cc1e5.webp",
+            "etag": "f3bb18a79d8745babcf6d826f4b04aad",
+            "hash": "large_hero_ladera_andina_cultivo_99d66cc1e5",
+            "mime": "image/webp",
+            "name": "large_hero-ladera-andina-cultivo.webp",
+            "path": null,
+            "size": 204.98,
+            "width": 667,
+            "height": 1000,
+            "sizeInBytes": 204982
+          },
+          "small": {
+            "ext": ".webp",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/small_hero_ladera_andina_cultivo_99d66cc1e5.webp",
+            "etag": "cd6b21248b341d62a0850ec67acaccad",
+            "hash": "small_hero_ladera_andina_cultivo_99d66cc1e5",
+            "mime": "image/webp",
+            "name": "small_hero-ladera-andina-cultivo.webp",
+            "path": null,
+            "size": 50.93,
+            "width": 333,
+            "height": 500,
+            "sizeInBytes": 50932
+          },
+          "medium": {
+            "ext": ".webp",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/medium_hero_ladera_andina_cultivo_99d66cc1e5.webp",
+            "etag": "dfd5508d0ad3ad51c5eab19fb7fc2bd1",
+            "hash": "medium_hero_ladera_andina_cultivo_99d66cc1e5",
+            "mime": "image/webp",
+            "name": "medium_hero-ladera-andina-cultivo.webp",
+            "path": null,
+            "size": 116.18,
+            "width": 500,
+            "height": 750,
+            "sizeInBytes": 116176
+          },
+          "thumbnail": {
+            "ext": ".webp",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/thumbnail_hero_ladera_andina_cultivo_99d66cc1e5.webp",
+            "etag": "32a2e1b0badf0b0e57ca42aec53f19ad",
+            "hash": "thumbnail_hero_ladera_andina_cultivo_99d66cc1e5",
+            "mime": "image/webp",
+            "name": "thumbnail_hero-ladera-andina-cultivo.webp",
+            "path": null,
+            "size": 5.24,
+            "width": 104,
+            "height": 156,
+            "sizeInBytes": 5236
+          }
+        },
+        "hash": "hero_ladera_andina_cultivo_99d66cc1e5",
+        "ext": ".webp",
+        "mime": "image/webp",
+        "size": 1441.14,
+        "url": "https://d165cofwb4sfkk.cloudfront.net/hero_ladera_andina_cultivo_99d66cc1e5.webp",
+        "previewUrl": null,
+        "provider": "@strapi/provider-upload-aws-s3",
+        "provider_metadata": null,
+        "createdAt": "2026-11-05T16:39:08.727Z",
+        "updatedAt": "2026-11-05T16:39:08.727Z",
+        "publishedAt": "2026-11-05T16:39:08.728Z"
+      },
+      "logo": null,
+      "facts": [],
+      "benefits": [],
+      "requirements": [
+        {
+          "id": 68,
+          "title": "Requisitos",
+          "items": [
+            {
+              "id": 608,
+              "text": "Ser socio de la Cooperativa."
+            },
+            {
+              "id": 609,
+              "text": "Copia a color de la cédula y del certificado de votación actualizados del socio y su cónyuge."
+            },
+            {
+              "id": 610,
+              "text": "Planilla de un servicio básico de los últimos tres meses."
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "creditTerms": null,
+      "savingsTerms": null,
+      "faq": [],
+      "seo": {
+        "id": 527,
+        "metaTitle": "Credi Inversión",
+        "metaDescription": "Crédito inmediato con el respaldo de tu depósito a plazo fijo.",
+        "shareImage": null
+      }
+    },
+    {
+      "id": 118,
+      "documentId": "e1u4u144xkv3ad2w18fnid3w",
+      "name": "Ahorro a la Vista",
+      "slug": "ahorro-a-la-vista",
+      "kind": "savings",
+      "tagline": "Tu dinero disponible cuando lo necesitas: retira solo con tu huella digital.",
+      "summary": null,
+      "description": "La cuenta para tu día a día. Llevas el control de tus movimientos en tu libreta de ahorros y, para retirar, solo necesitas tu huella digital.",
+      "icon": "piggy-bank",
+      "figure": null,
+      "figureLabel": null,
+      "simulable": false,
+      "audience": "todos",
       "featured": true,
       "order": 0,
       "createdAt": "2026-10-29T21:53:47.601Z",
-      "updatedAt": "2026-10-29T22:41:19.183Z",
-      "publishedAt": "2026-10-29T22:41:24.788Z",
+      "updatedAt": "2026-11-05T18:00:05.886Z",
+      "publishedAt": "2026-11-05T18:00:14.385Z",
       "cover": {
         "id": 19,
         "documentId": "rgwel5j90x11difs2dvb4fbn",
@@ -720,29 +1086,120 @@
         "updatedAt": "2026-10-29T21:53:44.061Z",
         "publishedAt": "2026-10-29T21:53:44.061Z"
       },
-      "benefits": [],
-      "requirements": [],
-      "conditions": [],
+      "facts": [
+        {
+          "id": 47,
+          "label": "Apertura, personas naturales",
+          "value": "USD 30,00"
+        },
+        {
+          "id": 48,
+          "label": "Apertura, personas jurídicas",
+          "value": "USD 100,00"
+        }
+      ],
+      "benefits": [
+        {
+          "id": 629,
+          "text": "Libreta de ahorros para controlar tus movimientos"
+        },
+        {
+          "id": 630,
+          "text": "Retiros con huella digital, sin libreta, papeleta ni cédula"
+        },
+        {
+          "id": 631,
+          "text": "Administración con firma individual, indistinta o conjunta"
+        },
+        {
+          "id": 632,
+          "text": "Kullki Online, Kullki Móvil y tarjeta de débito, previa firma del contrato"
+        }
+      ],
+      "requirements": [
+        {
+          "id": 71,
+          "title": "Personas naturales",
+          "items": [
+            {
+              "id": 633,
+              "text": "Copia de la cédula de ciudadanía a color."
+            },
+            {
+              "id": 634,
+              "text": "Copia del certificado de votación a color."
+            },
+            {
+              "id": 635,
+              "text": "Planilla de un servicio básico (agua, luz o teléfono), de los últimos 3 meses."
+            },
+            {
+              "id": 636,
+              "text": "Valor de apertura: USD 30,00."
+            }
+          ]
+        },
+        {
+          "id": 72,
+          "title": "Personas jurídicas",
+          "items": [
+            {
+              "id": 637,
+              "text": "Copia del RUC."
+            },
+            {
+              "id": 638,
+              "text": "Copia de la cédula de ciudadanía a color del representante legal."
+            },
+            {
+              "id": 639,
+              "text": "Copia del certificado de votación a color."
+            },
+            {
+              "id": 640,
+              "text": "Planilla de un servicio básico (agua, luz o teléfono), de los últimos 3 meses."
+            },
+            {
+              "id": 641,
+              "text": "Copia del Estatuto."
+            },
+            {
+              "id": 642,
+              "text": "Copia del nombramiento del representante legal."
+            },
+            {
+              "id": 643,
+              "text": "Copia del acta de la asamblea con la autorización de apertura y administración de la cuenta."
+            },
+            {
+              "id": 644,
+              "text": "Copia de la Escritura de Constitución de la empresa."
+            },
+            {
+              "id": 645,
+              "text": "Valor de apertura: USD 100,00."
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "id": 646,
+          "text": "Para personas extranjeras se necesita la copia del pasaporte vigente."
+        }
+      ],
       "creditTerms": null,
-      "savingsTerms": {
-        "id": 50,
-        "annualRate": null,
-        "openingAmount": null,
-        "maintenanceFee": 0,
-        "minBalance": null,
-        "withdrawalsPerMonth": null,
-        "effectiveFrom": "2026-01-01"
-      },
+      "savingsTerms": null,
       "faq": [],
       "seo": {
-        "id": 328,
-        "metaTitle": "Ahorro a la Vista | Kullki Wasi",
-        "metaDescription": "Ahorro a la Vista de la Cooperativa Kullki Wasi.",
+        "id": 529,
+        "metaTitle": "Ahorro a la Vista",
+        "metaDescription": "Tu dinero disponible cuando lo necesitas: retira solo con tu huella digital.",
         "shareImage": null
       }
     },
     {
-      "id": 68,
+      "id": 119,
       "documentId": "ttwzlndk96wtmskgp1h2ebff",
       "name": "Ahorro Hormiguita",
       "slug": "ahorro-hormiguita",
@@ -758,8 +1215,8 @@
       "featured": true,
       "order": 1,
       "createdAt": "2026-10-29T21:53:57.791Z",
-      "updatedAt": "2026-10-29T22:41:30.235Z",
-      "publishedAt": "2026-10-29T22:41:36.201Z",
+      "updatedAt": "2026-11-05T18:00:27.886Z",
+      "publishedAt": "2026-11-05T18:00:33.261Z",
       "cover": {
         "id": 21,
         "documentId": "utsp39uq3dbrgm9rpeoos5z3",
@@ -871,34 +1328,27 @@
         "updatedAt": "2026-10-29T21:53:54.176Z",
         "publishedAt": "2026-10-29T21:53:54.176Z"
       },
+      "facts": [],
       "benefits": [],
       "requirements": [],
       "conditions": [],
       "creditTerms": null,
-      "savingsTerms": {
-        "id": 52,
-        "annualRate": null,
-        "openingAmount": null,
-        "maintenanceFee": 0,
-        "minBalance": null,
-        "withdrawalsPerMonth": null,
-        "effectiveFrom": "2026-01-01"
-      },
+      "savingsTerms": null,
       "faq": [],
       "seo": {
-        "id": 330,
-        "metaTitle": "Ahorro Hormiguita | Kullki Wasi",
+        "id": 531,
+        "metaTitle": "Ahorro Hormiguita",
         "metaDescription": "Ahorro Hormiguita de la Cooperativa Kullki Wasi.",
         "shareImage": null
       }
     },
     {
-      "id": 69,
-      "documentId": "apgtjpojrobzghddfo5ecckw",
-      "name": "Ahorro Cooperativo",
-      "slug": "ahorro-cooperativo",
+      "id": 120,
+      "documentId": "tg27kuy1hochqfy730qg05xs",
+      "name": "Ahorro Domicilio",
+      "slug": "ahorro-domicilio",
       "kind": "savings",
-      "tagline": null,
+      "tagline": "Empieza a ahorrar desde USD 5,00.",
       "summary": null,
       "description": null,
       "icon": "piggy-bank",
@@ -908,9 +1358,108 @@
       "audience": "personas",
       "featured": false,
       "order": 2,
+      "createdAt": "2026-11-05T16:40:02.504Z",
+      "updatedAt": "2026-11-05T18:00:41.669Z",
+      "publishedAt": "2026-11-05T18:00:48.812Z",
+      "cover": null,
+      "logo": {
+        "id": 43,
+        "documentId": "pcku7f9efffh9oxsep6pjh58",
+        "name": "ahorro-des-10-370x147.png",
+        "alternativeText": "Logotipo de Ahorro Domicilio",
+        "caption": null,
+        "focalPoint": null,
+        "width": 370,
+        "height": 147,
+        "formats": {
+          "thumbnail": {
+            "ext": ".png",
+            "url": "https://d165cofwb4sfkk.cloudfront.net/thumbnail_ahorro_des_10_370x147_8d946b2196.png",
+            "etag": "7bdcda709a533531bb6ca4d33c4cd596",
+            "hash": "thumbnail_ahorro_des_10_370x147_8d946b2196",
+            "mime": "image/png",
+            "name": "thumbnail_ahorro-des-10-370x147.png",
+            "path": null,
+            "size": 27.91,
+            "width": 245,
+            "height": 97,
+            "sizeInBytes": 27908
+          }
+        },
+        "hash": "ahorro_des_10_370x147_8d946b2196",
+        "ext": ".png",
+        "mime": "image/png",
+        "size": 18.15,
+        "url": "https://d165cofwb4sfkk.cloudfront.net/ahorro_des_10_370x147_8d946b2196.png",
+        "previewUrl": null,
+        "provider": "@strapi/provider-upload-aws-s3",
+        "provider_metadata": null,
+        "createdAt": "2026-11-05T16:39:59.077Z",
+        "updatedAt": "2026-11-05T16:39:59.077Z",
+        "publishedAt": "2026-11-05T16:39:59.077Z"
+      },
+      "facts": [
+        {
+          "id": 50,
+          "label": "Valor de apertura",
+          "value": "USD 5,00"
+        }
+      ],
+      "benefits": [],
+      "requirements": [
+        {
+          "id": 74,
+          "title": "Requisitos",
+          "items": [
+            {
+              "id": 651,
+              "text": "Copia de la cédula de ciudadanía a color."
+            },
+            {
+              "id": 652,
+              "text": "Copia del certificado de votación a color."
+            },
+            {
+              "id": 653,
+              "text": "Pago del último servicio básico (agua, luz, teléfono)."
+            },
+            {
+              "id": 654,
+              "text": "Valor de apertura: USD 5,00."
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "creditTerms": null,
+      "savingsTerms": null,
+      "faq": [],
+      "seo": {
+        "id": 533,
+        "metaTitle": "Ahorro Domicilio",
+        "metaDescription": "Empieza a ahorrar desde USD 5,00.",
+        "shareImage": null
+      }
+    },
+    {
+      "id": 121,
+      "documentId": "apgtjpojrobzghddfo5ecckw",
+      "name": "Ahorro Cooperativo",
+      "slug": "ahorro-cooperativo",
+      "kind": "savings",
+      "tagline": "La cuenta de ahorro para tu organización.",
+      "summary": null,
+      "description": "Pensada para organizaciones: el directorio designa a las personas responsables de administrar la cuenta.",
+      "icon": "piggy-bank",
+      "figure": null,
+      "figureLabel": null,
+      "simulable": false,
+      "audience": "empresas",
+      "featured": false,
+      "order": 3,
       "createdAt": "2026-10-29T21:54:05.022Z",
-      "updatedAt": "2026-10-29T22:41:42.404Z",
-      "publishedAt": "2026-10-29T22:41:47.663Z",
+      "updatedAt": "2026-11-05T18:01:01.559Z",
+      "publishedAt": "2026-11-05T18:01:08.772Z",
       "cover": null,
       "logo": {
         "id": 22,
@@ -948,46 +1497,88 @@
         "updatedAt": "2026-10-29T21:54:03.237Z",
         "publishedAt": "2026-10-29T21:54:03.237Z"
       },
+      "facts": [
+        {
+          "id": 52,
+          "label": "Valor de apertura",
+          "value": "USD 200,00"
+        }
+      ],
       "benefits": [],
-      "requirements": [],
+      "requirements": [
+        {
+          "id": 76,
+          "title": "Requisitos",
+          "items": [
+            {
+              "id": 664,
+              "text": "Copia del RUC."
+            },
+            {
+              "id": 665,
+              "text": "Copia de la cédula de ciudadanía a color del representante legal."
+            },
+            {
+              "id": 666,
+              "text": "Copia del certificado de votación a color del representante legal."
+            },
+            {
+              "id": 667,
+              "text": "Planilla de un servicio básico (agua, luz o teléfono), de los últimos 3 meses, del representante legal."
+            },
+            {
+              "id": 668,
+              "text": "Copia del Estatuto."
+            },
+            {
+              "id": 669,
+              "text": "Copia del nombramiento del representante legal."
+            },
+            {
+              "id": 670,
+              "text": "Copia del certificado de autorización del directorio con la designación de las personas responsables de la administración de la cuenta."
+            },
+            {
+              "id": 671,
+              "text": "Copia del acta notariada de la Escritura de Constitución de la empresa."
+            },
+            {
+              "id": 672,
+              "text": "Valor de apertura: USD 200,00."
+            }
+          ]
+        }
+      ],
       "conditions": [],
       "creditTerms": null,
-      "savingsTerms": {
-        "id": 54,
-        "annualRate": null,
-        "openingAmount": null,
-        "maintenanceFee": 0,
-        "minBalance": null,
-        "withdrawalsPerMonth": null,
-        "effectiveFrom": "2026-01-01"
-      },
+      "savingsTerms": null,
       "faq": [],
       "seo": {
-        "id": 332,
-        "metaTitle": "Ahorro Cooperativo | Kullki Wasi",
-        "metaDescription": "Ahorro Cooperativo de la Cooperativa Kullki Wasi.",
+        "id": 535,
+        "metaTitle": "Ahorro Cooperativo",
+        "metaDescription": "La cuenta de ahorro para tu organización.",
         "shareImage": null
       }
     },
     {
-      "id": 70,
+      "id": 122,
       "documentId": "r6e1wdbe0m387hofy4fxa9nr",
       "name": "Ahorro Ecológico",
       "slug": "ahorro-ecologico",
       "kind": "savings",
-      "tagline": null,
+      "tagline": "Convierte tus botellas plásticas en ahorro.",
       "summary": null,
-      "description": null,
+      "description": "Son los ahorros que generas al vender botellas plásticas a la Cooperativa.\n\n## Cómo funciona\n\n1. Depositas tus botellas plásticas en la Cooperativa.\n2. Se toma el peso de las botellas.\n3. Se calcula su valor y se deposita en tu cuenta.\n\nConoce más sobre nuestras [prácticas ambientales](/nosotros/responsabilidad-social#ambiental).",
       "icon": "piggy-bank",
       "figure": null,
       "figureLabel": null,
       "simulable": false,
       "audience": "personas",
       "featured": false,
-      "order": 3,
+      "order": 4,
       "createdAt": "2026-10-29T21:54:12.021Z",
-      "updatedAt": "2026-10-29T22:41:53.425Z",
-      "publishedAt": "2026-10-29T22:41:58.687Z",
+      "updatedAt": "2026-11-05T18:01:22.715Z",
+      "publishedAt": "2026-11-05T18:01:29.578Z",
       "cover": null,
       "logo": {
         "id": 23,
@@ -1025,34 +1616,68 @@
         "updatedAt": "2026-10-29T21:54:10.235Z",
         "publishedAt": "2026-10-29T21:54:10.235Z"
       },
+      "facts": [],
       "benefits": [],
-      "requirements": [],
+      "requirements": [
+        {
+          "id": 79,
+          "title": "Personas naturales",
+          "items": [
+            {
+              "id": 680,
+              "text": "Copia de la cédula de ciudadanía a color."
+            },
+            {
+              "id": 681,
+              "text": "Copia del certificado de votación a color."
+            },
+            {
+              "id": 682,
+              "text": "Pago del último servicio básico (agua, luz, teléfono)."
+            }
+          ]
+        },
+        {
+          "id": 80,
+          "title": "Menores de edad",
+          "items": [
+            {
+              "id": 683,
+              "text": "Copia a color de la cédula de ciudadanía del menor de edad, o partida de nacimiento."
+            },
+            {
+              "id": 684,
+              "text": "Copia de la cédula de ciudadanía del representante o tutor."
+            },
+            {
+              "id": 685,
+              "text": "Copia a color del certificado de votación del representante o tutor."
+            },
+            {
+              "id": 686,
+              "text": "Pago del último servicio básico (agua, luz, teléfono) del representante o tutor."
+            }
+          ]
+        }
+      ],
       "conditions": [],
       "creditTerms": null,
-      "savingsTerms": {
-        "id": 56,
-        "annualRate": null,
-        "openingAmount": null,
-        "maintenanceFee": 0,
-        "minBalance": null,
-        "withdrawalsPerMonth": null,
-        "effectiveFrom": "2026-01-01"
-      },
+      "savingsTerms": null,
       "faq": [],
       "seo": {
-        "id": 334,
-        "metaTitle": "Ahorro Ecológico | Kullki Wasi",
-        "metaDescription": "Ahorro Ecológico de la Cooperativa Kullki Wasi.",
+        "id": 537,
+        "metaTitle": "Ahorro Ecológico",
+        "metaDescription": "Convierte tus botellas plásticas en ahorro.",
         "shareImage": null
       }
     },
     {
-      "id": 71,
+      "id": 123,
       "documentId": "zd00xtkpxcuwea2oob2dac78",
       "name": "Ahorro Empresarial",
       "slug": "ahorro-empresarial",
       "kind": "savings",
-      "tagline": null,
+      "tagline": "La cuenta de ahorro para tu empresa o negocio.",
       "summary": null,
       "description": null,
       "icon": "piggy-bank",
@@ -1061,10 +1686,10 @@
       "simulable": false,
       "audience": "empresas",
       "featured": false,
-      "order": 4,
+      "order": 5,
       "createdAt": "2026-10-29T21:54:18.903Z",
-      "updatedAt": "2026-10-29T22:42:03.564Z",
-      "publishedAt": "2026-10-29T22:42:08.950Z",
+      "updatedAt": "2026-11-05T18:01:45.499Z",
+      "publishedAt": "2026-11-05T18:01:52.640Z",
       "cover": null,
       "logo": {
         "id": 24,
@@ -1102,34 +1727,90 @@
         "updatedAt": "2026-10-29T21:54:17.150Z",
         "publishedAt": "2026-10-29T21:54:17.151Z"
       },
+      "facts": [
+        {
+          "id": 54,
+          "label": "Valor de apertura",
+          "value": "USD 200,00"
+        }
+      ],
       "benefits": [],
-      "requirements": [],
+      "requirements": [
+        {
+          "id": 83,
+          "title": "Personas naturales",
+          "items": [
+            {
+              "id": 698,
+              "text": "Copia de la cédula de ciudadanía a color."
+            },
+            {
+              "id": 699,
+              "text": "Copia del certificado de votación a color."
+            },
+            {
+              "id": 700,
+              "text": "Planilla de un servicio básico (agua, luz o teléfono), de los últimos 3 meses."
+            }
+          ]
+        },
+        {
+          "id": 84,
+          "title": "Personas jurídicas",
+          "items": [
+            {
+              "id": 701,
+              "text": "Copia del RUC."
+            },
+            {
+              "id": 702,
+              "text": "Copia de la cédula de ciudadanía a color del representante legal."
+            },
+            {
+              "id": 703,
+              "text": "Copia del certificado de votación a color."
+            },
+            {
+              "id": 704,
+              "text": "Planilla de un servicio básico (agua, luz o teléfono), de los últimos 3 meses."
+            },
+            {
+              "id": 705,
+              "text": "Copia del Estatuto."
+            },
+            {
+              "id": 706,
+              "text": "Copia del nombramiento del representante legal."
+            },
+            {
+              "id": 707,
+              "text": "Copia del acta de la asamblea con la autorización de apertura y administración de la cuenta."
+            },
+            {
+              "id": 708,
+              "text": "Copia de la Escritura de Constitución de la empresa."
+            }
+          ]
+        }
+      ],
       "conditions": [],
       "creditTerms": null,
-      "savingsTerms": {
-        "id": 58,
-        "annualRate": null,
-        "openingAmount": null,
-        "maintenanceFee": 0,
-        "minBalance": null,
-        "withdrawalsPerMonth": null,
-        "effectiveFrom": "2026-01-01"
-      },
+      "savingsTerms": null,
       "faq": [],
       "seo": {
-        "id": 336,
-        "metaTitle": "Ahorro Empresarial | Kullki Wasi",
-        "metaDescription": "Ahorro Empresarial de la Cooperativa Kullki Wasi.",
+        "id": 539,
+        "metaTitle": "Ahorro Empresarial",
+        "metaDescription": "La cuenta de ahorro para tu empresa o negocio.",
         "shareImage": null
       }
     },
     {
-      "id": 72,
+      "id": 124,
       "documentId": "oh8ckgpsbzehu7vf0tewo7v5",
       "name": "Cuenta Básica",
       "slug": "cuenta-basica",
       "kind": "savings",
-      "tagline": null,
+      "tagline": "Cobra, paga y transfiere desde una sola cuenta.",
       "summary": null,
       "description": null,
       "icon": "piggy-bank",
@@ -1138,10 +1819,10 @@
       "simulable": false,
       "audience": "personas",
       "featured": false,
-      "order": 5,
+      "order": 6,
       "createdAt": "2026-10-29T21:54:27.061Z",
-      "updatedAt": "2026-10-29T22:42:13.825Z",
-      "publishedAt": "2026-10-29T22:42:18.953Z",
+      "updatedAt": "2026-11-05T18:02:09.027Z",
+      "publishedAt": "2026-11-05T18:02:16.065Z",
       "cover": null,
       "logo": {
         "id": 25,
@@ -1179,34 +1860,71 @@
         "updatedAt": "2026-10-29T21:54:25.271Z",
         "publishedAt": "2026-10-29T21:54:25.271Z"
       },
-      "benefits": [],
-      "requirements": [],
+      "facts": [],
+      "benefits": [
+        {
+          "id": 718,
+          "text": "Cobro de pensiones alimenticias"
+        },
+        {
+          "id": 719,
+          "text": "Cobro del Bono de Desarrollo Humano"
+        },
+        {
+          "id": 720,
+          "text": "Tarjeta VISA Débito"
+        },
+        {
+          "id": 721,
+          "text": "Transferencias"
+        },
+        {
+          "id": 722,
+          "text": "Pago de servicios básicos"
+        },
+        {
+          "id": 723,
+          "text": "Pago y cobro de salarios"
+        },
+        {
+          "id": 724,
+          "text": "Giros internacionales"
+        }
+      ],
+      "requirements": [
+        {
+          "id": 86,
+          "title": "Requisitos",
+          "items": [
+            {
+              "id": 725,
+              "text": "Copia de la cédula de ciudadanía a color."
+            },
+            {
+              "id": 726,
+              "text": "Pago del último servicio básico (agua, luz, teléfono)."
+            }
+          ]
+        }
+      ],
       "conditions": [],
       "creditTerms": null,
-      "savingsTerms": {
-        "id": 60,
-        "annualRate": null,
-        "openingAmount": null,
-        "maintenanceFee": 0,
-        "minBalance": null,
-        "withdrawalsPerMonth": null,
-        "effectiveFrom": "2026-01-01"
-      },
+      "savingsTerms": null,
       "faq": [],
       "seo": {
-        "id": 338,
-        "metaTitle": "Cuenta Básica | Kullki Wasi",
-        "metaDescription": "Cuenta Básica de la Cooperativa Kullki Wasi.",
+        "id": 541,
+        "metaTitle": "Cuenta Básica",
+        "metaDescription": "Cobra, paga y transfiere desde una sola cuenta.",
         "shareImage": null
       }
     },
     {
-      "id": 73,
+      "id": 125,
       "documentId": "l7x5sfxv365zwobb3wq3hbao",
       "name": "Depósito a Plazo Fijo",
       "slug": "deposito-a-plazo-fijo",
       "kind": "investment",
-      "tagline": null,
+      "tagline": "Haz crecer tu dinero con un plazo y una tasa definidos desde el inicio.",
       "summary": null,
       "description": null,
       "icon": "trending-up",
@@ -1217,8 +1935,8 @@
       "featured": true,
       "order": 0,
       "createdAt": "2026-10-29T21:54:35.094Z",
-      "updatedAt": "2026-10-29T22:42:22.896Z",
-      "publishedAt": "2026-10-29T22:42:27.601Z",
+      "updatedAt": "2026-11-05T18:02:32.067Z",
+      "publishedAt": "2026-11-05T18:02:39.824Z",
       "cover": {
         "id": 26,
         "documentId": "huark03m8xkl7liecib875hm",
@@ -1295,16 +2013,82 @@
         "publishedAt": "2026-10-29T21:54:33.579Z"
       },
       "logo": null,
+      "facts": [
+        {
+          "id": 57,
+          "label": "Monto, personas naturales",
+          "value": "Desde USD 500,00"
+        },
+        {
+          "id": 58,
+          "label": "Monto, personas jurídicas",
+          "value": "Desde USD 20.000,00"
+        }
+      ],
       "benefits": [],
-      "requirements": [],
-      "conditions": [],
+      "requirements": [
+        {
+          "id": 89,
+          "title": "Personas naturales",
+          "items": [
+            {
+              "id": 737,
+              "text": "Copia de la cédula de ciudadanía a color."
+            },
+            {
+              "id": 738,
+              "text": "Copia del certificado de votación a color."
+            },
+            {
+              "id": 739,
+              "text": "Planilla de un servicio básico (agua, luz o teléfono), de los últimos 3 meses."
+            }
+          ]
+        },
+        {
+          "id": 90,
+          "title": "Personas jurídicas",
+          "items": [
+            {
+              "id": 740,
+              "text": "Copia del RUC."
+            },
+            {
+              "id": 741,
+              "text": "Copia de la cédula de ciudadanía a color del representante legal."
+            },
+            {
+              "id": 742,
+              "text": "Copia del certificado de votación a color del representante legal."
+            },
+            {
+              "id": 743,
+              "text": "Planilla de un servicio básico (agua, luz o teléfono), de los últimos 3 meses, del representante legal."
+            },
+            {
+              "id": 744,
+              "text": "Copia del nombramiento del representante legal."
+            },
+            {
+              "id": 745,
+              "text": "Acta de constitución de la persona jurídica."
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "id": 746,
+          "text": "Para personas extranjeras se necesita la copia del pasaporte vigente."
+        }
+      ],
       "creditTerms": null,
       "savingsTerms": null,
       "faq": [],
       "seo": {
-        "id": 340,
-        "metaTitle": "Depósito a Plazo Fijo | Kullki Wasi",
-        "metaDescription": "Invierte a plazo fijo en la Cooperativa Kullki Wasi.",
+        "id": 543,
+        "metaTitle": "Depósito a Plazo Fijo",
+        "metaDescription": "Haz crecer tu dinero con un plazo y una tasa definidos desde el inicio.",
         "shareImage": null
       }
     }
@@ -1314,7 +2098,7 @@
       "page": 1,
       "pageSize": 25,
       "pageCount": 1,
-      "total": 12
+      "total": 16
     }
   }
 }

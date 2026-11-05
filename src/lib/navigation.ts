@@ -6,9 +6,10 @@ import type { NavItem, Navigation } from "@/types/domain/site";
  * Convierte la `navigation` del CMS en la estructura del header.
  *
  * El CMS guarda una lista plana de grupos (Ahorros, Créditos, Inversiones, Servicios,
- * Nosotros). El header los presenta distinto: todos los grupos bajo `/productos` se funden
- * en un único mega-menú «Productos», el resto de grupos con hijos son menús propios, y los
- * enlaces directos (`HEADER_LINKS`) se intercalan sin repetir lo que ya está en un menú.
+ * Nosotros). El header los presenta distinto: los grupos bajo `/productos` se funden en un
+ * único mega-menú «Productos», salvo Servicios, que por decisión del cliente es un menú propio
+ * como el resto de grupos con hijos. Los enlaces directos (`HEADER_LINKS`) se intercalan sin
+ * repetir lo que ya está en un menú.
  */
 
 export interface HeaderMenu {
@@ -28,9 +29,11 @@ export interface HeaderNav {
 }
 
 export const PRODUCTS_PATH = "/productos";
+export const SERVICES_PATH = "/productos/servicios";
 
 const isProductGroup = (item: NavItem) =>
-  item.href === PRODUCTS_PATH || !!item.href?.startsWith(`${PRODUCTS_PATH}/`);
+  item.href !== SERVICES_PATH &&
+  (item.href === PRODUCTS_PATH || !!item.href?.startsWith(`${PRODUCTS_PATH}/`));
 
 export function buildHeaderNav(navigation: Navigation): HeaderNav {
   const productGroups = navigation.main.filter((item) => isProductGroup(item));

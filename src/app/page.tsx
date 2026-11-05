@@ -17,7 +17,7 @@ import { TrustStats } from "@/components/sections/home/trust-stats";
 import { AGENCIES_FALLBACK, LEGAL_NAME } from "@/config/institution";
 import { cachedNow, cachedYearsOfService } from "@/lib/clock";
 import { isBranch, trustFigures } from "@/lib/home";
-import { ORGANIZATION, pageMetadata } from "@/lib/seo/metadata";
+import { ORGANIZATION, pageMetadata, withoutBrandSuffix } from "@/lib/seo/metadata";
 import { withFallback } from "@/lib/strapi/fallback";
 import { isPromoActive, mapHomePage } from "@/mappers/home.mapper";
 import { mapSiteSettings } from "@/mappers/site.mapper";
@@ -37,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
     title: {
       absolute: home.seo.title
-        ? `${home.seo.title} | ${ORGANIZATION.shortName}`
+        ? `${withoutBrandSuffix(home.seo.title)} | ${ORGANIZATION.shortName}`
         : `${ORGANIZATION.shortName} | Cooperativa de Ahorro y Crédito en Tungurahua`,
     },
     description: home.seo.description ?? ORGANIZATION.description,

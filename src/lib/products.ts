@@ -99,7 +99,7 @@ export interface KeyFact {
  * mantenimiento 0 SÍ se muestra («USD 0,00» es información útil para el socio).
  */
 export function keyFacts(product: Product): KeyFact[] {
-  const facts: KeyFact[] = [];
+  const facts: KeyFact[] = [...product.facts];
   const c = product.creditTerms;
   if (c) {
     facts.push({ label: "Tasa nominal anual", value: formatPercent(c.annualRate) });
@@ -217,6 +217,16 @@ export function matrixCell(
 }
 
 // ───────────────────────────── Servicios ─────────────────────────────
+
+export type ServiceKind = "remittances" | "payments" | "app" | "generic";
+
+/** Qué diseño corresponde a cada servicio, por palabras de su slug. */
+export function serviceKind(slug: string): ServiceKind {
+  if (/giro|remesa/.test(slug)) return "remittances";
+  if (/app|movil|banca/.test(slug)) return "app";
+  if (/pago|recarga|recaud/.test(slug)) return "payments";
+  return "generic";
+}
 
 /**
  * Si la descripción de un servicio es (casi) solo una lista de viñetas, la devuelve como

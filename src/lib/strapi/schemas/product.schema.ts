@@ -21,6 +21,8 @@ import {
   strapiSeo,
 } from "./primitives";
 
+export const strapiProductFact = z.looseObject({ ...component, label: str, value: str });
+
 /**
  * Páginas índice de cada familia de productos: `savings-page`, `credits-page`,
  * `investments-page` y `services-page`. Comparten casi todo; un único esquema con los
@@ -93,6 +95,7 @@ export const productSchema = z.looseObject({
   logo: opt(strapiMedia),
   figure: str,
   figureLabel: str,
+  facts: list(strapiProductFact),
   benefits: list(strapiListItem),
   requirements: list(strapiRequirementGroup),
   conditions: list(strapiListItem),

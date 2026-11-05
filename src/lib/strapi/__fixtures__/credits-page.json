@@ -1,16 +1,16 @@
 {
   "data": {
-    "id": 6,
+    "id": 9,
     "documentId": "wujvmidhm45c4jquzg013rxh",
     "intro": "## El impulso que necesitas para crecer\n\nExplora nuestra variedad de créditos diseñados para adaptarse a tus proyectos personales, familiares y empresariales.\n\n## Beneficios de solicitar un crédito\n\nEn Kullki Wasi te ofrecemos condiciones justas, transparentes y totalmente adaptadas a tu realidad.\n\n- **Aprobación Rápida:** Tu crédito evaluado y pre-aprobado en tiempo récord. Desembolsos ágiles para que no detengas tus planes.\n- **Tasas Competitivas:** Accede a las tasas de interés más atractivas del mercado cooperativo, diseñadas para cuidar tu bolsillo.\n- **Plazos Flexibles:** Adapta el pago de tus cuotas a tu capacidad de pago.\n- **Mínimos Requisitos:** Simplificamos la documentación necesaria para que tu solicitud de crédito sea un proceso sin fricciones.\n- **Seguro de Desgravamen:** Tranquilidad para ti y tu familia. Tus operaciones crediticias cuentan con cobertura en caso de eventualidades.\n- **Sin Costos Ocultos:** Transparencia total desde el primer momento. Conoce tu tabla de amortización con valores reales y definitivos.\n\n## Simula tu crédito en segundos\n\nUtiliza nuestro simulador en línea para proyectar tus pagos, calcular tus cuotas mensuales y elegir el plazo que mejor se adapte a tu capacidad de endeudamiento, con total transparencia.",
     "createdAt": "2026-10-29T21:57:30.221Z",
-    "updatedAt": "2026-10-29T22:46:46.382Z",
-    "publishedAt": "2026-10-29T22:46:52.553Z",
+    "updatedAt": "2026-11-05T18:03:52.870Z",
+    "publishedAt": "2026-11-05T18:03:58.760Z",
     "header": {
-      "id": 132,
+      "id": 189,
       "eyebrow": "Financiamos tus objetivos",
       "title": "Créditos",
-      "intro": "Financiamos tus sueños con las mejores tasas. Créditos de consumo, vivienda, productivos y más.",
+      "intro": "Financiamos tus objetivos: consumo, vehículo, microcrédito y más.",
       "poster": {
         "id": 16,
         "documentId": "qj2m4y7w7sfz9jj86myysg1z",
@@ -88,7 +88,7 @@
       },
       "links": [
         {
-          "id": 522,
+          "id": 924,
           "label": "Simular mi crédito",
           "href": "/simuladores",
           "isExternal": false,
@@ -99,20 +99,20 @@
     "processSteps": [],
     "faq": [],
     "ctaBand": {
-      "id": 38,
+      "id": 52,
       "title": "Estamos listos para materializar tus proyectos",
       "text": "Solicita asesoría personalizada con uno de nuestros ejecutivos y obtén pre-aprobación en tiempo récord.",
       "tone": "green",
       "links": [
         {
-          "id": 523,
+          "id": 925,
           "label": "Solicitar Crédito",
           "href": "/contacto",
           "isExternal": false,
           "variant": "primary"
         },
         {
-          "id": 524,
+          "id": 926,
           "label": "Contactar Asesor",
           "href": "/contacto",
           "isExternal": false,
@@ -121,7 +121,7 @@
       ]
     },
     "seo": {
-      "id": 372,
+      "id": 555,
       "metaTitle": "Créditos | Kullki Wasi",
       "metaDescription": "Financiamiento para tu negocio, tu familia y tus proyectos.",
       "shareImage": null

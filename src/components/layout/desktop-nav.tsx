@@ -21,7 +21,7 @@ export interface FeaturedCard {
 }
 
 const triggerClass = cn(
-  "group/trigger inline-flex h-10 items-center gap-1 rounded-pill px-2.5 xl:px-3.5",
+  "group/trigger inline-flex h-10 items-center gap-1 rounded-pill px-1.5 xl:px-3.5",
   "font-display text-sm font-semibold text-ink transition-colors xl:text-[0.9375rem]",
   "hover:bg-brand-50 hover:text-brand-700 focus-visible:focus-ring",
   "data-[state=open]:bg-brand-50 data-[state=open]:text-brand-700",
@@ -44,6 +44,8 @@ export function DesktopNav({
   featured: FeaturedCard;
 }) {
   const pathname = usePathname();
+  // Una ruta con enlace propio en la barra (Transparencia) no marca además el menú que la repite.
+  const onTopLink = nav.links.some((link) => isActivePath(pathname, link.href));
 
   return (
     <NavigationMenu.Root
@@ -53,7 +55,13 @@ export function DesktopNav({
     >
       <NavigationMenu.List className="flex items-center">
         {nav.products ? (
-          <MenuItem menu={nav.products} active={isActivePath(pathname, nav.products.href ?? "")}>
+          <MenuItem
+            menu={nav.products}
+            active={
+              isActivePath(pathname, nav.products.href ?? "") &&
+              !nav.menus.some((menu) => menuIsActive(pathname, menu))
+            }
+          >
             <ProductsPanel
               menu={nav.products}
               creditRateFrom={creditRateFrom}
@@ -63,7 +71,11 @@ export function DesktopNav({
         ) : null}
 
         {nav.menus.map((menu) => (
-          <MenuItem key={menu.label} menu={menu} active={menuIsActive(pathname, menu)}>
+          <MenuItem
+            key={menu.label}
+            menu={menu}
+            active={!onTopLink && menuIsActive(pathname, menu)}
+          >
             <SimplePanel menu={menu} />
           </MenuItem>
         ))}
@@ -198,7 +210,7 @@ function ProductsPanel({
   creditRateFrom?: string;
   featured: FeaturedCard;
 }) {
-  // Columnas: los dos primeros grupos solos; el resto (Inversiones, Servicios) apilados.
+  // Columnas: los dos primeros grupos solos; el resto (Inversiones) apilado.
   const [first, second, ...rest] = menu.groups;
   return (
     <div className="grid grid-cols-[1fr_1fr_1fr_minmax(0,1.15fr)] gap-10">
@@ -264,7 +276,17 @@ function SimplePanel({ menu }: { menu: HeaderMenu }) {
       <div className="flex items-start gap-4">
         <IconBadge icon={Icon} />
         <div className="flex flex-col gap-1">
-          <p className="font-display text-display-sm font-bold">{group.label}</p>
+          {group.href ? (
+            <PanelLink
+              href={group.href}
+              external={false}
+              className="font-display text-display-sm font-bold"
+            >
+              {group.label}
+            </PanelLink>
+          ) : (
+            <p className="font-display text-display-sm font-bold">{group.label}</p>
+          )}
           {group.description ? (
             <p className="text-body text-ink-muted">{group.description}</p>
           ) : null}

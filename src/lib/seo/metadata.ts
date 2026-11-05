@@ -32,6 +32,13 @@ export const ORGANIZATION = {
 /** Imagen social por defecto: la genera `src/app/opengraph-image.tsx`. */
 const DEFAULT_OG_IMAGE = "/opengraph-image";
 
+/**
+ * El CMS suele traer «Producto | Kullki Wasi» en `metaTitle`, y la plantilla del layout ya
+ * añade la marca: sin esto saldría dos veces en la pestaña.
+ */
+export const withoutBrandSuffix = (title: string) =>
+  title.replace(/\s*\|\s*(COAC\s+)?Kullki Wasi\s*$/i, "");
+
 export interface PageMetadataInput {
   /**
    * Título SIN la marca. El layout raíz añade « | COAC Kullki Wasi» con su plantilla.
@@ -57,12 +64,13 @@ export interface PageMetadataInput {
  * interruptor sin que se note.
  */
 export function pageMetadata({
-  title,
+  title: rawTitle,
   description,
   path,
   image = DEFAULT_OG_IMAGE,
   noindex = false,
 }: PageMetadataInput): Metadata {
+  const title = typeof rawTitle === "string" ? withoutBrandSuffix(rawTitle) : rawTitle;
   const canonical = normalizePath(path);
   // El título plano para Open Graph: las redes no aplican la plantilla de Next, así que
   // sin la marca aparecería un título suelto sin contexto de quién lo publica.

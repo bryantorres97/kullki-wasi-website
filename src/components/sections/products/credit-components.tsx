@@ -1,6 +1,7 @@
-import { ArrowRight, Calculator } from "lucide-react";
+import { ArrowRight, Calculator, HandCoins } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { IconSeal } from "@/components/brand/icon-seal";
 import { RateSeal } from "@/components/brand/rate-seal";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Button } from "@/components/ui/button";
@@ -62,7 +63,9 @@ export function CreditCard({ product }: { product: Product }) {
             className="object-cover"
           />
         ) : (
-          <span aria-hidden className="absolute inset-0 bg-glow" />
+          <span className="absolute inset-0 flex items-center justify-center bg-glow">
+            <IconSeal icon={resolveIcon(product.icon, HandCoins)} />
+          </span>
         )}
         {terms ? (
           <span className="absolute bottom-0 left-0 flex items-baseline gap-1 rounded-tr-lg bg-brand-900 px-4 py-2 font-display text-white">
@@ -71,6 +74,15 @@ export function CreditCard({ product }: { product: Product }) {
             </span>
             <span className="font-bold text-accent-500">%</span>
             <span className="ml-1 text-xs text-white/80">nominal anual</span>
+          </span>
+        ) : product.figure ? (
+          <span className="absolute bottom-0 left-0 flex items-baseline gap-2 rounded-tr-lg bg-brand-900 px-4 py-2 font-display text-white">
+            <span className="text-2xl font-extrabold text-accent-500 tabular">
+              {product.figure}
+            </span>
+            {product.figureLabel ? (
+              <span className="text-xs text-white/80">{product.figureLabel}</span>
+            ) : null}
           </span>
         ) : null}
       </div>

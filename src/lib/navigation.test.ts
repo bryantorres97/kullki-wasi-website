@@ -5,18 +5,17 @@ import { buildHeaderNav, isActivePath, isCurrentPage } from "./navigation";
 describe("buildHeaderNav", () => {
   const nav = buildHeaderNav(NAVIGATION_FALLBACK);
 
-  it("funde los grupos bajo /productos en un único mega-menú", () => {
+  it("funde los grupos bajo /productos en un único mega-menú, sin Servicios", () => {
     expect(nav.products?.label).toBe("Productos");
     expect(nav.products?.groups.map((g) => g.label)).toEqual([
       "Ahorros",
       "Créditos",
       "Inversiones",
-      "Servicios",
     ]);
   });
 
   it("deja el resto de grupos con hijos como menús propios", () => {
-    expect(nav.menus.map((m) => m.label)).toEqual(["Nosotros"]);
+    expect(nav.menus.map((m) => m.label)).toEqual(["Servicios", "Nosotros"]);
   });
 
   it("añade los enlaces directos sin duplicar destinos de menú", () => {

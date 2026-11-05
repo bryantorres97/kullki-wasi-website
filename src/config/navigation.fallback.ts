@@ -54,9 +54,12 @@ export const NAVIGATION_FALLBACK: Navigation = {
       label: "Servicios",
       href: "/productos/servicios",
       icon: "layout-grid",
+      description: "Giros, pagos y trámites en un solo lugar.",
       children: [
         link("Kullki Giro", "/productos/servicios/kullki-giro"),
-        link("Pago Ágil", "/productos/servicios/pago-agil"),
+        link("Pago de servicios básicos", "/productos/servicios/pago-agil"),
+        link("SUPA, ANT, IESS y otros pagos", "/productos/servicios/pagos-institucionales"),
+        link("App Kullki Móvil", "/productos/servicios/app-kullki-movil"),
         link("Kullki Online", "/kullki-online"),
       ],
     },
@@ -67,7 +70,7 @@ export const NAVIGATION_FALLBACK: Navigation = {
       children: [
         link("Quiénes somos", "/nosotros"),
         link("Gobernanza", "/nosotros/gobernanza"),
-        link("Responsabilidad social", "/nosotros/responsabilidad-social"),
+        link("Responsabilidad social y ambiental", "/nosotros/responsabilidad-social"),
         link("Trabaja con nosotros", "/nosotros/trabaja-con-nosotros"),
         link("Transparencia", "/transparencia"),
       ],
