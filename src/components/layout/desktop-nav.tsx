@@ -21,8 +21,8 @@ export interface FeaturedCard {
 }
 
 const triggerClass = cn(
-  "group/trigger inline-flex h-10 items-center gap-1 rounded-pill px-1.5 xl:px-3.5",
-  "font-display text-sm font-semibold text-ink transition-colors xl:text-[0.9375rem]",
+  "group/trigger inline-flex h-10 items-center gap-1 rounded-pill px-1.5 xl:px-3",
+  "font-display text-sm font-semibold text-ink transition-colors",
   "hover:bg-brand-50 hover:text-brand-700 focus-visible:focus-ring",
   "data-[state=open]:bg-brand-50 data-[state=open]:text-brand-700",
   "data-[active=true]:text-brand-700",

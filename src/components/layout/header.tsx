@@ -34,7 +34,7 @@ export function Header({ settings, navigation, creditRateFrom }: LayoutData) {
 
   return (
     <HeaderShell>
-      <div className="shell flex h-16 items-center justify-between gap-4 transition-[height] duration-300 lg:h-20 lg:group-data-[scrolled]/header:h-16">
+      <div className="shell flex h-16 items-center justify-between gap-3 transition-[height] duration-300 lg:h-20 lg:group-data-[scrolled]/header:h-16">
         <Link href="/" className="shrink-0 rounded-sm focus-visible:focus-ring">
           <Logo className="h-9 w-auto xl:h-10" title="Kullki Wasi — Inicio" />
         </Link>
@@ -61,7 +61,7 @@ export function Header({ settings, navigation, creditRateFrom }: LayoutData) {
             {kullkiOnline.external ? (
               <a href={kullkiOnline.href} target="_blank" rel="noopener noreferrer">
                 Kullki Online
-                <ExternalLink aria-hidden className="size-4" />
+                <ExternalLink aria-hidden className="size-4 max-xl:hidden" />
                 <span className="sr-only">{NEW_TAB}</span>
               </a>
             ) : (
