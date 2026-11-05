@@ -4,31 +4,28 @@ import {
   ExternalLink,
   GraduationCap,
   Laptop,
-  PhoneCall,
   PiggyBank,
 } from "lucide-react";
 import type { Metadata } from "next";
 import { IconBadge } from "@/components/brand/icon-badge";
-import { IconSeal, SealGlow } from "@/components/brand/icon-seal";
 import { Hormiguita } from "@/components/brand/hormiguita";
 import { NEW_TAB } from "@/components/layout/nav-link";
 import { PageHeader } from "@/components/layout/page-header";
-import { Reveal, RevealGroup } from "@/components/motion/reveal";
+import { ContactCenterCallout } from "@/components/sections/contact-center-callout";
 import { BudgetPlanner } from "@/components/sections/education/budget-planner";
 import { SecurityGuides } from "@/components/sections/education/security-guides";
 import { FaqSection } from "@/components/sections/faq-section";
 import { SubnavCards } from "@/components/sections/institutional/subnav-cards";
+import { SealCards } from "@/components/sections/seal-cards";
 import { SectionHeading } from "@/components/sections/section-heading";
+import { StepCard } from "@/components/sections/step-card";
 import { Button } from "@/components/ui/button";
 import { MarkdownProse } from "@/components/ui/prose";
-import { PHONES } from "@/config/institution";
 import { PHOTOS } from "@/config/photos";
-import { resolveIcon } from "@/lib/icons";
 import { institutionalMetadata } from "@/lib/institutional-pages";
 import { withFallback } from "@/lib/strapi/fallback";
 import { mapFinancialEducationPage } from "@/mappers/support.mapper";
 import { getFinancialEducationPage } from "@/services/support.service";
-import type { Feature } from "@/types/domain/shared";
 
 const PATH = "/educacion-financiera";
 
@@ -90,18 +87,7 @@ export default async function FinancialEducationPage() {
               {page.accessSteps.map((step, i) => {
                 const action = stepActions[i];
                 return (
-                  <li
-                    key={step.title}
-                    className="flex flex-col items-start gap-4 rounded-lg border border-surface-200 bg-white p-7"
-                  >
-                    <span
-                      aria-hidden
-                      className="flex size-10 items-center justify-center rounded-pill bg-accent-500 font-display text-lg font-extrabold text-ink tabular"
-                    >
-                      {i + 1}
-                    </span>
-                    <h3 className="font-display text-xl font-bold text-ink">{step.title}</h3>
-                    {step.description ? <p className="text-ink-muted">{step.description}</p> : null}
+                  <StepCard key={step.title} step={step} number={i + 1}>
                     {action ? (
                       <Button
                         asChild
@@ -115,7 +101,7 @@ export default async function FinancialEducationPage() {
                         </a>
                       </Button>
                     ) : null}
-                  </li>
+                  </StepCard>
                 );
               })}
             </ol>
@@ -188,18 +174,7 @@ export default async function FinancialEducationPage() {
               <Hormiguita pose="escudo" decorative className="hidden w-28 shrink-0 sm:block" />
             </div>
             <SecurityGuides guides={page.securityGuides} />
-            {page.securityNote ? (
-              <div className="flex flex-col gap-5 rounded-xl bg-brand-900 p-6 text-white sm:flex-row sm:items-center lg:p-8">
-                <PhoneCall aria-hidden className="size-10 shrink-0 text-accent-500" />
-                <p className="flex-1">{page.securityNote}</p>
-                <a
-                  href={`tel:${PHONES.mainE164}`}
-                  className="shrink-0 rounded-sm font-display text-2xl font-extrabold text-accent-500 tabular underline-offset-4 hover:underline focus-visible:focus-ring"
-                >
-                  {PHONES.main}
-                </a>
-              </div>
-            ) : null}
+            {page.securityNote ? <ContactCenterCallout note={page.securityNote} /> : null}
           </div>
         </section>
       ) : null}
@@ -253,47 +228,5 @@ export default async function FinancialEducationPage() {
 
       <SubnavCards title="Pon en práctica lo aprendido" items={NEXT_STEPS} />
     </>
-  );
-}
-
-/** Tarjetas de icono centrado en sello, como los productos de la portada. */
-function SealCards({
-  id,
-  eyebrow,
-  title,
-  items,
-  columns,
-  className,
-}: {
-  id: string;
-  eyebrow: string;
-  title: string;
-  items: Feature[];
-  columns: string;
-  className?: string;
-}) {
-  if (items.length === 0) return null;
-  return (
-    <section aria-labelledby={id} className={`section-y ${className ?? ""}`}>
-      <div className="shell flex flex-col gap-10">
-        <SectionHeading id={id} eyebrow={eyebrow} title={title} />
-        <RevealGroup as="ul" className={`grid gap-5 sm:grid-cols-2 ${columns}`}>
-          {items.map((item) => (
-            <Reveal
-              as="li"
-              key={item.title}
-              className="relative isolate flex flex-col items-center overflow-hidden rounded-lg border border-surface-200 bg-white px-6 pt-10 pb-8 text-center"
-            >
-              <SealGlow />
-              <IconSeal icon={resolveIcon(item.icon, PiggyBank)} />
-              <h3 className="mt-6 font-display text-xl font-bold text-ink">{item.title}</h3>
-              {item.description ? (
-                <p className="mt-2 max-w-xs text-sm text-ink-muted">{item.description}</p>
-              ) : null}
-            </Reveal>
-          ))}
-        </RevealGroup>
-      </div>
-    </section>
   );
 }
