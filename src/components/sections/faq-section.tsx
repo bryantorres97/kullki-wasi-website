@@ -27,7 +27,7 @@ export function FaqSection({
   return (
     <section aria-labelledby={id} className={cn("section-y", className)}>
       <div className="shell grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
-        <SectionHeading id={id} eyebrow={eyebrow} title={title} />
+        <SectionHeading id={id} eyebrow={eyebrow} title={title} className="lg:self-start" />
         <Accordion type="single" collapsible>
           {items.map((item, i) => (
             <AccordionItem key={item.question} value={`p${i}`}>
