@@ -13,7 +13,6 @@ import productoEmprendedorComedor from "../../public/images/unsplash/producto-em
 import productoTiendaBarrio from "../../public/images/unsplash/producto-tienda-barrio.webp";
 import educacionManosTejido from "../../public/images/unsplash/educacion-manos-tejido.webp";
 import educacionMercadoGranos from "../../public/images/unsplash/educacion-mercado-granos.webp";
-import agenciasBienvenida from "../../public/images/brand-photos/agencias-bienvenida.webp";
 import ahorroFamiliaAlcancia from "../../public/images/brand-photos/ahorro-familia-alcancia.webp";
 
 export const PHOTOS = {
@@ -76,12 +75,6 @@ export const PHOTOS = {
   ahorroFamiliaAlcancia: {
     src: ahorroFamiliaAlcancia,
     alt: "Manos que meten una moneda en una alcancía verde",
-    author: "Kullki Wasi",
-  },
-  /** Material de marca (`resources/images/1738956037994_slider 2024-15.jpg`, sin el texto). */
-  agenciasBienvenida: {
-    src: agenciasBienvenida,
-    alt: "Asesora de Kullki Wasi con blusa bordada y collares tradicionales, en gesto de bienvenida",
     author: "Kullki Wasi",
   },
   educacionMercadoGranos: {

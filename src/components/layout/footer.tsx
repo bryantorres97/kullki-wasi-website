@@ -1,7 +1,6 @@
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
-import { CosedeBadge, SepsBadge } from "@/components/brand/badges";
 import { Logo } from "@/components/brand/logo";
 import { AppStoreButtons, SocialIcons } from "@/components/brand/social";
 import { REQUIRED_LEGAL_LINKS } from "@/config/navigation.fallback";
@@ -36,7 +35,7 @@ function FooterLink({ link }: { link: CmsLink }) {
 
 function FooterGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
       <p className="font-display text-xs font-semibold tracking-[0.14em] text-white/60 uppercase">
         {title}
       </p>
@@ -53,6 +52,7 @@ export async function Footer({
   whatsapp?: { number: string; message: string };
 }) {
   const year = await currentYear();
+  const hasApp = Boolean(settings.appStoreUrl || settings.playStoreUrl);
   const legal = [...navigation.legalLinks, ...REQUIRED_LEGAL_LINKS].filter(
     (link, i, all) => all.findIndex((other) => other.href === link.href) === i,
   );
@@ -150,17 +150,11 @@ export async function Footer({
         </div>
       </div>
 
-      {/* Respaldo, app y redes: tres grupos rotulados en una fila, no sellos sueltos. */}
-      <div className="border-t border-white/15">
-        <div className="shell grid gap-8 py-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
-          <FooterGroup title="Respaldo y supervisión">
-            <div className="grid gap-3 sm:grid-cols-2">
-              <CosedeBadge tone="dark" coverage={settings.cosedeCoverage} className="h-full" />
-              <SepsBadge tone="dark" className="h-full" />
-            </div>
-          </FooterGroup>
-          <div className="flex flex-col gap-8 sm:flex-row sm:flex-wrap sm:gap-x-12 lg:flex-col lg:gap-6">
-            {settings.appStoreUrl || settings.playStoreUrl ? (
+      {/* App y redes en una franja: descarga a la izquierda, redes a la derecha. */}
+      {hasApp || settings.social.length ? (
+        <div className="border-t border-white/15">
+          <div className="shell flex flex-col gap-8 py-8 md:flex-row md:items-center md:justify-between">
+            {hasApp ? (
               <FooterGroup title="Descarga Kullki Móvil">
                 <AppStoreButtons
                   appStoreUrl={settings.appStoreUrl}
@@ -177,7 +171,7 @@ export async function Footer({
             ) : null}
           </div>
         </div>
-      </div>
+      ) : null}
 
       <div className="border-t border-white/15">
         <div className="shell flex flex-col gap-4 py-6 text-caption text-white/70 md:flex-row md:items-center md:justify-between">

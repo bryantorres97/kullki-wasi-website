@@ -1,5 +1,4 @@
 import { ArrowRight, Check, Navigation } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { MountainLines } from "@/components/brand/mountain-lines";
@@ -7,7 +6,6 @@ import { PlayOnView } from "@/components/motion/play-on-view";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Button } from "@/components/ui/button";
-import { PHOTOS } from "@/config/photos";
 import { ZONE_LABELS, zonesOf } from "@/lib/agencies";
 import { coverageMap } from "@/lib/ecuador-map";
 import { countByProvince } from "@/lib/home";
@@ -22,7 +20,7 @@ const PIN = "M0 0C-1.5-4.5-9-9.5-9-16a9 9 0 0 1 18 0c0 6.5-7.5 11.5-9 16Z";
 /**
  * Invitación a visitar una agencia. A la izquierda la promesa, las cifras de la red (contadas
  * del CMS) y las acciones; a la derecha el mapa del Ecuador con las provincias que de verdad
- * tienen agencia resaltadas y un pin por agencia, más la foto de bienvenida. Los pines caen uno
+ * tienen agencia resaltadas y un pin por agencia. Los pines caen uno
  * tras otro al entrar en pantalla (`.agency-pins`), salvo con movimiento reducido.
  */
 export function AgencyTeaser({ agencies }: { agencies: Agency[] }) {
@@ -94,8 +92,8 @@ export function AgencyTeaser({ agencies }: { agencies: Agency[] }) {
           </div>
         </Reveal>
 
-        <div className="relative pb-10 sm:pb-0 lg:pl-10">
-          <PlayOnView amount={0.3} className="agency-pins relative ml-auto w-full sm:w-[88%]">
+        <div className="relative">
+          <PlayOnView amount={0.3} className="agency-pins relative mx-auto w-full max-w-2xl">
             <svg
               viewBox={`0 0 ${map.width} ${map.height}`}
               role="img"
@@ -167,20 +165,6 @@ export function AgencyTeaser({ agencies }: { agencies: Agency[] }) {
               ) : null}
             </svg>
           </PlayOnView>
-
-          <Reveal className="absolute right-0 bottom-0 w-[34%] max-w-60 sm:right-auto sm:left-0">
-            <figure className="overflow-hidden rounded-lg border-4 border-white shadow-card">
-              <Image
-                src={PHOTOS.agenciasBienvenida.src}
-                alt={PHOTOS.agenciasBienvenida.alt}
-                sizes="(min-width: 1024px) 15rem, 34vw"
-                className="aspect-[4/5] h-auto w-full object-cover object-[30%_center]"
-              />
-              <figcaption className="bg-white px-3 py-2 text-center font-display text-sm font-bold text-brand-900">
-                ¡Bienvenidos!
-              </figcaption>
-            </figure>
-          </Reveal>
         </div>
       </div>
     </section>
