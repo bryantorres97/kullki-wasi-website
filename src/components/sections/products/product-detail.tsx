@@ -1,6 +1,7 @@
 import { ArrowRight, Check, MessageCircle, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { Illustration, illustrationFor } from "@/components/brand/illustrations";
 import { RateSeal } from "@/components/brand/rate-seal";
 import { FaqSection } from "@/components/sections/faq-section";
@@ -21,6 +22,7 @@ import {
   keyFacts,
   primaryAction,
   productFigure,
+  productTitleTransition,
   termsEffectiveFrom,
 } from "@/lib/products";
 import { breadcrumbSchema, financialProductSchema } from "@/lib/seo/structured-data";
@@ -96,7 +98,13 @@ export function ProductDetail({
               ) : (
                 <Illustration name={illustrationFor(product.icon, "savings")} className="size-24" />
               )}
-              <h1 className="text-display-lg">{product.name}</h1>
+              <ViewTransition
+                name={productTitleTransition(product.href)}
+                share="morph"
+                default="none"
+              >
+                <h1 className="w-fit text-display-lg">{product.name}</h1>
+              </ViewTransition>
               {(product.tagline ?? product.summary) ? (
                 <p className="max-w-2xl text-body-lg text-white/90">
                   {product.tagline ?? product.summary}

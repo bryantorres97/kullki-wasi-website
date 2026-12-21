@@ -1,9 +1,10 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { Illustration, illustrationFor } from "@/components/brand/illustrations";
 import { Pill } from "@/components/ui/pill";
-import { productFigure } from "@/lib/products";
+import { productFigure, productTitleTransition } from "@/lib/products";
 import { cn } from "@/lib/utils/cn";
 import type { Product } from "@/types/domain/product";
 
@@ -67,7 +68,14 @@ export function ProductCard({
             href={product.href}
             className="group-hover:text-brand-700 after:absolute after:inset-0 focus-visible:outline-none"
           >
-            {product.name}
+            {/* Mismo nombre que el H1 de la ficha: el título viaja de la tarjeta a la cabecera. */}
+            <ViewTransition
+              name={productTitleTransition(product.href)}
+              share="morph"
+              default="none"
+            >
+              <span className="inline-block w-fit">{product.name}</span>
+            </ViewTransition>
           </Link>
         </Heading>
         {(product.tagline ?? product.summary) ? (

@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import type { Metadata, Viewport } from "next";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Footer } from "@/components/layout/footer";
@@ -56,7 +57,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         ) : null}
         <Header {...layout} />
         <main id="contenido" tabIndex={-1} className="flex-1 focus:outline-none">
-          {children}
+          {/* Fundido corto entre páginas; la cabecera queda fija (`site-header` en globals). */}
+          <ViewTransition>{children}</ViewTransition>
         </main>
         <Footer settings={layout.settings} navigation={layout.navigation} whatsapp={whatsapp} />
         {whatsapp ? <WhatsAppFab number={whatsapp.number} message={whatsapp.message} /> : null}

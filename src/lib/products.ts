@@ -46,6 +46,13 @@ export interface Figure {
 }
 
 /** Cifra del sello de un producto: la del editor (`figure`) o, en créditos, su tasa. */
+/**
+ * Nombre de la transición que lleva el título de una tarjeta de producto al H1 de su ficha.
+ * Sale de la URL, única entre categorías, y solo usa caracteres válidos en un `<custom-ident>`.
+ */
+export const productTitleTransition = (href: string) =>
+  `product-title${href.replace(/[^a-z0-9]+/gi, "-")}`;
+
 export function productFigure(product: Product): Figure | undefined {
   if (product.figure) {
     const match = /^\s*([\d.,]+)\s*(%|USD)?\s*$/.exec(product.figure);

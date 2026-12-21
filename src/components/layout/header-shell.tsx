@@ -22,6 +22,7 @@ export function HeaderShell({ children }: { children: ReactNode }) {
 
   return (
     <header
+      style={{ viewTransitionName: "site-header" }}
       data-scrolled={scrolled || undefined}
       className={cn(
         "group/header sticky top-0 z-40 bg-white transition-shadow duration-300",

@@ -297,6 +297,44 @@
   }
 }
 
+/*
+ * Transiciones entre páginas (`<ViewTransition>` de React). La cabecera no se mueve: es el
+ * punto fijo que dice que cambió el contenido. Los clics atraviesan el overlay para no
+ * perderse, y el título de producto que viaja de la tarjeta a la ficha (`.morph`) dura
+ * 400 ms con un leve desenfoque a mitad de camino.
+ */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+::view-transition-group(.morph) {
+  animation-duration: 400ms;
+}
+::view-transition-image-pair(.morph) {
+  animation-name: kw-via-blur;
+}
+@keyframes kw-via-blur {
+  30% {
+    filter: blur(3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 /* Contenedor y ritmo de sección */
 @utility shell {
   width: 100%;
