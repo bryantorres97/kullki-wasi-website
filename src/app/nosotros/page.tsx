@@ -12,7 +12,12 @@ import { MarkdownProse } from "@/components/ui/prose";
 import { SEPS_SEGMENT } from "@/config/institution";
 import { PHOTOS } from "@/config/photos";
 import { cachedYearsOfService } from "@/lib/clock";
-import { MORE_ABOUT, institutionalMetadata, loadAboutPage } from "@/lib/institutional-pages";
+import {
+  MORE_ABOUT,
+  historyChapters,
+  institutionalMetadata,
+  loadAboutPage,
+} from "@/lib/institutional-pages";
 import { withFallback } from "@/lib/strapi/fallback";
 import { getAgencies } from "@/services/agency.service";
 
@@ -127,18 +132,18 @@ export default async function AboutPage() {
         </section>
       ) : null}
 
-      {page.milestones.length ? (
-        <section aria-labelledby="trayectoria" className="bg-surface-50 section-y">
-          <div className="shell flex flex-col gap-12">
-            <SectionHeading
-              id="trayectoria"
-              eyebrow="Trayectoria"
-              title="Nuestra historia en el tiempo"
-            />
-            <Timeline milestones={page.milestones} />
-          </div>
-        </section>
-      ) : null}
+      <section aria-labelledby="trayectoria" className="bg-surface-50 section-y">
+        <div className="shell flex flex-col gap-12">
+          <SectionHeading
+            id="trayectoria"
+            eyebrow="Trayectoria"
+            title="Nuestra historia en el tiempo"
+          />
+          <Timeline
+            milestones={page.milestones.length ? page.milestones : historyChapters(years)}
+          />
+        </div>
+      </section>
 
       {page.video ? (
         <section aria-labelledby="video" className="section-y">

@@ -21,6 +21,8 @@ import {
   getRateSheets,
   getTransparencyPage,
 } from "@/services/transparency.service";
+import { FOUNDED_ON, SEPS_SEGMENT } from "@/config/institution";
+import type { Milestone } from "@/types/domain/institutional";
 import type { PageHeader, Seo } from "@/types/domain/shared";
 import type { DocumentSection } from "@/types/domain/transparency";
 
@@ -92,3 +94,37 @@ export const MORE_ABOUT: SubnavItem[] = [
 
 /** Las tarjetas «Conoce más» sin la página actual. */
 export const moreAboutExcept = (path: string) => MORE_ABOUT.filter((item) => item.href !== path);
+
+/**
+ * Capítulos de la historia mientras el CMS no tenga hitos (`milestones` vacío). Solo usan
+ * hechos que ya publica el texto de la historia en Strapi; el último sale de `FOUNDED_ON`
+ * y `SEPS_SEGMENT`, así que no envejece. En cuanto el equipo cargue sus hitos, mandan esos.
+ */
+export function historyChapters(yearsOfService: number): Milestone[] {
+  const founded = Number(FOUNDED_ON.slice(0, 4));
+  return [
+    {
+      year: founded - 1,
+      title: "Doce personas y una idea",
+      description:
+        "Dirigentes de los pueblos Chibuleo, Salasaca y Pilahuín se reúnen en Ambato, en casas y comunidades, para formar una cooperativa de ahorro y crédito.",
+    },
+    {
+      year: founded,
+      title: "Nace Kullki Wasi, «la casa de dinero»",
+      description: "En enero se crea la Cooperativa de Ahorro y Crédito Kullki Wasi Ltda.",
+    },
+    {
+      year: 2013,
+      title: "Bajo la Ley de Economía Popular y Solidaria",
+      description:
+        "La Superintendencia aprueba la adecuación del estatuto social a la ley (resolución SEPS-ROEPS-2013-000266).",
+    },
+    {
+      year: founded + yearsOfService,
+      title: `${yearsOfService} años, en el segmento ${SEPS_SEGMENT}`,
+      description:
+        "La cooperativa cumple los requerimientos de la Superintendencia de Economía Popular y Solidaria para su segmento, con el control de sus consejos de Administración y Vigilancia.",
+    },
+  ];
+}

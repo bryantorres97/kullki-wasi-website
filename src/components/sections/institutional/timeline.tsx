@@ -5,17 +5,18 @@ import type { Milestone } from "@/types/domain/institutional";
 
 /**
  * Hitos en una línea vertical. En escritorio alternan a izquierda y derecha del eje; en
- * móvil, una sola columna con el eje a la izquierda. El año va en píldora amarilla.
+ * móvil, una sola columna con el eje a la izquierda. El año va en píldora amarilla. Con
+ * movimiento permitido, el eje se dibuja al bajar y cada hito aparece al llegar a él.
  */
 export function Timeline({ milestones }: { milestones: readonly Milestone[] }) {
   if (milestones.length === 0) return null;
   return (
-    <ol className="relative flex flex-col gap-10 before:absolute before:inset-y-2 before:left-4 before:w-0.5 before:bg-brand-300 md:before:left-1/2 md:before:-translate-x-1/2">
+    <ol className="timeline relative flex flex-col gap-10 before:absolute before:inset-y-2 before:left-4 before:w-0.5 before:origin-top before:bg-brand-300 md:before:left-1/2 md:before:-translate-x-1/2">
       {milestones.map((m, i) => (
         <li
           key={`${m.year}-${m.title}`}
           className={cn(
-            "relative grid gap-3 pl-12 md:w-1/2 md:pl-0",
+            "timeline__item relative grid gap-3 pl-12 md:w-1/2 md:pl-0",
             i % 2 === 0 ? "md:pr-12 md:text-right" : "md:ml-auto md:pl-12",
           )}
         >

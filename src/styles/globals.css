@@ -335,6 +335,33 @@
   }
 }
 
+/* Línea de tiempo: el eje crece con el scroll y los hitos entran al cruzar la pantalla. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .timeline::before {
+      animation: kw-axis-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 60%;
+    }
+    .timeline__item {
+      animation: kw-milestone-in linear backwards;
+      animation-timeline: view();
+      animation-range: entry 10% entry 60%;
+    }
+  }
+}
+@keyframes kw-axis-draw {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes kw-milestone-in {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
 /* Contenedor y ritmo de sección */
 @utility shell {
   width: 100%;
