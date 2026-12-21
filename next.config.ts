@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 import type { RemotePattern } from "next/dist/shared/lib/image-config";
 
 /**
@@ -49,4 +50,13 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+/**
+ * `next dev` en Windows: Next lanza y destruye un proceso por cada cálculo de rutas estáticas de
+ * las fichas `[slug]`. Con el servidor abierto un buen rato, Windows deja de poder iniciarlos
+ * (salida 3221225794 = 0xC0000142, STATUS_DLL_INIT_FAILED) y esas páginas dan 500. Con hilos de
+ * trabajo no se crea ningún proceso nuevo. Solo en desarrollo: el build no cambia.
+ */
+export default function config(phase: string): NextConfig {
+  if (phase !== PHASE_DEVELOPMENT_SERVER || process.platform !== "win32") return nextConfig;
+  return { ...nextConfig, experimental: { ...nextConfig.experimental, workerThreads: true } };
+}
