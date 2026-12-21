@@ -6,6 +6,7 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { Turnstile, type TurnstileHandle } from "@/components/forms/turnstile";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
+import { FileInput } from "@/components/ui/file-input";
 import { Input, Textarea } from "@/components/ui/input";
 import { applyToJob, type FormState } from "@/lib/forms/actions";
 import { CV_FILE, fileError } from "@/lib/forms/schemas";
@@ -91,16 +92,14 @@ export function JobApplicationForm({
       </div>
 
       <Field label="Hoja de vida" required hint={CV_FILE.label} error={cvError ?? errors.cv}>
-        <Input
+        <FileInput
           name="cv"
-          type="file"
           required
           accept={CV_FILE.mime.join(",")}
           onChange={(e) => {
             const file = e.target.files?.[0];
             setCvError(file ? fileError(file, CV_FILE) : null);
           }}
-          className="file:mr-4 file:rounded-pill file:border-0 file:bg-brand-50 file:px-4 file:py-1.5 file:font-display file:text-sm file:font-semibold file:text-brand-700"
         />
       </Field>
 
