@@ -211,7 +211,16 @@ function SlidePicture({ slide, priority }: { slide: Slide; priority: boolean }) 
 
   return (
     <picture>
-      {mobile ? <source media="(max-width: 639px)" srcSet={mobile.srcSet} /> : null}
+      {/* Con sus medidas, el navegador reserva la proporción de la versión móvil (suele ser
+          cuadrada) y el carrusel no salta al cargarla. */}
+      {mobile ? (
+        <source
+          media="(max-width: 639px)"
+          srcSet={mobile.srcSet}
+          width={mobile.width}
+          height={mobile.height}
+        />
+      ) : null}
       <img {...desktop} alt={desktop.alt} className="block h-auto w-full" />
     </picture>
   );

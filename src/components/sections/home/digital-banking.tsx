@@ -1,9 +1,20 @@
-import { ArrowRight, ArrowUpRight, Bell, QrCode, Send, Wallet } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Bell,
+  CheckCircle2,
+  Home,
+  QrCode,
+  Send,
+  Wallet,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/logo";
 import { MountainLines } from "@/components/brand/mountain-lines";
 import { AppStoreButtons } from "@/components/brand/social";
+import { PlayOnView } from "@/components/motion/play-on-view";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { resolveIcon } from "@/lib/icons";
@@ -11,7 +22,7 @@ import type { Feature, Image as CmsImage, Link as CmsLink } from "@/types/domain
 
 /**
  * Kullki Online + App. El teléfono es CSS: si el CMS tiene capturas (`appScreens`) se muestra
- * la primera dentro; si no, una pantalla esquemática sin cifras (no se inventa un saldo).
+ * la primera dentro; si no, un recorrido esquemático sin cifras (no se inventa un saldo).
  */
 export function DigitalBanking({
   features,
@@ -106,26 +117,74 @@ export function PhoneMockup({ screen }: { screen?: CmsImage }) {
         {screen ? (
           <Image src={screen.src} alt="" fill sizes="288px" className="object-cover" />
         ) : (
-          <SchematicScreen />
+          <PlayOnView className="phone-tour absolute inset-0">
+            <HomeScreen />
+            <TransferScreen />
+            <QrScreen />
+          </PlayOnView>
         )}
       </div>
     </div>
   );
 }
 
-/** Pantalla esquemática de la app: estructura reconocible, sin datos que parezcan reales. */
-function SchematicScreen() {
+/*
+ * Pantallas esquemáticas de la app: estructura reconocible, sin datos que parezcan reales
+ * (ni saldos ni nombres). Sin capturas del CMS pasan una vez —inicio, transferir, pagar con
+ * QR y de vuelta al inicio— en menos de 5 s al entrar en pantalla (`.phone-tour`).
+ */
+
+function Screen({
+  title,
+  tab,
+  children,
+}: {
+  title?: string;
+  /** Pestaña activa de la barra inferior: inicio, transferir, QR o cuentas. */
+  tab: number;
+  children: ReactNode;
+}) {
+  return (
+    <div className="absolute inset-0 flex flex-col gap-4 bg-surface-50 px-4 pt-10 pb-4">
+      <div className="flex items-center justify-between">
+        {title ? (
+          <span className="font-display text-sm font-bold text-ink">{title}</span>
+        ) : (
+          <Logo shape="mark" className="h-7 w-auto" title="" />
+        )}
+        <Bell className="size-5 text-ink-muted" />
+      </div>
+      {children}
+      <TabBar active={tab} />
+    </div>
+  );
+}
+
+function TabBar({ active }: { active: number }) {
+  return (
+    <div className="mt-auto flex justify-around rounded-md bg-white py-2 shadow-card">
+      {[Home, Send, QrCode, Wallet].map((Icon, i) => (
+        <Icon
+          key={i}
+          className={i === active ? "size-4 text-brand-600" : "size-4 text-surface-400"}
+        />
+      ))}
+    </div>
+  );
+}
+
+const Bar = ({ className }: { className: string }) => (
+  <span className={`block h-1.5 rounded-pill ${className}`} />
+);
+
+function HomeScreen() {
   const actions = [
     { icon: Send, label: "Transferir" },
     { icon: QrCode, label: "Pagar QR" },
     { icon: Wallet, label: "Cuentas" },
   ];
   return (
-    <div className="flex h-full flex-col gap-4 bg-surface-50 px-4 pt-10 pb-4">
-      <div className="flex items-center justify-between">
-        <Logo shape="mark" className="h-7 w-auto" title="" />
-        <Bell className="size-5 text-ink-muted" />
-      </div>
+    <Screen tab={0}>
       <div className="flex flex-col gap-2 rounded-lg bg-brand-900 p-4 text-white">
         <span className="text-[0.6875rem] text-white/75">Saldo disponible</span>
         <span className="flex gap-1.5">
@@ -133,7 +192,7 @@ function SchematicScreen() {
             <span key={i} className="size-2.5 rounded-full bg-accent-500" />
           ))}
         </span>
-        <span className="mt-2 h-1.5 w-16 rounded-pill bg-white/30" />
+        <Bar className="mt-2 w-16 bg-white/30" />
       </div>
       <div className="grid grid-cols-3 gap-2">
         {actions.map(({ icon: Icon, label }) => (
@@ -151,12 +210,65 @@ function SchematicScreen() {
           <span key={i} className="flex items-center gap-2">
             <span className="size-7 rounded-full bg-brand-50" />
             <span className="flex flex-1 flex-col gap-1">
-              <span className="h-1.5 w-3/4 rounded-pill bg-surface-200" />
-              <span className="h-1.5 w-1/2 rounded-pill bg-surface-100" />
+              <Bar className="w-3/4 bg-surface-200" />
+              <Bar className="w-1/2 bg-surface-100" />
             </span>
           </span>
         ))}
       </div>
-    </div>
+    </Screen>
+  );
+}
+
+function TransferScreen() {
+  return (
+    <Screen title="Transferir" tab={1}>
+      {["Desde", "Para"].map((label) => (
+        <div key={label} className="flex flex-col gap-2 rounded-md bg-white p-3 shadow-card">
+          <span className="text-[0.625rem] font-semibold text-ink-muted">{label}</span>
+          <span className="flex items-center gap-2">
+            <span className="size-7 rounded-full bg-brand-100" />
+            <Bar className="w-2/3 bg-surface-200" />
+          </span>
+        </div>
+      ))}
+      <div className="flex flex-col items-center gap-2 rounded-md bg-white p-4 shadow-card">
+        <span className="text-[0.625rem] font-semibold text-ink-muted">Monto</span>
+        <span className="flex gap-1.5">
+          {Array.from({ length: 4 }, (_, i) => (
+            <span key={i} className="size-2.5 rounded-full bg-brand-600" />
+          ))}
+        </span>
+      </div>
+      <span className="rounded-pill bg-brand-600 py-2 text-center text-[0.6875rem] font-bold text-white">
+        Continuar
+      </span>
+    </Screen>
+  );
+}
+
+/** Retícula de un QR de juguete: módulos fijos, no codifica nada. */
+const QR_MODULES = ["1110111", "1010101", "1110111", "0001000", "1101011", "0110110", "1011101"];
+
+function QrScreen() {
+  return (
+    <Screen title="Pagar con QR" tab={2}>
+      <div className="flex flex-col items-center gap-3 rounded-lg bg-white p-5 shadow-card">
+        <span className="relative grid grid-cols-7 gap-1 rounded-md border-4 border-brand-600 p-2">
+          {QR_MODULES.join("")
+            .split("")
+            .map((on, i) => (
+              <span key={i} className={on === "1" ? "size-3 rounded-[2px] bg-ink" : "size-3"} />
+            ))}
+          <span className="phone-tour__scan absolute inset-x-1 top-1 h-0.5 rounded-pill bg-accent-500" />
+        </span>
+        <span className="text-[0.6875rem] font-semibold text-ink">Escanea el código</span>
+        <Bar className="w-2/3 bg-surface-200" />
+      </div>
+      <div className="flex items-center gap-2 rounded-md bg-brand-50 p-3">
+        <CheckCircle2 className="size-5 text-brand-600" />
+        <Bar className="w-1/2 bg-brand-100" />
+      </div>
+    </Screen>
   );
 }
