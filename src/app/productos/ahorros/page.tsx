@@ -8,6 +8,7 @@ import {
   SavingsAccount,
   SavingsSelector,
 } from "@/components/sections/products/savings-account";
+import { SavingsFinder } from "@/components/sections/products/savings-finder";
 import { PHOTOS } from "@/config/photos";
 import { categoryMetadata, loadCategoryPage, loadProducts } from "@/lib/product-pages";
 
@@ -37,6 +38,7 @@ export default async function SavingsPage() {
 
       {products.length ? (
         <>
+          <SavingsFinder products={products} />
           <SavingsSelector products={products} />
           {products.map((product, i) =>
             isKids(product.audience) ? (
