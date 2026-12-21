@@ -5,11 +5,11 @@ import { FaqSection } from "@/components/sections/faq-section";
 import { CategoryIntro, EmptyCatalog } from "@/components/sections/products/category-intro";
 import {
   CompareTable,
-  CreditCard,
   CreditHeaderFigures,
   ProcessTimeline,
   RatesNote,
 } from "@/components/sections/products/credit-components";
+import { CreditGoalPicker } from "@/components/sections/products/credit-goal-picker";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { PHOTOS } from "@/config/photos";
 import { categoryMetadata, loadCategoryPage, loadProducts } from "@/lib/product-pages";
@@ -56,13 +56,7 @@ export default async function CreditsPage() {
               eyebrow="Nuestros créditos"
               title="Financiamiento a la medida de tu proyecto"
             />
-            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {products.map((product) => (
-                <li key={product.slug}>
-                  <CreditCard product={product} />
-                </li>
-              ))}
-            </ul>
+            <CreditGoalPicker products={products} />
           </div>
         </section>
       ) : (
