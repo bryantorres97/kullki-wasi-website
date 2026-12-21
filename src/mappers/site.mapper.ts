@@ -19,6 +19,7 @@ import type {
   SocialLink,
   SocialNetwork,
 } from "@/types/domain/site";
+import { publishedText } from "@/lib/legal";
 import { compact, liveHref, mapFeature, mapLinks, mapSeo } from "./shared.mapper";
 
 const NETWORKS: readonly SocialNetwork[] = [
@@ -95,7 +96,7 @@ export function mapSiteSettings(raw: StrapiSiteSettings): SiteSettings {
     whatsapp: optionalText(raw.whatsapp)?.replace(/\D/g, "") || undefined,
     email: optionalText(raw.email) ?? EMAIL,
     address: optionalText(raw.address),
-    schedule: optionalText(raw.schedule),
+    schedule: publishedText(optionalText(raw.schedule)),
     social: social.length ? social : FALLBACK_SOCIAL,
     kullkiOnlineUrl: optionalText(raw.kullkiOnlineUrl),
     appStoreUrl: optionalText(raw.appStoreUrl),

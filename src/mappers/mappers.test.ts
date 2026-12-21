@@ -184,6 +184,14 @@ describe("mapeos con reglas propias", () => {
     expect(settings.announcement).toEqual({ text: "Aviso", href: undefined });
   });
 
+  it("un horario con la marca de la semilla no se publica", () => {
+    const draft = mapSiteSettings({ schedule: "Lunes a viernes (TODO-CONTENIDO: confirmar)" } as never);
+    expect(draft.schedule).toBeUndefined();
+    expect(mapSiteSettings({ schedule: "Lunes a viernes 08:00-17:00" } as never).schedule).toBe(
+      "Lunes a viernes 08:00-17:00",
+    );
+  });
+
   it("una iniciativa lleva sus puntos clave, imagen y enlace; un enlace sin destino se descarta", () => {
     const page = mapSocialResponsibilityPage({
       id: 1,

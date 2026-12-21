@@ -34,7 +34,7 @@ export function QuickActions({ kullkiOnline }: { kullkiOnline: CmsLink }) {
     },
     {
       label: "Encuentra una agencia",
-      hint: "Horarios y ubicación",
+      hint: "Direcciones y teléfonos",
       href: "/agencias",
       external: false,
       icon: MapPin,
@@ -74,7 +74,7 @@ export function QuickActions({ kullkiOnline }: { kullkiOnline: CmsLink }) {
 function ActionLink({ action }: { action: Action }) {
   const Icon = action.icon;
   const className =
-    "group flex h-full items-center gap-4 rounded-lg bg-white p-5 shadow-card transition-colors hover:bg-brand-50 focus-visible:focus-ring lg:rounded-none lg:shadow-none";
+    "group relative flex h-full items-center gap-4 rounded-lg bg-white p-5 shadow-card transition-colors hover:bg-brand-50 focus-visible:focus-ring lg:rounded-none lg:shadow-none";
   const content = (
     <>
       <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700 transition-[background-color,color,transform] duration-300 ease-out-soft group-hover:scale-110 group-hover:-rotate-6 group-hover:bg-brand-600 group-hover:text-white">
