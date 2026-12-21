@@ -1,7 +1,7 @@
-import { ArrowRight, Check, MessageCircle, Phone, PiggyBank } from "lucide-react";
+import { ArrowRight, Check, MessageCircle, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { IconBadge } from "@/components/brand/icon-badge";
+import { Illustration, illustrationFor } from "@/components/brand/illustrations";
 import { RateSeal } from "@/components/brand/rate-seal";
 import { FaqSection } from "@/components/sections/faq-section";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -16,7 +16,6 @@ import { Breadcrumbs, Skeleton } from "@/components/ui/misc";
 import { MarkdownProse } from "@/components/ui/prose";
 import { PHONES } from "@/config/institution";
 import { formatDate } from "@/lib/format";
-import { resolveIcon } from "@/lib/icons";
 import {
   KIND_LABEL,
   keyFacts,
@@ -53,7 +52,6 @@ export function ProductDetail({
   const figure = productFigure(product);
   const facts = keyFacts(product);
   const effectiveFrom = termsEffectiveFrom(product);
-  const Icon = resolveIcon(product.icon, PiggyBank);
   const hasBody =
     !!product.description ||
     product.benefits.length > 0 ||
@@ -96,7 +94,7 @@ export function ProductDetail({
                   />
                 </span>
               ) : (
-                <IconBadge icon={Icon} size="lg" />
+                <Illustration name={illustrationFor(product.icon, "savings")} className="size-24" />
               )}
               <h1 className="text-display-lg">{product.name}</h1>
               {(product.tagline ?? product.summary) ? (

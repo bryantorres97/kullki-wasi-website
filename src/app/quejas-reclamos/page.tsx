@@ -1,7 +1,7 @@
-import { BookOpen, CheckCircle2, ClipboardList, ExternalLink, Scale } from "lucide-react";
+import { CheckCircle2, ClipboardList, ExternalLink, Scale } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { IconBadge } from "@/components/brand/icon-badge";
+import { Illustration, illustrationFor } from "@/components/brand/illustrations";
 import { NEW_TAB } from "@/components/layout/nav-link";
 import { PageHeader } from "@/components/layout/page-header";
 import { ComplaintFormEmbedLazy } from "@/components/sections/complaints/complaint-form-embed-lazy";
@@ -9,7 +9,6 @@ import { SectionHeading } from "@/components/sections/section-heading";
 import { Pill } from "@/components/ui/pill";
 import { MarkdownProse } from "@/components/ui/prose";
 import { COMPLAINTS_FORM_URL } from "@/config/institution";
-import { resolveIcon } from "@/lib/icons";
 import { institutionalMetadata } from "@/lib/institutional-pages";
 import { withFallback } from "@/lib/strapi/fallback";
 import { mapComplaintsPage } from "@/mappers/support.mapper";
@@ -153,7 +152,10 @@ export default async function ComplaintsPage() {
                     key={channel.title}
                     className="flex flex-col gap-3 rounded-lg border border-surface-200 bg-white p-6"
                   >
-                    <IconBadge icon={resolveIcon(channel.icon, BookOpen)} size="sm" />
+                    <Illustration
+                      name={illustrationFor(channel.icon, "support")}
+                      className="size-16"
+                    />
                     <h3 className="font-display text-lg font-bold text-ink">{channel.title}</h3>
                     {channel.description ? (
                       <p className="text-sm break-words text-ink-muted">{channel.description}</p>

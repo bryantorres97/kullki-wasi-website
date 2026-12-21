@@ -1,6 +1,6 @@
-import { ArrowRight, type LucideIcon } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { IconBadge } from "@/components/brand/icon-badge";
+import { Illustration, type IllustrationName } from "@/components/brand/illustrations";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { cn } from "@/lib/utils/cn";
 
@@ -8,7 +8,7 @@ export interface SubnavItem {
   title: string;
   description: string;
   href: string;
-  icon: LucideIcon;
+  illustration: IllustrationName;
 }
 
 /** Tarjetas de navegación al final de una sección («Conoce más de la cooperativa»). */
@@ -38,7 +38,10 @@ export function SubnavCards({
                 href={item.href}
                 className="group flex h-full flex-col gap-4 rounded-lg border border-surface-200 bg-white p-6 transition-[transform,box-shadow,border-color] duration-300 ease-out-soft hover:-translate-y-1 hover:border-brand-300 hover:shadow-card focus-visible:focus-ring"
               >
-                <IconBadge icon={item.icon} size="sm" />
+                <Illustration
+                  name={item.illustration}
+                  className="size-16 transition-transform duration-300 ease-out-soft group-hover:-translate-y-1"
+                />
                 <span className="font-display text-lg font-bold text-ink group-hover:text-brand-700">
                   {item.title}
                 </span>

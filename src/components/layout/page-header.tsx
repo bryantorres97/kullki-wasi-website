@@ -53,7 +53,11 @@ export function PageHeader({ header, crumbs, variant, fallbackPoster, aside }: P
       {dark ? (
         <>
           <PosterImage poster={poster} />
-          <span aria-hidden className="absolute inset-0 -z-10 bg-brand-900/70" />
+          {/* Un solo tono a distinta opacidad: denso bajo el texto, ligero donde están las personas. */}
+          <span
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-brand-900/75 lg:bg-transparent lg:bg-linear-to-r lg:from-brand-900/90 lg:via-brand-900/65 lg:to-brand-900/20"
+          />
         </>
       ) : (
         <MountainLines className="pointer-events-none absolute -right-12 bottom-0 -z-10 w-[min(70vw,560px)] text-brand-100" />
@@ -98,11 +102,11 @@ function PosterImage({ poster }: { poster: CmsImage | { src: StaticImageData; al
       alt=""
       fill
       priority
-      // Es el LCP de las páginas internas. Bajo el velo del 70 % no se nota ni la calidad 50
-      // ni que en móvil se pida algo más pequeño que la pantalla (las fotos con mucha textura
-      // —granos, tejidos— pesaban más de 200 KB a 1200 px).
+      // Es el LCP de las páginas internas. En móvil el velo es uniforme y basta una imagen
+      // más pequeña que la pantalla; en escritorio el lado derecho queda casi descubierto,
+      // así que la calidad sube a 75.
       sizes="(max-width: 768px) 60vw, 100vw"
-      quality={50}
+      quality={75}
       className="-z-20 object-cover"
     />
   );

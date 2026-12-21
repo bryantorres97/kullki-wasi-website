@@ -1,4 +1,4 @@
-// Fotografía provisional de Unsplash (ver docs/IMAGE-CREDITS.md). Se reemplaza por fotos
+// Fotografía provisional: de Unsplash o del material de marca (ver docs/IMAGE-CREDITS.md). Se reemplaza por fotos
 // propias de socios antes del lanzamiento; los componentes consumen solo estas claves.
 
 import heroMujerTrajeAndino from "../../public/images/unsplash/hero-mujer-traje-andino.webp";
@@ -13,6 +13,7 @@ import productoEmprendedorComedor from "../../public/images/unsplash/producto-em
 import productoTiendaBarrio from "../../public/images/unsplash/producto-tienda-barrio.webp";
 import educacionManosTejido from "../../public/images/unsplash/educacion-manos-tejido.webp";
 import educacionMercadoGranos from "../../public/images/unsplash/educacion-mercado-granos.webp";
+import ahorroFamiliaAlcancia from "../../public/images/brand-photos/ahorro-familia-alcancia.webp";
 
 export const PHOTOS = {
   heroMujerTrajeAndino: {
@@ -69,6 +70,12 @@ export const PHOTOS = {
     src: educacionManosTejido,
     alt: "Manos tejiendo fibra de paja",
     author: "Wei-Cheng Wu",
+  },
+  /** Material de marca de la cooperativa (`resources/images/ahorro hormiguita cover.jpg`). */
+  ahorroFamiliaAlcancia: {
+    src: ahorroFamiliaAlcancia,
+    alt: "Manos que meten una moneda en una alcancía verde",
+    author: "Kullki Wasi",
   },
   educacionMercadoGranos: {
     src: educacionMercadoGranos,

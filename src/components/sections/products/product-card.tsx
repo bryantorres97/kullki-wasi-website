@@ -1,9 +1,8 @@
-import { ArrowRight, PiggyBank } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { IconBadge } from "@/components/brand/icon-badge";
+import { Illustration, illustrationFor } from "@/components/brand/illustrations";
 import { Pill } from "@/components/ui/pill";
-import { resolveIcon } from "@/lib/icons";
 import { productFigure } from "@/lib/products";
 import { cn } from "@/lib/utils/cn";
 import type { Product } from "@/types/domain/product";
@@ -21,7 +20,6 @@ export function ProductCard({
   headingLevel?: 2 | 3;
 }) {
   const figure = productFigure(product);
-  const Icon = resolveIcon(product.icon, PiggyBank);
   const Heading = `h${headingLevel}` as const;
 
   return (
@@ -50,7 +48,10 @@ export function ProductCard({
           />
         ) : (
           <span className="absolute inset-0 flex items-center justify-center bg-glow">
-            <IconBadge icon={Icon} size="lg" />
+            <Illustration
+              name={illustrationFor(product.icon, "savings")}
+              className="size-28 transition-transform duration-500 ease-out-soft group-hover:scale-105"
+            />
           </span>
         )}
         {figure ? (

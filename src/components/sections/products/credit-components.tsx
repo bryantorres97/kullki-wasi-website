@@ -1,7 +1,7 @@
-import { ArrowRight, Calculator, HandCoins } from "lucide-react";
+import { ArrowRight, Calculator } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { IconSeal } from "@/components/brand/icon-seal";
+import { Illustration, illustrationFor } from "@/components/brand/illustrations";
 import { RateSeal } from "@/components/brand/rate-seal";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Button } from "@/components/ui/button";
@@ -64,7 +64,7 @@ export function CreditCard({ product }: { product: Product }) {
           />
         ) : (
           <span className="absolute inset-0 flex items-center justify-center bg-glow">
-            <IconSeal icon={resolveIcon(product.icon, HandCoins)} />
+            <Illustration name={illustrationFor(product.icon, "coins")} className="size-28" />
           </span>
         )}
         {terms ? (

@@ -1,7 +1,6 @@
-import { BookOpen } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { IconBadge } from "@/components/brand/icon-badge";
+import { Illustration, illustrationFor } from "@/components/brand/illustrations";
 import { PageHeader } from "@/components/layout/page-header";
 import { CountUp } from "@/components/motion/count-up";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
@@ -13,7 +12,6 @@ import { MarkdownProse } from "@/components/ui/prose";
 import { SEPS_SEGMENT } from "@/config/institution";
 import { PHOTOS } from "@/config/photos";
 import { cachedYearsOfService } from "@/lib/clock";
-import { resolveIcon } from "@/lib/icons";
 import { MORE_ABOUT, institutionalMetadata, loadAboutPage } from "@/lib/institutional-pages";
 import { withFallback } from "@/lib/strapi/fallback";
 import { getAgencies } from "@/services/agency.service";
@@ -110,9 +108,12 @@ export default async function AboutPage() {
                 <Reveal
                   as="li"
                   key={value.title}
-                  className="flex gap-4 rounded-lg border border-surface-200 p-6"
+                  className="group flex items-center gap-4 rounded-lg border border-surface-200 p-5 transition-colors hover:border-brand-300 hover:bg-brand-50"
                 >
-                  <IconBadge icon={resolveIcon(value.icon, BookOpen)} size="sm" />
+                  <Illustration
+                    name={illustrationFor(value.icon, "community")}
+                    className="size-16"
+                  />
                   <div className="flex flex-col gap-1">
                     <h3 className="font-display text-lg font-bold text-ink">{value.title}</h3>
                     {value.description ? (

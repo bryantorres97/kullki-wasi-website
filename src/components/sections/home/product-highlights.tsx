@@ -1,12 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { IconSeal, SealGlow } from "@/components/brand/icon-seal";
+import { Illustration, illustrationFor } from "@/components/brand/illustrations";
+import { SealGlow } from "@/components/brand/icon-seal";
 import { RateSeal } from "@/components/brand/rate-seal";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { splitFigure } from "@/lib/home";
-import { resolveIcon } from "@/lib/icons";
 import { cn } from "@/lib/utils/cn";
 import type { ProductHighlight } from "@/types/domain/home";
 
@@ -130,7 +130,10 @@ function SmallCard({ product }: { product: ProductHighlight }) {
       )}
     >
       <SealGlow />
-      <IconSeal icon={resolveIcon(product.icon)} />
+      <Illustration
+        name={illustrationFor(product.icon, "savings")}
+        className="size-28 transition-transform duration-300 ease-out-soft group-hover:-translate-y-1"
+      />
       <h3 className="mt-6 font-display text-xl font-bold text-ink">
         <Link href={product.href} className={coverLink}>
           {product.title}

@@ -42,8 +42,10 @@ export default async function GovernancePage() {
         <section aria-labelledby="mensaje-gerencia" className="section-y">
           <div className="shell grid items-start gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
             <div className="flex flex-col items-start gap-4">
+              {/* 6:7 con anclaje arriba deja fuera la placa con el nombre que trae la foto;
+                  el nombre ya va debajo como texto. */}
               {page.manager.photo ? (
-                <div className="relative aspect-[4/5] w-full max-w-sm overflow-hidden rounded-xl bg-brand-50">
+                <div className="relative aspect-[6/7] w-full max-w-sm overflow-hidden rounded-xl bg-glow">
                   <Image
                     src={page.manager.photo.src}
                     alt={page.manager.photo.alt}

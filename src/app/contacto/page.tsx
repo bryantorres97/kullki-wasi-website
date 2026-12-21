@@ -2,6 +2,7 @@ import { ArrowRight, ExternalLink, MapPin, MessageCircle } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Illustration, illustrationFor } from "@/components/brand/illustrations";
 import { IconBadge } from "@/components/brand/icon-badge";
 import { NEW_TAB } from "@/components/layout/nav-link";
 import { PageHeader } from "@/components/layout/page-header";
@@ -11,7 +12,6 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/misc";
 import { EMAIL, HEADQUARTERS, PHONES } from "@/config/institution";
 import { linkifyContact } from "@/lib/contact";
-import { resolveIcon } from "@/lib/icons";
 import { institutionalMetadata } from "@/lib/institutional-pages";
 import { withFallback } from "@/lib/strapi/fallback";
 import { resolveWhatsapp, whatsappHref } from "@/lib/whatsapp";
@@ -71,7 +71,7 @@ export default async function ContactPage() {
           <ul className="flex flex-col gap-6">
             {channels.map((channel) => (
               <li key={channel.title} className="flex items-start gap-4">
-                <IconBadge icon={resolveIcon(channel.icon, MessageCircle)} className="shrink-0" />
+                <Illustration name={illustrationFor(channel.icon, "support")} className="size-16" />
                 <div className="flex min-w-0 flex-col gap-1">
                   <h3 className="font-display font-bold text-ink">{channel.title}</h3>
                   <p className="text-ink-muted">

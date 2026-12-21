@@ -2,8 +2,9 @@ import { ArrowRight, HandHeart, Leaf } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Illustration, illustrationFor } from "@/components/brand/illustrations";
 import { IconBadge } from "@/components/brand/icon-badge";
-import { IconSeal, SealGlow } from "@/components/brand/icon-seal";
+import { SealGlow } from "@/components/brand/icon-seal";
 import { MountainLines } from "@/components/brand/mountain-lines";
 import { PageHeader } from "@/components/layout/page-header";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
@@ -39,7 +40,7 @@ export default async function SocialResponsibilityPage() {
           { name: "Nosotros", path: "/nosotros" },
           { name: page.header.title, path: PATH },
         ]}
-        fallbackPoster={PHOTOS.nosotrosMadreEHija}
+        fallbackPoster={PHOTOS.nosotrosAdultaMayor}
       />
 
       {page.programs.length ? (
@@ -55,10 +56,10 @@ export default async function SocialResponsibilityPage() {
                 <Reveal
                   as="li"
                   key={p.title}
-                  className="relative isolate flex flex-col items-center overflow-hidden rounded-lg border border-surface-200 bg-white px-6 pt-10 pb-8 text-center"
+                  className="group relative isolate flex flex-col items-center overflow-hidden rounded-lg border border-surface-200 bg-white px-6 pt-10 pb-8 text-center"
                 >
                   <SealGlow />
-                  <IconSeal icon={resolveIcon(p.icon, HandHeart)} />
+                  <Illustration name={illustrationFor(p.icon, "heart")} className="size-28" />
                   <h3 className="mt-6 font-display text-xl font-bold text-ink">{p.title}</h3>
                   {p.description ? (
                     <p className="mt-2 max-w-xs text-sm text-ink-muted">{p.description}</p>

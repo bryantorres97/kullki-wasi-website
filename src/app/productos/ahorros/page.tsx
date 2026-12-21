@@ -32,7 +32,7 @@ export default async function SavingsPage() {
           { name: "Productos", path: "/productos" },
           { name: page.header.title, path: PATH },
         ]}
-        fallbackPoster={PHOTOS.nosotrosMadreEHija}
+        fallbackPoster={PHOTOS.ahorroFamiliaAlcancia}
       />
 
       {products.length ? (

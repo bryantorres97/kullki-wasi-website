@@ -1,4 +1,3 @@
-import { Briefcase, HandHeart, Landmark } from "lucide-react";
 import type { Metadata } from "next";
 import type { SubnavItem } from "@/components/sections/institutional/subnav-cards";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -75,19 +74,19 @@ export const MORE_ABOUT: SubnavItem[] = [
     title: "Gobernanza",
     description: "Mensaje de la gerencia, órganos de gobierno y documentos institucionales.",
     href: "/nosotros/gobernanza",
-    icon: Landmark,
+    illustration: "house",
   },
   {
     title: "Responsabilidad social y ambiental",
     description: "Nuestro compromiso con las comunidades y el ambiente.",
     href: "/nosotros/responsabilidad-social",
-    icon: HandHeart,
+    illustration: "heart",
   },
   {
     title: "Trabaja con nosotros",
     description: "Vacantes abiertas y cómo postular.",
     href: "/nosotros/trabaja-con-nosotros",
-    icon: Briefcase,
+    illustration: "community",
   },
 ];
 

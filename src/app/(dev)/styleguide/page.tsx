@@ -9,6 +9,7 @@ import { CosedeBadge, SepsBadge } from "@/components/brand/badges";
 import { Eyebrow } from "@/components/brand/eyebrow";
 import { Hormiguita } from "@/components/brand/hormiguita";
 import { IconBadge } from "@/components/brand/icon-badge";
+import { ILLUSTRATIONS, Illustration } from "@/components/brand/illustrations";
 import { Logo } from "@/components/brand/logo";
 import { MountainLines } from "@/components/brand/mountain-lines";
 import { RateSeal } from "@/components/brand/rate-seal";
@@ -633,6 +634,20 @@ export default function StyleguidePage() {
         <Demo label="Líneas de montaña" className="block">
           <MountainLines className="w-full max-w-md text-brand-300" />
         </Demo>
+      </Section>
+
+      <Section id="ilustraciones" title="Ilustraciones">
+        <ul className="grid grid-cols-3 gap-6 sm:grid-cols-6">
+          {ILLUSTRATIONS.map((name) => (
+            <li
+              key={name}
+              className="group flex flex-col items-center gap-2 text-caption text-ink-muted"
+            >
+              <Illustration name={name} />
+              {name}
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section id="bandas" title="Bandas y patrones">

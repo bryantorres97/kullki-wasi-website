@@ -1,11 +1,4 @@
-import {
-  ArrowRight,
-  Calculator,
-  ExternalLink,
-  GraduationCap,
-  Laptop,
-  PiggyBank,
-} from "lucide-react";
+import { ArrowRight, ExternalLink, GraduationCap } from "lucide-react";
 import type { Metadata } from "next";
 import { IconBadge } from "@/components/brand/icon-badge";
 import { Hormiguita } from "@/components/brand/hormiguita";
@@ -15,7 +8,7 @@ import { ContactCenterCallout } from "@/components/sections/contact-center-callo
 import { BudgetPlanner } from "@/components/sections/education/budget-planner";
 import { SecurityGuides } from "@/components/sections/education/security-guides";
 import { FaqSection } from "@/components/sections/faq-section";
-import { SubnavCards } from "@/components/sections/institutional/subnav-cards";
+import { SubnavCards, type SubnavItem } from "@/components/sections/institutional/subnav-cards";
 import { SealCards } from "@/components/sections/seal-cards";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { StepCard } from "@/components/sections/step-card";
@@ -38,24 +31,24 @@ const loadPage = () =>
 
 export const generateMetadata = (): Promise<Metadata> => institutionalMetadata(loadPage, PATH);
 
-const NEXT_STEPS = [
+const NEXT_STEPS: SubnavItem[] = [
   {
     title: "Simuladores",
     description: "Calcula la cuota de tu crédito o el rendimiento de tu inversión.",
     href: "/simuladores",
-    icon: Calculator,
+    illustration: "growth",
   },
   {
     title: "Cuentas de ahorro",
     description: "Elige la cuenta que mejor se adapta a tus metas.",
     href: "/productos/ahorros",
-    icon: PiggyBank,
+    illustration: "savings",
   },
   {
     title: "Kullki Online",
     description: "Tus cuentas y operaciones desde la web.",
     href: "/kullki-online",
-    icon: Laptop,
+    illustration: "phone",
   },
 ];
 

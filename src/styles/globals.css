@@ -188,6 +188,34 @@
   }
 }
 
+/*
+ * Ilustraciones de marca (`Illustration`). El acento amarillo sube con el hover o el foco de
+ * la tarjeta y cada pieza entra al aparecer en pantalla. Solo con movimiento permitido; la
+ * entrada es decorativa y usa animación ligada al scroll sin reserva en JS (mejora progresiva).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .illo [data-accent] {
+    transition: translate 300ms var(--ease-out-soft);
+  }
+  .group:is(:hover, :focus-within) .illo [data-accent] {
+    translate: 0 -4px;
+  }
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .illo {
+      animation: kw-illo-in linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes kw-illo-in {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+
 /* Contenedor y ritmo de sección */
 @utility shell {
   width: 100%;

@@ -3,7 +3,7 @@
 import { ArrowRight, CalendarClock, Eye, FileText, Search } from "lucide-react";
 import Link from "next/link";
 import { useDeferredValue, useState } from "react";
-import { IconBadge } from "@/components/brand/icon-badge";
+import { Illustration, illustrationFor } from "@/components/brand/illustrations";
 import { Input } from "@/components/ui/input";
 import {
   directDocument,
@@ -13,7 +13,6 @@ import {
   searchDocuments,
   subcategoryCountLabel,
 } from "@/lib/documents";
-import { resolveIcon } from "@/lib/icons";
 import { cn } from "@/lib/utils/cn";
 import type { DocumentCategory } from "@/types/domain/transparency";
 import { DocumentLink } from "./document-link";
@@ -24,7 +23,10 @@ const CARD =
 function CardBody({ category }: { category: DocumentCategory }) {
   return (
     <>
-      <IconBadge icon={resolveIcon(category.icon, FileText)} size="sm" />
+      <Illustration
+        name={illustrationFor(category.icon, "document")}
+        className="size-16 transition-transform duration-300 ease-out-soft group-hover:-rotate-3"
+      />
       <span className="font-display text-lg font-bold text-ink group-hover:text-brand-700">
         {category.title}
       </span>

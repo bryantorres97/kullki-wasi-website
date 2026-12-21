@@ -44,7 +44,7 @@ export default async function CreditsPage() {
           { name: "Productos", path: "/productos" },
           { name: page.header.title, path: PATH },
         ]}
-        fallbackPoster={PHOTOS.productoEmprendedorComedor}
+        fallbackPoster={PHOTOS.heroMujerTrajeAndino}
         aside={summary ? <CreditHeaderFigures summary={summary} /> : undefined}
       />
 
