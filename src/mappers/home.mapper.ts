@@ -7,7 +7,7 @@ import type {
   StrapiSlide,
 } from "@/lib/strapi/schemas/home-page.schema";
 import type { HomePage, ProductHighlight, Promo, Slide } from "@/types/domain/home";
-import { compact, mapCtaBand, mapLinks, mapSeo, mapStat } from "./shared.mapper";
+import { compact, liveHref, mapCtaBand, mapLinks, mapSeo, mapStat } from "./shared.mapper";
 
 /** Por debajo de esto el carrusel cambia antes de que se pueda leer el titular. */
 const MIN_SLIDE_INTERVAL_MS = 4000;
@@ -30,7 +30,7 @@ export function mapSlide(raw: StrapiSlide): Slide | null {
 
 export function mapProductHighlight(raw: StrapiProductHighlight): ProductHighlight | null {
   const title = optionalText(raw.title);
-  const href = optionalText(raw.href);
+  const href = liveHref(raw.href);
   if (!title || !href) return null;
   return {
     title,
@@ -75,7 +75,7 @@ export function mapHomePage(raw: StrapiHomePage): HomePage {
     products: compact(raw.products, mapProductHighlight),
     stats: compact(raw.stats, mapStat),
     promo: mapPromo(raw.promo),
-    popup: popupImage ? { image: popupImage, href: optionalText(raw.popupHref) } : undefined,
+    popup: popupImage ? { image: popupImage, href: liveHref(raw.popupHref) } : undefined,
     showRadio: raw.showRadio ?? false,
     ctaBand: mapCtaBand(raw.ctaBand),
     seo: mapSeo(raw.seo),

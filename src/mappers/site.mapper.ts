@@ -9,7 +9,6 @@ import type {
   StrapiNotFoundPage,
   StrapiSiteSettings,
 } from "@/lib/strapi/schemas/site.schema";
-import type { Link } from "@/types/domain/shared";
 import type {
   NavColumn,
   Navigation,
@@ -20,7 +19,7 @@ import type {
   SocialLink,
   SocialNetwork,
 } from "@/types/domain/site";
-import { compact, mapFeature, mapLinks, mapSeo } from "./shared.mapper";
+import { compact, liveHref, mapFeature, mapLinks, mapSeo } from "./shared.mapper";
 
 const NETWORKS: readonly SocialNetwork[] = [
   "facebook",
@@ -106,32 +105,15 @@ export function mapSiteSettings(raw: StrapiSiteSettings): SiteSettings {
     defaultSeo: mapSeo(raw.defaultSeo),
     announcement:
       raw.announcement?.active && announcementText
-        ? { text: announcementText, href: optionalText(raw.announcement.href) }
+        ? { text: announcementText, href: liveHref(raw.announcement.href) }
         : undefined,
   };
 }
 
-/**
- * Secciones que el sitio ya no tiene pero que la navegación del CMS todavía puede enlazar.
- * Las noticias se retiraron por decisión del cliente (2026-10-30) y Strapi conserva sus
- * enlaces: se descartan aquí para que el encabezado y el pie nunca muestren un enlace roto.
- */
-const REMOVED_PATHS: readonly string[] = ["/noticias"];
-
-/** ¿El enlace (interno) apunta a una sección retirada? Ignora query, ancla y `/` final. */
-export function isRemovedPath(href: string): boolean {
-  const path = href.split(/[?#]/)[0]!.replace(/\/+$/, "") || "/";
-  return REMOVED_PATHS.some((removed) => path === removed || path.startsWith(`${removed}/`));
-}
-
-const navLinks = (raw: Parameters<typeof mapLinks>[0]): Link[] =>
-  mapLinks(raw).filter((item) => !isRemovedPath(item.href));
-
 export function mapNavItem(raw: StrapiNavItem): NavItem | null {
   const label = optionalText(raw.label);
-  const rawHref = optionalText(raw.href);
-  const href = rawHref && !isRemovedPath(rawHref) ? rawHref : undefined;
-  const children = navLinks(raw.children);
+  const href = liveHref(raw.href);
+  const children = mapLinks(raw.children);
   // Un ítem sin destino ni hijos no lleva a ninguna parte.
   if (!label || (!href && children.length === 0)) return null;
   return {
@@ -146,7 +128,7 @@ export function mapNavItem(raw: StrapiNavItem): NavItem | null {
 
 export function mapNavColumn(raw: StrapiNavColumn): NavColumn | null {
   const title = optionalText(raw.title);
-  const links = navLinks(raw.links);
+  const links = mapLinks(raw.links);
   return title && links.length ? { title, links } : null;
 }
 
@@ -154,7 +136,7 @@ export function mapNavigation(raw: StrapiNavigation): Navigation {
   return {
     main: compact(raw.main, mapNavItem),
     footerColumns: compact(raw.footerColumns, mapNavColumn),
-    legalLinks: navLinks(raw.legalLinks),
+    legalLinks: mapLinks(raw.legalLinks),
   };
 }
 

@@ -1,7 +1,9 @@
 import { HEADQUARTERS } from "@/config/institution";
 import type { Agency } from "@/types/domain/agency";
 import type { JobOffer } from "@/types/domain/institutional";
+import { plainText } from "@/lib/markdown";
 import type { Product } from "@/types/domain/product";
+import type { FaqItem } from "@/types/domain/shared";
 import { absoluteUrl, ORGANIZATION } from "./metadata";
 
 /**
@@ -110,6 +112,19 @@ export function breadcrumbSchema(crumbs: Crumb[]) {
       position: index + 1,
       name: crumb.name,
       item: absoluteUrl(crumb.path),
+    })),
+  };
+}
+
+/** Preguntas frecuentes. Las respuestas van como texto: sin la sintaxis Markdown del CMS. */
+export function faqPageSchema(items: readonly FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: plainText(item.answer) },
     })),
   };
 }

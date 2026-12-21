@@ -36,7 +36,7 @@ import {
 } from "@/lib/strapi/schemas/transparency.schema";
 import { stubStrapiEnv } from "@/test/strapi-fixture";
 import { mapAgency, mapsHref, telHref } from "./agency.mapper";
-import { isPromoActive, mapHomePage } from "./home.mapper";
+import { isPromoActive, mapHomePage, mapProductHighlight } from "./home.mapper";
 import {
   groupPeople,
   isJobOpen,
@@ -53,10 +53,10 @@ import {
   mapSavingsTerms,
   mapService,
 } from "./product.mapper";
+import { isRemovedPath } from "@/config/routes";
 import { mapLink, mapAttachment, youtubeIdFrom } from "./shared.mapper";
 import { mapSimulatorsPage } from "./simulator.mapper";
 import {
-  isRemovedPath,
   mapNavigation,
   mapNotFoundPage,
   mapPhones,
@@ -172,6 +172,16 @@ describe("mapeos con reglas propias", () => {
     // Por segmento: una ruta que solo empieza igual no se descarta.
     expect(isRemovedPath("/noticias-cooperativas")).toBe(false);
     expect(isRemovedPath("/noticias#ultimas")).toBe(true);
+  });
+
+  it("ningún otro campo del CMS enlaza secciones retiradas", () => {
+    const removed = "/noticias/becas-de-ingles-2026";
+    expect(mapLink({ label: "Más información", href: removed } as never)).toBeNull();
+    expect(mapProductHighlight({ title: "Becas", href: removed } as never)).toBeNull();
+    const settings = mapSiteSettings({
+      announcement: { active: true, text: "Aviso", href: removed },
+    } as never);
+    expect(settings.announcement).toEqual({ text: "Aviso", href: undefined });
   });
 
   it("una iniciativa lleva sus puntos clave, imagen y enlace; un enlace sin destino se descarta", () => {

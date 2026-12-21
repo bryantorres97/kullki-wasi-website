@@ -29,6 +29,19 @@ export const documentCategoryHref = (slug: string, section: DocumentSection = "t
  */
 export const RESERVED_TRANSPARENCY_SLUGS = new Set(["tasas-y-tarifas"]);
 
+/**
+ * Secciones que el sitio ya no tiene pero que el CMS todavía puede enlazar. Las noticias se
+ * retiraron por decisión del cliente (2026-10-30) y Strapi conserva enlaces a ellas en menús,
+ * banners y textos: los mappers los descartan para que nunca se vea un enlace roto.
+ */
+const REMOVED_PATHS: readonly string[] = ["/noticias"];
+
+/** ¿El enlace (interno) apunta a una sección retirada? Ignora query, ancla y `/` final. */
+export function isRemovedPath(href: string): boolean {
+  const path = href.split(/[?#]/)[0]!.replace(/\/+$/, "") || "/";
+  return REMOVED_PATHS.some((removed) => path === removed || path.startsWith(`${removed}/`));
+}
+
 type ChangeFrequency = "daily" | "weekly" | "monthly" | "yearly";
 
 /**

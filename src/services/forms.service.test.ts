@@ -118,11 +118,37 @@ describe("submitComplaint", () => {
   });
 });
 
+describe("submitContactMessage", () => {
+  it("no envía al CMS la aceptación de privacidad: no es un campo suyo", async () => {
+    const calls = stubNetwork();
+    const message = { name: "Luis", email: "l@x.ec", message: "Hola", consent: "on" };
+    expect(await submitContactMessage(message, freshCtx())).toEqual({ ok: true });
+    const created = calls.find((c) => c.url.endsWith("/api/contact-messages"));
+    expect(created?.body).toMatchObject({ data: { name: "Luis", message: "Hola" } });
+    expect(created?.body).not.toHaveProperty("data.consent");
+  });
+
+  it("la agencia va escrita en el mensaje: el token de formularios no puede relacionarla", async () => {
+    const calls = stubNetwork();
+    const message = {
+      name: "Luis",
+      email: "l@x.ec",
+      message: "Hola",
+      agency: "Ambato Izamba",
+      consent: "on",
+    };
+    await submitContactMessage(message, freshCtx());
+    const created = calls.find((c) => c.url.endsWith("/api/contact-messages"));
+    expect(created?.body).toMatchObject({ data: { message: "Agencia: Ambato Izamba\n\nHola" } });
+    expect(created?.body).not.toHaveProperty("data.agency");
+  });
+});
+
 describe("límite por IP", () => {
   it("el sexto envío en un minuto se rechaza", async () => {
     stubNetwork();
     const same = freshCtx();
-    const message = { name: "Luis", email: "l@x.ec", message: "Hola" };
+    const message = { name: "Luis", email: "l@x.ec", message: "Hola", consent: "on" };
     for (let i = 0; i < 5; i++) expect((await submitContactMessage(message, same)).ok).toBe(true);
     const sixth = await submitContactMessage(message, same);
     expect(sixth).toEqual({ ok: false, errors: { form: expect.stringMatching(/Demasiados/) } });

@@ -119,9 +119,19 @@ export async function submitContactMessage(
   return safely("contacto", async () => {
     const checked = await guard(contactInput, input, ctx);
     if ("stop" in checked) return checked.stop;
+    const { name, email, phone, subject, message, agency } = checked.data;
     await createStrapiEntry(
       "/api/contact-messages",
-      { ...checked.data, ...trace(ctx) },
+      {
+        name,
+        email,
+        phone,
+        subject,
+        // Como texto y no en la relación `agency`: Strapi la rechaza («Invalid key agency»)
+        // si el token no puede leer agencias, y el de formularios solo puede crear.
+        message: agency ? `Agencia: ${agency}\n\n${message}` : message,
+        ...trace(ctx),
+      },
       { token: env.strapiFormsToken },
     );
     return { ok: true };

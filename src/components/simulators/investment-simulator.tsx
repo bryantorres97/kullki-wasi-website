@@ -6,6 +6,7 @@ import { RateMatrix } from "@/components/sections/products/rate-matrix";
 import { Field } from "@/components/ui/field";
 import { Pill } from "@/components/ui/pill";
 import { Slider } from "@/components/ui/slider";
+import { INVESTMENT_REQUEST } from "@/lib/contact";
 import { bandIndex } from "@/lib/finance/band-index";
 import { simulateInvestment, type InvestmentResult } from "@/lib/finance/investment";
 import {
@@ -254,7 +255,7 @@ function InvestmentResults({
         })}
         request={{
           label: "Abrir mi inversión",
-          href: `/contacto?${new URLSearchParams({ producto: "inversion", monto: String(params.capital), plazo: String(params.days) })}`,
+          href: `/contacto?${new URLSearchParams({ producto: INVESTMENT_REQUEST, monto: String(params.capital), dias: String(params.days) })}`,
         }}
       />
 

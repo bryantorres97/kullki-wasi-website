@@ -1,6 +1,7 @@
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { ReactNode } from "react";
+import { isRemovedPath } from "@/config/routes";
 import { cn } from "@/lib/utils/cn";
 
 /**
@@ -28,13 +29,29 @@ export function Prose({ children, className }: { children: ReactNode; className?
  * Markdown del CMS. Sin HTML crudo (react-markdown lo ignora por defecto): un editor no
  * puede inyectar scripts ni estilos. Los enlaces externos abren en pestaña nueva.
  */
-export function MarkdownProse({ source, className }: { source: string; className?: string }) {
+export function MarkdownProse({
+  source,
+  className,
+  headingIds,
+}: {
+  source: string;
+  className?: string;
+  /** Id de cada `h2` según su línea en el Markdown, para enlazarlos desde un índice. */
+  headingIds?: ReadonlyMap<number, string>;
+}) {
   return (
     <Prose className={className}>
       <Markdown
         remarkPlugins={[remarkGfm]}
         components={{
+          h2: ({ node, children }) => (
+            <h2 id={headingIds?.get(node?.position?.start.line ?? 0)} className="scroll-mt-28">
+              {children}
+            </h2>
+          ),
           a: ({ href = "", children }) => {
+            // Un texto del CMS puede enlazar una sección retirada: queda el texto, sin enlace.
+            if (isRemovedPath(href)) return <>{children}</>;
             const external = /^https?:\/\//.test(href);
             return (
               <a

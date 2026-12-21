@@ -1,7 +1,9 @@
 "use server";
 
 import { headers } from "next/headers";
+import { NO_AGENCY } from "@/lib/contact";
 import {
+  submitContactMessage,
   submitJobApplication,
   type FormResult,
   type SubmissionContext,
@@ -28,6 +30,22 @@ const str = (form: FormData, key: string) => {
 
 /** Estado de `useActionState`: `null` antes del primer envío. */
 export type FormState = FormResult | null;
+
+export async function sendContactMessage(_prev: FormState, form: FormData): Promise<FormState> {
+  const agency = str(form, "agency") ?? "";
+  return submitContactMessage(
+    {
+      name: str(form, "name") ?? "",
+      email: str(form, "email") ?? "",
+      phone: str(form, "phone") ?? "",
+      subject: str(form, "subject") ?? "",
+      message: str(form, "message") ?? "",
+      agency: agency === NO_AGENCY ? "" : agency,
+      consent: str(form, "consent") ?? "",
+    },
+    await context(form),
+  );
+}
 
 export async function applyToJob(_prev: FormState, form: FormData): Promise<FormState> {
   const cv = form.get("cv");

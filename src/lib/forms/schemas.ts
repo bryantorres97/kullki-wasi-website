@@ -63,13 +63,22 @@ const idNumber = z
     return /^[A-Z0-9]{6,20}$/.test(v);
   }, "Ingresa una cédula, RUC o pasaporte válido.");
 
+/**
+ * Topes de `contact-message` en Strapi (150 y 3000): por encima, el CMS rechaza el mensaje
+ * entero. Al del mensaje se le reserva sitio para la línea de la agencia.
+ */
+export const CONTACT_LIMITS = { subject: 150, message: 2800, agency: 120 } as const;
+
 export const contactInput = z.object({
   name: required(120),
   email,
   phone,
-  subject: optional(160),
-  message: required(4000, "Cuéntanos en qué podemos ayudarte."),
-  agency: documentId,
+  subject: optional(CONTACT_LIMITS.subject),
+  message: required(CONTACT_LIMITS.message, "Cuéntanos en qué podemos ayudarte."),
+  /** Nombre de la agencia elegida, no su id: ver `submitContactMessage`. */
+  agency: optional(CONTACT_LIMITS.agency),
+  /** Aceptación de la política de privacidad. Se exige, pero no se guarda en el CMS. */
+  consent: z.literal("on", "Debes aceptar la política de privacidad."),
 });
 
 export const complaintTypes = ["queja", "reclamo", "sugerencia"] as const;

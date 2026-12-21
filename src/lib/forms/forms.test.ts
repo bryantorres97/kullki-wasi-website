@@ -54,10 +54,17 @@ describe("complaintInput", () => {
 
 describe("contactInput", () => {
   it("teléfono opcional pero, si viene, plausible", () => {
-    const ok = { name: "Luis", email: "l@x.ec", message: "Hola" };
+    const ok = { name: "Luis", email: "l@x.ec", message: "Hola", consent: "on" };
     expect(contactInput.safeParse({ ...ok, phone: "" }).success).toBe(true);
     expect(contactInput.safeParse({ ...ok, phone: "(03) 282-1090" }).success).toBe(true);
     expect(contactInput.safeParse({ ...ok, phone: "12" }).success).toBe(false);
+  });
+
+  it("exige aceptar la privacidad y respeta los topes del CMS", () => {
+    const ok = { name: "Luis", email: "l@x.ec", message: "Hola", consent: "on" };
+    expect(contactInput.safeParse({ ...ok, consent: "" }).success).toBe(false);
+    expect(contactInput.safeParse({ ...ok, message: "a".repeat(2801) }).success).toBe(false);
+    expect(contactInput.safeParse({ ...ok, subject: "a".repeat(151) }).success).toBe(false);
   });
 });
 

@@ -1,3 +1,4 @@
+import { isRemovedPath } from "@/config/routes";
 import { optionalText, text } from "@/lib/strapi/nullable";
 import { mediaUrl, toImage } from "@/lib/strapi/media";
 import type {
@@ -49,11 +50,17 @@ export function compact<R, D>(
   return out;
 }
 
+/** Destino de un enlace del CMS, o `undefined` si falta o apunta a una sección retirada. */
+export function liveHref(raw: Nullish<string>): string | undefined {
+  const href = optionalText(raw)?.trim();
+  return href && !isRemovedPath(href) ? href : undefined;
+}
+
 const ABSOLUTE = /^(https?:)?\/\//i;
 
 export function mapLink(raw: Nullish<StrapiLink>): Link | null {
   const label = optionalText(raw?.label);
-  const href = optionalText(raw?.href)?.trim();
+  const href = liveHref(raw?.href);
   if (!raw || !label || !href) return null;
   return {
     label,
