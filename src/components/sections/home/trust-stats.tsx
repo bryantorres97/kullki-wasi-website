@@ -16,9 +16,16 @@ const asOf = new Intl.DateTimeFormat("es-EC", {
  * Banda oscura con las cifras institucionales. Los valores llegan ya resueltos desde código
  * (`trustFigures`), nunca desde un campo libre del CMS.
  */
-export function TrustStats({ figures }: { figures: TrustFigure[] }) {
+export function TrustStats({
+  figures,
+  bleed,
+}: {
+  figures: TrustFigure[];
+  /** `bottom` si la sección siguiente tiene fondo propio y reserva el corte con `pt-slant`. */
+  bleed?: "bottom";
+}) {
   return (
-    <SectionSlant tone="dark" pattern="glow" cut="both" aria-labelledby="cifras">
+    <SectionSlant tone="dark" pattern="glow" cut="both" bleed={bleed} aria-labelledby="cifras">
       <h2 id="cifras" className="sr-only">
         Kullki Wasi en cifras
       </h2>

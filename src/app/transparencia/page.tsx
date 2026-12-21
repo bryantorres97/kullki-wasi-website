@@ -190,7 +190,7 @@ export default async function TransparencyPage() {
               sus depósitos están protegidos por el Seguro de Depósitos (COSEDE).
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="grid gap-3">
             <CosedeBadge coverage={settings?.cosedeCoverage} />
             <SepsBadge />
           </div>

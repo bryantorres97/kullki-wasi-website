@@ -10,7 +10,14 @@ import type { CtaBand as CtaBandData } from "@/types/domain/shared";
  * Banda de cierre (`shared.cta-band`). Verde y oscura con corte diagonal superior; amarilla
  * plana. Va justo antes del pie, así que no corta por abajo.
  */
-export function CtaBand({ band }: { band: CtaBandData }) {
+export function CtaBand({
+  band,
+  bleed = false,
+}: {
+  band: CtaBandData;
+  /** Sube sobre la sección anterior, que debe reservar el corte con `pb-slant`. */
+  bleed?: boolean;
+}) {
   const yellow = band.tone === "yellow";
   const content = (
     <Reveal className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
@@ -63,7 +70,12 @@ export function CtaBand({ band }: { band: CtaBandData }) {
   }
 
   return (
-    <SectionSlant tone={band.tone === "dark" ? "dark" : "green"} cut="top" pattern="mountain">
+    <SectionSlant
+      tone={band.tone === "dark" ? "dark" : "green"}
+      cut="top"
+      pattern="mountain"
+      bleed={bleed ? "top" : undefined}
+    >
       {content}
     </SectionSlant>
   );

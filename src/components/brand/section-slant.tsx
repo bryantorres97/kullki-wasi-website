@@ -23,22 +23,39 @@ const slantVariants = cva("relative isolate overflow-hidden", {
 });
 
 export interface SectionSlantProps
-  extends ComponentProps<"section">, VariantProps<typeof slantVariants> {}
+  extends ComponentProps<"section">, VariantProps<typeof slantVariants> {
+  /**
+   * Lado por el que la banda se monta 4vw sobre la sección vecina, para que el triángulo que
+   * deja el corte muestre el fondo de esa sección y no el blanco de la página. La vecina debe
+   * reservar ese hueco con `pt-slant` (si va debajo) o `pb-slant` (si va encima).
+   */
+  bleed?: "top" | "bottom" | "both";
+}
 
 /**
- * Banda de marca con corte diagonal: el «swoosh» de los banners convertido en sistema. La
- * sección siguiente debe subir con `-mt-[4vw]` para cerrar el hueco del corte.
+ * Banda de marca con corte diagonal: el «swoosh» de los banners convertido en sistema. Junto a
+ * una sección con fondo propio, usar `bleed` para que el corte no deje un triángulo blanco.
  */
 export function SectionSlant({
   tone,
   cut,
   pattern,
+  bleed,
   className,
   children,
   ...props
 }: SectionSlantProps) {
   return (
-    <section className={cn(slantVariants({ tone, cut, pattern }), className)} {...props}>
+    <section
+      className={cn(
+        slantVariants({ tone, cut, pattern }),
+        bleed && "z-10",
+        (bleed === "top" || bleed === "both") && "-mt-[4vw]",
+        (bleed === "bottom" || bleed === "both") && "-mb-[4vw]",
+        className,
+      )}
+      {...props}
+    >
       {pattern === "glow" ? (
         // Capa aparte: el resplandor y el degradado de marca son ambos background-image.
         <span

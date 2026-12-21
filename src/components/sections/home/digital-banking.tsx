@@ -18,6 +18,7 @@ import { PlayOnView } from "@/components/motion/play-on-view";
 import { Reveal, RevealGroup } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { resolveIcon } from "@/lib/icons";
+import { cn } from "@/lib/utils/cn";
 import type { Feature, Image as CmsImage, Link as CmsLink } from "@/types/domain/shared";
 
 /**
@@ -30,7 +31,10 @@ export function DigitalBanking({
   kullkiOnline,
   appStoreUrl,
   playStoreUrl,
+  afterSlant = false,
 }: {
+  /** Va justo debajo de la banda de cifras, que se monta 4vw sobre su fondo. */
+  afterSlant?: boolean;
   features: Feature[];
   screen?: CmsImage;
   kullkiOnline: CmsLink;
@@ -40,7 +44,10 @@ export function DigitalBanking({
   return (
     <section
       aria-labelledby="banca-digital"
-      className="relative isolate overflow-hidden bg-brand-50 section-y"
+      className={cn(
+        "relative isolate overflow-hidden bg-brand-50",
+        afterSlant ? "pt-slant pb-16 lg:pb-24" : "section-y",
+      )}
     >
       <MountainLines className="pointer-events-none absolute -bottom-4 -left-16 -z-10 w-[min(90vw,640px)] text-brand-100" />
       <div className="shell grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20">

@@ -80,6 +80,7 @@ export default async function HomePage() {
           agencies: branches.length || AGENCIES_FALLBACK,
           stats: home.stats,
         })}
+        bleed={promo ? undefined : "bottom"}
       />
 
       {promo ? <PromoSpotlight promo={promo} /> : null}
@@ -92,6 +93,7 @@ export default async function HomePage() {
         kullkiOnline={kullkiOnline}
         appStoreUrl={settings.appStoreUrl}
         playStoreUrl={settings.playStoreUrl}
+        afterSlant={!promo}
       />
 
       {home.showRadio && settings.radioStreamUrl ? (
@@ -100,9 +102,9 @@ export default async function HomePage() {
 
       <AgencyTeaser agencies={agencies} />
 
-      <RegulatoryStrip coverage={settings.cosedeCoverage} />
+      <RegulatoryStrip coverage={settings.cosedeCoverage} beforeSlant={!!home.ctaBand} />
 
-      {home.ctaBand ? <CtaBand band={home.ctaBand} /> : null}
+      {home.ctaBand ? <CtaBand band={home.ctaBand} bleed /> : null}
 
       {home.popup ? <CampaignDialog popup={home.popup} /> : null}
     </>

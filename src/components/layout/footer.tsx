@@ -34,6 +34,17 @@ function FooterLink({ link }: { link: CmsLink }) {
   );
 }
 
+function FooterGroup({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="font-display text-xs font-semibold tracking-[0.14em] text-white/60 uppercase">
+        {title}
+      </p>
+      {children}
+    </div>
+  );
+}
+
 export async function Footer({
   settings,
   navigation,
@@ -55,10 +66,10 @@ export async function Footer({
       <h2 className="sr-only">Información de la cooperativa</h2>
 
       <div
-        className="shell grid gap-12 pt-16 pb-12 md:grid-cols-2 lg:grid-cols-[1.3fr_repeat(var(--cols),minmax(0,1fr))_1.3fr] lg:pt-20"
+        className="shell grid grid-cols-2 gap-x-6 gap-y-10 pt-16 pb-12 md:grid-cols-3 lg:grid-cols-[1.3fr_repeat(var(--cols),minmax(0,1fr))_1.3fr] lg:gap-12 lg:pt-20"
         style={{ "--cols": navigation.footerColumns.length } as React.CSSProperties}
       >
-        <div className="flex flex-col gap-5">
+        <div className="col-span-2 flex flex-col gap-5 md:col-span-3 lg:col-span-1">
           <Logo tone="white" className="h-11 w-auto self-start" />
           {settings.tagline ? (
             <p className="font-display text-display-sm font-bold text-accent-500">
@@ -83,7 +94,7 @@ export async function Footer({
           </nav>
         ))}
 
-        <div className="flex flex-col gap-4">
+        <div className="col-span-2 flex flex-col gap-4 md:col-span-3 lg:col-span-1">
           <h3 className="font-display text-sm font-semibold tracking-[0.14em] text-accent-500 uppercase">
             Contáctanos
           </h3>
@@ -139,20 +150,31 @@ export async function Footer({
         </div>
       </div>
 
+      {/* Respaldo, app y redes: tres grupos rotulados en una fila, no sellos sueltos. */}
       <div className="border-t border-white/15">
-        <div className="shell flex flex-col gap-6 py-8 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap gap-3">
-            <CosedeBadge tone="dark" coverage={settings.cosedeCoverage} />
-            <SepsBadge tone="dark" />
-          </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <AppStoreButtons
-              appStoreUrl={settings.appStoreUrl}
-              playStoreUrl={settings.playStoreUrl}
-            />
-            <SocialIcons
-              links={settings.social.map((s) => ({ network: s.network, href: s.url }))}
-            />
+        <div className="shell grid gap-8 py-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
+          <FooterGroup title="Respaldo y supervisión">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <CosedeBadge tone="dark" coverage={settings.cosedeCoverage} className="h-full" />
+              <SepsBadge tone="dark" className="h-full" />
+            </div>
+          </FooterGroup>
+          <div className="flex flex-col gap-8 sm:flex-row sm:flex-wrap sm:gap-x-12 lg:flex-col lg:gap-6">
+            {settings.appStoreUrl || settings.playStoreUrl ? (
+              <FooterGroup title="Descarga Kullki Móvil">
+                <AppStoreButtons
+                  appStoreUrl={settings.appStoreUrl}
+                  playStoreUrl={settings.playStoreUrl}
+                />
+              </FooterGroup>
+            ) : null}
+            {settings.social.length ? (
+              <FooterGroup title="Síguenos">
+                <SocialIcons
+                  links={settings.social.map((s) => ({ network: s.network, href: s.url }))}
+                />
+              </FooterGroup>
+            ) : null}
           </div>
         </div>
       </div>

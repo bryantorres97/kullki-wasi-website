@@ -44,13 +44,18 @@ export const SEPS_SEGMENT = "1";
 
 /**
  * Logos oficiales de los organismos de control, servidos desde `public/images/regulators/`.
- * El web-template no los trae: hasta que el cliente los entregue quedan en `null` y los
- * sellos muestran un icono. Preferir SVG o PNG con fondo transparente.
+ * Vectorizados de los PNG que entregó la cooperativa (`resources/legal/`), con sus colores
+ * oficiales: no se recolorean. Asumen fondo claro, así que sobre verde van en una pastilla blanca.
  */
-export const REGULATOR_LOGOS: { cosede: string | null; seps: string | null } = {
-  cosede: null, // p. ej. "/images/regulators/cosede.svg"
-  seps: null, // p. ej. "/images/regulators/seps.svg"
-};
+export const REGULATOR_LOGOS = {
+  cosede: {
+    horizontal: { src: "/images/regulators/cosede-horizontal.svg", width: 1024, height: 331 },
+    vertical: { src: "/images/regulators/cosede-vertical.svg", width: 434, height: 798 },
+  },
+  seps: {
+    horizontal: { src: "/images/regulators/seps-horizontal.svg", width: 757, height: 162 },
+  },
+} as const;
 
 export const HEADQUARTERS = {
   street: "Calles Juan Benigno Vela y Martínez (esquina)",

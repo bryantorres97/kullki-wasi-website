@@ -1,127 +1,187 @@
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, Check, Navigation } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { MountainLines } from "@/components/brand/mountain-lines";
-import { Reveal, RevealGroup } from "@/components/motion/reveal";
+import { PlayOnView } from "@/components/motion/play-on-view";
+import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/sections/section-heading";
-import { ZONE_LABELS, isOffshore, zonesOf } from "@/lib/agencies";
-import { countByProvince, fitProjection } from "@/lib/home";
+import { Button } from "@/components/ui/button";
+import { PHOTOS } from "@/config/photos";
+import { ZONE_LABELS, zonesOf } from "@/lib/agencies";
+import { coverageMap } from "@/lib/ecuador-map";
+import { countByProvince } from "@/lib/home";
 import type { Agency } from "@/types/domain/agency";
 
-const MAP = { width: 420, height: 480, padding: 50 };
+/** Qué se hace en una agencia: las operaciones de ventanilla de toda cooperativa. */
+const AT_THE_AGENCY = ["Abre tu cuenta", "Deposita y retira", "Solicita tu crédito"];
+
+/** Pin de marca con la punta en (0, 0). */
+const PIN = "M0 0C-1.5-4.5-9-9.5-9-16a9 9 0 0 1 18 0c0 6.5-7.5 11.5-9 16Z";
 
 /**
- * Presencia territorial: esquema de la red con un punto por agencia, situado con sus
- * coordenadas reales. Solo se rotula la matriz: con toda la red, los nombres se pisan.
- * Galápagos encogería el continente, así que va como nota. Al lado, las provincias con su
- * conteo.
+ * Invitación a visitar una agencia. A la izquierda la promesa, las cifras de la red (contadas
+ * del CMS) y las acciones; a la derecha el mapa del Ecuador con las provincias que de verdad
+ * tienen agencia resaltadas y un pin por agencia, más la foto de bienvenida. Los pines caen uno
+ * tras otro al entrar en pantalla (`.agency-pins`), salvo con movimiento reducido.
  */
 export function AgencyTeaser({ agencies }: { agencies: Agency[] }) {
   if (agencies.length === 0) return null;
   const provinces = countByProvince(agencies);
-  const zones = new Intl.ListFormat("es").format(zonesOf(agencies).map((z) => ZONE_LABELS[z]));
-  const located = agencies
-    .filter((a) => a.lat !== undefined && a.lng !== undefined)
-    .map((a) => ({ agency: a, lat: a.lat!, lng: a.lng! }));
-  const mainland = located.filter((p) => !isOffshore(p));
-  const offshore = located.length - mainland.length;
-  const project = fitProjection(mainland, MAP.width, MAP.height, MAP.padding);
-  const pins = mainland.map(({ agency, lat, lng }) => ({ agency, ...project(lat, lng) }));
-  const places = [...new Set(located.map((p) => p.agency.city ?? p.agency.name))];
+  const zones = zonesOf(agencies).map((z) => ZONE_LABELS[z]);
+  const map = coverageMap(agencies);
+  const main = agencies.find((a) => a.type === "matriz");
+  const mainPin = map.pins.find((p) => p.agency.type === "matriz");
+  const figures = [
+    { value: agencies.length, label: agencies.length === 1 ? "agencia" : "agencias" },
+    { value: provinces.length, label: provinces.length === 1 ? "provincia" : "provincias" },
+    { value: zones.length, label: zones.length === 1 ? "región" : "regiones" },
+  ];
+  const list = new Intl.ListFormat("es");
 
   return (
-    <section aria-labelledby="agencias" className="section-y">
-      <div className="shell grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-        <div className="flex flex-col gap-8">
+    <section
+      aria-labelledby="agencias"
+      className="relative isolate overflow-hidden bg-brand-900 section-y text-white"
+    >
+      <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-glow-dark" />
+      <MountainLines className="pointer-events-none absolute -bottom-6 -left-16 -z-10 w-[min(80vw,560px)] text-white/10" />
+
+      <div className="shell grid items-center gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
+        <Reveal className="flex flex-col gap-8">
           <SectionHeading
             id="agencias"
+            tone="dark"
             eyebrow="Agencias"
-            title={`Cerca de ti en ${provinces.length} ${provinces.length === 1 ? "provincia" : "provincias"}`}
-            intro={`${agencies.length} puntos de atención${zones ? ` en ${zones}` : ""}.`}
+            title="Te esperamos en tu agencia más cercana"
+            intro={`Atención en persona, cerca de tu casa o de tu negocio, en ${list.format(zones)}.`}
           />
-          <RevealGroup as="ul" className="grid gap-x-8 gap-y-1 sm:grid-cols-2">
-            {provinces.map(({ region, count }) => (
-              <Reveal
-                as="li"
-                key={region}
-                className="flex items-center justify-between gap-4 border-b border-surface-200 py-3"
-              >
-                <span className="flex items-center gap-2 font-medium text-ink">
-                  <MapPin aria-hidden className="size-4 text-brand-600" />
-                  {region}
-                </span>
-                <span className="font-display font-bold text-brand-700 tabular">
-                  {count}
-                  <span className="sr-only"> {count === 1 ? "agencia" : "agencias"}</span>
-                </span>
-              </Reveal>
-            ))}
-          </RevealGroup>
-          <Link
-            href="/agencias"
-            className="group inline-flex h-12 items-center gap-2 self-start rounded-pill bg-brand-600 px-6 font-display font-semibold text-white transition-colors hover:bg-brand-700 focus-visible:focus-ring"
-          >
-            Ver todas las agencias
-            <ArrowRight
-              aria-hidden
-              className="size-4 transition-transform group-hover:translate-x-0.5"
-            />
-          </Link>
-        </div>
 
-        <Reveal className="relative mx-auto w-full max-w-md overflow-hidden rounded-lg bg-glow">
-          <MountainLines className="pointer-events-none absolute inset-x-0 bottom-0 w-full text-brand-100" />
-          <svg
-            viewBox={`0 0 ${MAP.width} ${MAP.height}`}
-            role="img"
-            aria-label={`Esquema de la red: ${places.join(", ")}`}
-            className="relative h-auto w-full"
-          >
-            {pins.map(({ agency, x, y }) => {
-              const main = agency.type === "matriz";
-              return (
-                <g key={agency.slug}>
-                  <title>{agency.name}</title>
-                  {main ? (
-                    <>
-                      <circle cx={x} cy={y} r={18} className="fill-accent-500/40" />
-                      <circle
-                        cx={x}
-                        cy={y}
-                        r={12}
-                        className="origin-center animate-pulse-ring fill-accent-500 [transform-box:fill-box]"
-                      />
-                    </>
-                  ) : null}
-                  <circle
-                    cx={x}
-                    cy={y}
-                    r={main ? 8 : 6}
-                    className="fill-brand-600 stroke-white"
-                    strokeWidth={2}
-                  />
-                  {main ? (
-                    <text
-                      x={x + 24}
-                      y={y + 5}
-                      className="fill-ink font-display text-[15px] font-semibold"
-                    >
-                      {agency.city ?? agency.name} · Matriz
-                    </text>
-                  ) : null}
-                </g>
-              );
-            })}
-            {offshore ? (
-              <text
-                x={16}
-                y={MAP.height - 16}
-                className="fill-ink font-display text-[15px] font-semibold"
-              >
-                + {offshore} en Galápagos
-              </text>
+          <dl className="grid grid-cols-3 gap-4">
+            {figures.map((f) => (
+              <div key={f.label} className="flex flex-col gap-1 border-l-2 border-accent-500 pl-4">
+                <dt className="order-2 text-sm text-white/80">{f.label}</dt>
+                <dd className="order-1 font-display text-display-md leading-none font-extrabold text-accent-500 tabular">
+                  {f.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <ul className="flex flex-wrap gap-x-6 gap-y-3">
+            {AT_THE_AGENCY.map((item) => (
+              <li key={item} className="flex items-center gap-2 font-display font-semibold">
+                <span className="inline-flex size-6 items-center justify-center rounded-full bg-accent-500 text-brand-900">
+                  <Check aria-hidden className="size-4" strokeWidth={3} />
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex flex-wrap gap-3">
+            <Button asChild size="lg" variant="accent" icon={<ArrowRight />}>
+              <Link href="/agencias">Encuentra tu agencia</Link>
+            </Button>
+            {main?.mapsHref ? (
+              <Button asChild size="lg" variant="outline-light" icon={<Navigation />}>
+                <a href={main.mapsHref} target="_blank" rel="noopener noreferrer">
+                  Cómo llegar a la matriz
+                  <span className="sr-only"> en Google Maps (abre en otra pestaña)</span>
+                </a>
+              </Button>
             ) : null}
-          </svg>
+          </div>
         </Reveal>
+
+        <div className="relative pb-10 sm:pb-0 lg:pl-10">
+          <PlayOnView amount={0.3} className="agency-pins relative ml-auto w-full sm:w-[88%]">
+            <svg
+              viewBox={`0 0 ${map.width} ${map.height}`}
+              role="img"
+              aria-label={`Mapa del Ecuador con agencias en ${list.format(provinces.map((p) => p.region))}`}
+              className="h-auto w-full overflow-visible"
+            >
+              {[...map.provinces, ...map.islands].map((p, i) => (
+                <polygon
+                  key={i}
+                  points={p.points}
+                  className={
+                    p.covered ? "fill-brand-500 stroke-brand-900" : "fill-white/15 stroke-brand-900"
+                  }
+                  strokeWidth={2}
+                  strokeLinejoin="round"
+                />
+              ))}
+              {map.pins.map(({ agency, x, y }, i) =>
+                agency.type === "matriz" ? null : (
+                  <g
+                    key={agency.slug}
+                    transform={`translate(${x} ${y}) scale(1.35)`}
+                    className="agency-pin"
+                    style={{ "--i": i } as CSSProperties}
+                  >
+                    <title>{agency.name}</title>
+                    <path d={PIN} className="fill-white stroke-brand-900" strokeWidth={1.5} />
+                    <circle cy={-16} r={3.5} className="fill-brand-600" />
+                  </g>
+                ),
+              )}
+              {mainPin ? (
+                <g transform={`translate(${mainPin.x} ${mainPin.y})`}>
+                  <title>{mainPin.agency.name}</title>
+                  <circle
+                    cy={-30}
+                    r={30}
+                    className="origin-center animate-pulse-ring fill-accent-500/40 [transform-box:fill-box]"
+                  />
+                  <path
+                    d={PIN}
+                    transform="scale(1.9)"
+                    className="fill-accent-500 stroke-brand-900"
+                    strokeWidth={1.2}
+                  />
+                  <circle cy={-30} r={6} className="fill-brand-900" />
+                  <g transform="translate(30 -56)">
+                    <rect width={210} height={46} rx={23} className="fill-white" />
+                    <text
+                      x={105}
+                      y={30}
+                      textAnchor="middle"
+                      className="fill-brand-900 font-display text-[22px] font-bold"
+                    >
+                      Matriz · {mainPin.agency.city ?? "Ambato"}
+                    </text>
+                  </g>
+                </g>
+              ) : null}
+              {map.islands.length ? (
+                <text
+                  x={112}
+                  y={110}
+                  textAnchor="middle"
+                  className="fill-white/85 font-display text-[24px] font-semibold"
+                >
+                  Galápagos
+                </text>
+              ) : null}
+            </svg>
+          </PlayOnView>
+
+          <Reveal className="absolute right-0 bottom-0 w-[34%] max-w-60 sm:right-auto sm:left-0">
+            <figure className="overflow-hidden rounded-lg border-4 border-white shadow-card">
+              <Image
+                src={PHOTOS.agenciasBienvenida.src}
+                alt={PHOTOS.agenciasBienvenida.alt}
+                sizes="(min-width: 1024px) 15rem, 34vw"
+                className="aspect-[4/5] h-auto w-full object-cover object-[30%_center]"
+              />
+              <figcaption className="bg-white px-3 py-2 text-center font-display text-sm font-bold text-brand-900">
+                ¡Bienvenidos!
+              </figcaption>
+            </figure>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

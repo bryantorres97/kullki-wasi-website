@@ -1,6 +1,5 @@
-import { ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
-import { CosedeBadge } from "@/components/brand/badges";
+import { CosedeBadge, RegulatorLogo } from "@/components/brand/badges";
 import { RateSeal } from "@/components/brand/rate-seal";
 import { SectionSlant } from "@/components/brand/section-slant";
 import { PageHeader } from "@/components/layout/page-header";
@@ -158,7 +157,9 @@ export default async function InvestmentsPage() {
 
       <section aria-labelledby="garantia" className="bg-brand-50 section-y">
         <div className="shell grid gap-8 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-center lg:gap-12">
-          <ShieldCheck aria-hidden className="size-16 text-brand-600" strokeWidth={1.5} />
+          <span className="flex h-28 w-20 items-center justify-center rounded-lg bg-white p-3 shadow-card">
+            <RegulatorLogo regulator="cosede" variant="vertical" />
+          </span>
           <div className="flex flex-col gap-2">
             <h2 id="garantia" className="text-display-sm text-ink">
               Garantía estatal COSEDE
