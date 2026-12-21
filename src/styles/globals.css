@@ -362,6 +362,23 @@
   }
 }
 
+/* Barras de gráfico: crecen desde la base al entrar en pantalla. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .bar-grow {
+      transform-origin: bottom;
+      animation: kw-bar-grow linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes kw-bar-grow {
+  from {
+    scale: 1 0;
+  }
+}
+
 /* Contenedor y ritmo de sección */
 @utility shell {
   width: 100%;

@@ -9,6 +9,7 @@ import { FaqSection } from "@/components/sections/faq-section";
 import { CategoryIntro } from "@/components/sections/products/category-intro";
 import { InvestmentMiniSimulator } from "@/components/sections/products/investment-mini-simulator";
 import { ProductCard } from "@/components/sections/products/product-card";
+import { RateByTermChart } from "@/components/sections/products/rate-by-term-chart";
 import { RateMatrix } from "@/components/sections/products/rate-matrix";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { PHONES } from "@/config/institution";
@@ -88,6 +89,7 @@ export default async function InvestmentsPage() {
           />
           {investment && rates.available ? (
             <>
+              <RateByTermChart bands={investment} />
               <RateMatrix
                 bands={investment}
                 caption="Tasas nominales anuales de depósitos a plazo fijo por monto y plazo"
@@ -174,13 +176,17 @@ export default async function InvestmentsPage() {
         <section aria-labelledby="planes" className="section-y">
           <div className="shell flex flex-col gap-8">
             <SectionHeading id="planes" eyebrow="Planes" title="Productos de inversión" />
-            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {products.map((p) => (
-                <li key={p.slug}>
-                  <ProductCard product={p} />
-                </li>
-              ))}
-            </ul>
+            {products.length === 1 ? (
+              <ProductCard product={products[0]!} layout="wide" />
+            ) : (
+              <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                {products.map((p) => (
+                  <li key={p.slug}>
+                    <ProductCard product={p} />
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </section>
       ) : null}

@@ -16,18 +16,31 @@ import type { Product } from "@/types/domain/product";
 export function ProductCard({
   product,
   headingLevel = 3,
+  layout = "card",
 }: {
   product: Product;
   headingLevel?: 2 | 3;
+  /** `wide`: imagen y texto lado a lado a todo el ancho, para una categoría de un solo producto. */
+  layout?: "card" | "wide";
 }) {
+  const wide = layout === "wide";
+  const sizes = wide
+    ? "(min-width: 768px) 40vw, 90vw"
+    : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 90vw";
   const figure = productFigure(product);
   const Heading = `h${headingLevel}` as const;
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-surface-200 bg-white transition-[transform,box-shadow] duration-300 ease-out-soft hover:-translate-y-1 hover:shadow-card has-[a:focus-visible]:focus-ring">
+    <article
+      className={cn(
+        "group relative flex h-full flex-col overflow-hidden rounded-lg border border-surface-200 bg-white transition-[transform,box-shadow] duration-300 ease-out-soft hover:-translate-y-1 hover:shadow-card has-[a:focus-visible]:focus-ring",
+        wide && "md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]",
+      )}
+    >
       <div
         className={cn(
           "relative aspect-[16/10] overflow-hidden",
+          wide && "md:aspect-auto md:min-h-64",
           product.logo ? "bg-brand-50" : "bg-surface-100",
         )}
       >
@@ -36,7 +49,7 @@ export function ProductCard({
             src={product.logo.src}
             alt=""
             fill
-            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 90vw"
+            sizes={sizes}
             className="object-contain p-8 transition-transform duration-500 ease-out-soft group-hover:scale-105"
           />
         ) : product.cover ? (
@@ -44,7 +57,7 @@ export function ProductCard({
             src={product.cover.src}
             alt=""
             fill
-            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 90vw"
+            sizes={sizes}
             className="object-cover transition-transform duration-500 ease-out-soft group-hover:scale-105"
           />
         ) : (
@@ -62,7 +75,7 @@ export function ProductCard({
           </Pill>
         ) : null}
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-6">
+      <div className={cn("flex flex-1 flex-col gap-2 p-6", wide && "md:justify-center md:p-10")}>
         <Heading className="font-display text-lg font-bold text-ink">
           <Link
             href={product.href}
