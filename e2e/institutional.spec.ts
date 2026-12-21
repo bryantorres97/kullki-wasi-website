@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { present } from "./present";
 
 /** Chromium headless no trae visor de PDF: se declara para probar el flujo de escritorio. */
 const withPdfViewer = (page: Page) =>
@@ -124,7 +125,7 @@ test.describe("institucional", () => {
     await page.getByRole("link", { name: /Tasas y tarifas vigentes/ }).click();
     await expect(page).toHaveURL(/\/transparencia\/tasas-y-tarifas$/);
     const table = page.getByRole("table").first();
-    test.skip((await table.count()) === 0, "tasas no disponibles en el CMS");
+    test.skip((await present(table)) === 0, "tasas no disponibles en el CMS");
     await expect(table.getByText(/\d+,\d{2} %/).first()).toBeVisible();
   });
 });

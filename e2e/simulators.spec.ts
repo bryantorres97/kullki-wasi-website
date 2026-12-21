@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { present } from "./present";
 
 /** La cuota anunciada (región `aria-live`), p. ej. «Cuota mensual: USD 246,84». */
 const payment = (page: Page) =>
@@ -32,7 +33,7 @@ test.describe("simuladores", () => {
   test("el enlace desde una ficha de crédito prellena el formulario", async ({ page }) => {
     await page.goto("/productos/creditos");
     const link = page.locator('main a[href^="/simuladores?producto="]').first();
-    test.skip((await link.count()) === 0, "sin créditos simulables en el CMS");
+    test.skip((await present(link)) === 0, "sin créditos simulables en el CMS");
     const href = (await link.getAttribute("href"))!;
     const params = new URL(href, "http://x").searchParams;
     await page.goto(href);

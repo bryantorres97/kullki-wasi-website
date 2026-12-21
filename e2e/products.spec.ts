@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { present } from "./present";
 
 test.describe("productos", () => {
   test("el filtro por público es enlazable y reduce el catálogo", async ({ page }) => {
     await page.goto("/productos");
     const cards = page.locator("main article");
-    const all = await cards.count();
+    const all = await present(cards);
     test.skip(all === 0, "catálogo vacío en el CMS");
 
     await page.getByRole("link", { name: "Niños y jóvenes" }).click();
@@ -19,7 +20,7 @@ test.describe("productos", () => {
   test("la matriz de inversión enlaza cada tasa al simulador", async ({ page }) => {
     await page.goto("/productos/inversiones");
     const table = page.getByRole("region", { name: /Tasas nominales anuales de depósitos/ });
-    test.skip((await table.count()) === 0, "tasas no disponibles en el CMS");
+    test.skip((await present(table)) === 0, "tasas no disponibles en el CMS");
     const first = table.getByRole("link").first();
     await expect(first).toHaveAttribute("href", /\/simuladores\?tab=inversion&monto=\d+&dias=\d+/);
     await first.focus();
@@ -29,7 +30,7 @@ test.describe("productos", () => {
   test("una ficha tiene su H1, el JSON-LD del producto y la acción principal", async ({ page }) => {
     await page.goto("/productos/creditos");
     const detail = page.getByRole("link", { name: /^Ver detalle de / }).first();
-    test.skip((await detail.count()) === 0, "sin créditos en el CMS");
+    test.skip((await present(detail)) === 0, "sin créditos en el CMS");
     await detail.click();
     await page.waitForURL(/\/productos\/creditos\/[^/]+$/);
     await expect(page.locator("h1:visible")).toHaveCount(1);
