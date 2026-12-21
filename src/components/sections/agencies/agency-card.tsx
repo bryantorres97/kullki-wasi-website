@@ -6,13 +6,21 @@ import { TYPE_LABELS, ZONE_LABELS, formatDistance } from "@/lib/agencies";
 import { cn } from "@/lib/utils/cn";
 import type { Agency } from "@/types/domain/agency";
 
+export type AgencyLayout = "grid" | "list";
+
+/**
+ * Ficha de agencia. En cuadrícula se apila; en lista ocupa una fila (nombre, datos y
+ * acciones en columnas desde `md`). La elegida en el mapa se resalta en verde.
+ */
 export function AgencyCard({
   agency,
   km,
   selected,
   onShowOnMap,
+  layout = "grid",
 }: {
   agency: Agency;
+  layout?: AgencyLayout;
   /** Distancia desde el socio, si compartió su ubicación. */
   km?: number;
   selected: boolean;
@@ -24,12 +32,16 @@ export function AgencyCard({
     <article
       id={`agencia-${agency.slug}`}
       className={cn(
-        "flex scroll-mt-28 flex-col gap-4 rounded-lg border bg-white p-5 transition-colors",
-        selected ? "border-brand-600 ring-1 ring-brand-600" : "border-surface-200",
+        "flex h-full scroll-mt-28 flex-col gap-4 rounded-lg border bg-white p-5 transition-[border-color,box-shadow,background-color] duration-300 ease-out-soft",
+        layout === "list" &&
+          "md:grid md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_auto] md:items-center md:gap-6",
+        selected
+          ? "border-brand-600 bg-brand-50 shadow-card ring-1 ring-brand-600"
+          : "border-surface-200 hover:border-brand-300 hover:shadow-card",
       )}
     >
       <div className="flex flex-col gap-2">
-        <h3 className="font-display text-xl font-bold text-ink">{agency.name}</h3>
+        <h3 className="font-display text-lg font-bold text-ink">{agency.name}</h3>
         <div className="flex flex-wrap items-center gap-2">
           {agency.type !== "agencia" ? (
             <Pill tone="yellow" size="sm">
@@ -104,7 +116,12 @@ export function AgencyCard({
         ) : null}
       </ul>
 
-      <div className="flex flex-wrap gap-2">
+      <div
+        className={cn(
+          "flex flex-wrap gap-2",
+          layout === "grid" ? "mt-auto" : "md:flex-col md:items-stretch",
+        )}
+      >
         {agency.mapsHref ? (
           <Button asChild size="sm" icon={<ExternalLink aria-hidden />}>
             <a href={agency.mapsHref} target="_blank" rel="noopener noreferrer">

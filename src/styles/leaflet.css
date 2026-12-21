@@ -28,3 +28,97 @@
   top: 6px;
   right: 6px;
 }
+
+/* Mosaicos atenuados: la base de OpenStreetMap queda de fondo y los pines de marca destacan. */
+.agency-map .leaflet-tile-pane {
+  filter: grayscale(0.75) contrast(0.95) brightness(1.04);
+}
+
+.kw-pin-wrap {
+  background: none;
+  border: 0;
+}
+
+.kw-pin {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 3px oklch(0.3 0.08 150 / 0.35));
+  transform-origin: 50% 100%;
+}
+.kw-pin svg {
+  width: 100%;
+  height: 100%;
+}
+.kw-pin__drop {
+  fill: var(--color-brand-600);
+  stroke: var(--color-white);
+  stroke-width: 2;
+}
+.kw-pin__house {
+  fill: var(--color-white);
+}
+.kw-pin__door {
+  fill: var(--color-brand-600);
+}
+.kw-pin--selected .kw-pin__drop {
+  fill: var(--color-accent-500);
+  stroke: var(--color-brand-900);
+}
+.kw-pin--selected .kw-pin__door {
+  fill: var(--color-brand-900);
+}
+
+.kw-cluster {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--color-brand-600);
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow:
+    0 0 0 5px color-mix(in oklab, var(--color-brand-600) 30%, transparent),
+    var(--shadow-card);
+}
+
+/* Punto azul del socio, con halo. */
+.kw-origin {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-info);
+  border: 3px solid var(--color-white);
+  box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-info) 25%, transparent);
+}
+
+.leaflet-marker-icon:focus-visible {
+  outline: 3px solid var(--color-brand-900);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kw-pin,
+  .kw-cluster {
+    transition: transform 200ms var(--ease-out-soft);
+  }
+  .leaflet-marker-icon:hover .kw-pin,
+  .leaflet-marker-icon:hover .kw-cluster {
+    transform: scale(1.1);
+  }
+  .kw-pin--selected {
+    animation: kw-pin-drop 450ms var(--ease-out-soft);
+  }
+}
+
+@keyframes kw-pin-drop {
+  from {
+    transform: translateY(-14px) scale(0.8);
+  }
+}

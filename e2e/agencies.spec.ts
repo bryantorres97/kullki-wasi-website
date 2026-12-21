@@ -39,10 +39,21 @@ test.describe("Agencias", () => {
     await expect(links.first()).toHaveAttribute("target", "_blank");
   });
 
-  test("el mapa pinta las agencias y se sincroniza con la lista", async ({ page }) => {
+  test("el mapa pinta las agencias y se sincroniza con las fichas", async ({ page }) => {
     await page.goto("/agencias");
-    const pins = page.locator(".leaflet-marker-icon");
-    await expect(pins).toHaveCount(24);
+    const markers = page.locator(".leaflet-marker-icon");
+    await expect(markers.first()).toBeAttached();
+    // Los pines que se tocan se agrupan: cada círculo cuenta sus agencias.
+    await expect
+      .poll(() =>
+        markers.evaluateAll((els) =>
+          els.reduce(
+            (sum, el) => sum + Number(el.querySelector(".kw-cluster")?.textContent ?? 1),
+            0,
+          ),
+        ),
+      )
+      .toBe(24);
     // CARTO responde 200 con una marca de agua si falta la clave: un error no lo delataría.
     await expect(page.locator(".leaflet-tile").first()).toHaveAttribute(
       "src",
@@ -50,24 +61,36 @@ test.describe("Agencias", () => {
     );
 
     await page.getByRole("button", { name: /Ver en el mapa\s+de Agencia Baños/ }).click();
-    const popup = page.locator(".leaflet-popup");
-    await expect(popup).toContainText("Agencia Baños");
-    await expect(popup.getByRole("link", { name: /Google Maps/ })).toBeVisible();
+    const chosen = page.getByRole("complementary", { name: "Agencia elegida: Agencia Baños" });
+    await expect(chosen).toBeVisible();
+    await expect(chosen.getByRole("link", { name: /Cómo llegar/ })).toHaveAttribute(
+      "target",
+      "_blank",
+    );
+    await expect(page.locator(".kw-pin--selected")).toHaveCount(1);
 
     await page
       .getByRole("group", { name: "Región" })
       .getByRole("button", { name: "Galápagos" })
       .click();
-    await expect(pins).toHaveCount(1);
+    await expect(markers).toHaveCount(1);
   });
 
-  test("en móvil alterna entre lista y mapa", async ({ page }) => {
+  test("las fichas se ven en cuadrícula o lista y la elección se recuerda", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.goto("/agencias");
-    await expect(page.locator("#lista-agencias")).toBeVisible();
-    await page.getByRole("group", { name: "Vista" }).getByRole("button", { name: "Mapa" }).click();
-    await expect(page.locator("#lista-agencias")).toBeHidden();
     await expect(page.locator(".leaflet-container")).toBeVisible();
-    await expect(page.locator(".leaflet-marker-icon").first()).toBeAttached();
+    const layout = page.getByRole("group", { name: "Mostrar como" });
+    await expect(layout.getByRole("button", { name: "Cuadrícula" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await layout.getByRole("button", { name: "Lista" }).click();
+    await page.reload();
+    await expect(layout.getByRole("button", { name: "Lista" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(page.locator("#lista-agencias")).toBeVisible();
   });
 });
