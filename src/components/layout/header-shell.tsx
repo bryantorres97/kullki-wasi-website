@@ -3,7 +3,13 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils/cn";
 
-const SCROLL_THRESHOLD = 24;
+/**
+ * Compactar quita 16px al documento y el navegador corrige el scroll en esa medida. Con un solo
+ * umbral, la corrección lo cruzaba de vuelta y la cabecera temblaba sin parar: entre ambos
+ * valores tiene que haber más de 16px.
+ */
+const COMPACT_ABOVE = 24;
+const EXPAND_BELOW = 4;
 
 /**
  * Contenedor pegajoso del header. Al bajar más de 24px se compacta (80 → 64px) y gana
@@ -14,7 +20,8 @@ export function HeaderShell({ children }: { children: ReactNode }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > SCROLL_THRESHOLD);
+    const update = () =>
+      setScrolled((compact) => window.scrollY > (compact ? EXPAND_BELOW : COMPACT_ABOVE));
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
