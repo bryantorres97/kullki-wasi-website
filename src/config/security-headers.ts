@@ -71,9 +71,9 @@ export function securityHeaders(options: SecurityOptions): { key: string; value:
       key: "Permissions-Policy",
       value: "geolocation=(self), camera=(), microphone=(), payment=(), usb=()",
     },
-    // Sin `includeSubDomains`: no se sabe si todos los subdominios de la cooperativa usan HTTPS.
+    // Igual que el sitio anterior, que ya obliga a HTTPS en todos los subdominios.
     ...(isHttps(options.siteUrl)
-      ? [{ key: "Strict-Transport-Security", value: "max-age=31536000" }]
+      ? [{ key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" }]
       : []),
   ];
 }

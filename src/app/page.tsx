@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { kullkiOnlineLink } from "@/components/layout/header";
+import { LegacyHashRedirect } from "@/components/layout/legacy-hash-redirect";
 import { CtaBand } from "@/components/sections/cta-band";
 import { AgencyTeaser } from "@/components/sections/home/agency-teaser";
 import { CampaignDialog } from "@/components/sections/home/campaign-dialog";
@@ -63,6 +64,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <LegacyHashRedirect />
       <h1 className="sr-only">{LEGAL_NAME}</h1>
 
       {home.slides.length ? (

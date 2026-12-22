@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# kullki-wasi-website
 
-## Getting Started
+Sitio público de la Cooperativa de Ahorro y Crédito Kullki Wasi Ltda.: **Next.js 16.5**, React 19,
+Tailwind 4 y TypeScript. El contenido viene de Strapi (`kullki-wasi-cms`).
 
-First, run the development server:
+## Arrancar
+
+Requisitos: Node 24 y pnpm 12.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+cp .env.example .env.local   # cada variable está explicada en el archivo
+pnpm dev                     # http://localhost:3000, con el CMS encendido
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Sin CMS se puede trabajar con datos de prueba: `pnpm cms:fixtures` en otra terminal, con
+`STRAPI_URL=http://127.0.0.1:1338` y cualquier valor en `STRAPI_API_TOKEN`. Es de solo lectura: los
+formularios no se guardan.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Comandos
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Comando                            | Qué hace                                                                            |
+| ---------------------------------- | ----------------------------------------------------------------------------------- |
+| `pnpm dev` / `build` / `start`     | Desarrollo / compilar / servir lo compilado. `build` necesita el CMS o los fixtures |
+| `pnpm lint` / `typecheck` / `test` | Calidad y pruebas unitarias                                                         |
+| `pnpm test:e2e`                    | Playwright en móvil y escritorio: flujos, accesibilidad, SEO, teclado y seguridad   |
+| `pnpm cms:fixtures`                | CMS de prueba en el puerto 1338                                                     |
 
-## Learn More
+## Cómo fluyen los datos
 
-To learn more about Next.js, take a look at the following resources:
+```
+Strapi → lib/strapi (cliente y esquemas Zod) → mappers → services ("use cache" + etiquetas) → páginas
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Al publicar, Strapi llama a `POST /api/revalidate`, que invalida las etiquetas del contenido cambiado.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Añadir un tipo de contenido:** esquema (`lib/strapi/schemas`) → tipo (`types/domain`) → mapper → service con
+`cacheTag` → etiqueta en `TAGS_BY_MODEL` (`lib/strapi/revalidation.ts`) → fixture y caso en
+`services/contract.test.ts` → `STATIC_ROUTES` (`config/routes.ts`) si estrena página.
 
-## Deploy on Vercel
+**Cambiar una tasa:** solo en el panel de Strapi, nunca en el código. En `product.creditTerms` los créditos y en
+`simulator-settings` la matriz de inversión. Si algún valor no es válido, el simulador se desactiva solo.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Añadir un servicio externo:** sumar su origen a la CSP en `src/config/security-headers.ts`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## CI
+
+Cada PR pasa lint, tipos, pruebas, auditoría de dependencias, build, e2e y Lighthouse móvil. Usa los
+fixtures, así que no necesita secretos ni un CMS desplegado.
+
+La documentación completa del proyecto (arquitectura, páginas, componentes, pendientes y despliegue) está en
+la carpeta `docs/` del espacio de trabajo, fuera de este repositorio.

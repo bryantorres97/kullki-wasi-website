@@ -29,7 +29,9 @@ export const metadata: Metadata = {
     siteName: ORGANIZATION.shortName,
   },
   // Hasta el lanzamiento (dominio real + SITE_INDEXABLE=true) ninguna página se indexa.
-  robots: isIndexable ? { index: true, follow: true } : { index: false, follow: false },
+  // Después no se emite nada: indexar es lo predeterminado, y un `index, follow` explícito
+  // convivía con el `noindex` que Next añade a las páginas 404.
+  robots: isIndexable ? undefined : { index: false, follow: false },
   formatDetection: { telephone: false },
 };
 
