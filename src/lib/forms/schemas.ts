@@ -6,6 +6,10 @@ import { z } from "zod";
  * Los mensajes son los que ve el socio.
  */
 
+// Zod compila validadores con `new Function` y, para saber si puede, lo prueba. La CSP lo bloquea en
+// el navegador (sin consecuencias, pero queda registrado como infracción): se desactiva ahí.
+if (typeof window !== "undefined") z.config({ jitless: true });
+
 const MAX_FILE_MB = 5;
 
 const trimmed = (max: number) => z.string().trim().max(max, `Máximo ${max} caracteres.`);
