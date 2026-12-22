@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 import type { RemotePattern } from "next/dist/shared/lib/image-config";
+import { securityHeaders } from "./src/config/security-headers";
 
 /**
  * Host de los uploads de Strapi (CDN de S3, o `localhost:1337` con el provider local).
@@ -23,7 +24,22 @@ function mediaPattern(raw: string | undefined): RemotePattern | null {
 
 const media = mediaPattern(process.env.NEXT_PUBLIC_MEDIA_HOST);
 
+const mediaOrigin = media
+  ? `${media.protocol}://${media.hostname}${media.port ? `:${media.port}` : ""}`
+  : undefined;
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  headers: async () => [
+    {
+      source: "/:path*",
+      headers: securityHeaders({
+        mediaOrigin,
+        siteUrl: process.env.NEXT_PUBLIC_SITE_URL,
+        isDev: process.env.NODE_ENV === "development",
+      }),
+    },
+  ],
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {
