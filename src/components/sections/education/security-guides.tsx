@@ -7,23 +7,24 @@ import type { SecurityGuide } from "@/types/domain/support";
 
 /** Consejos de seguridad por tema. Lo primero que se ve es lo más urgente: el orden del CMS. */
 export function SecurityGuides({ guides }: { guides: SecurityGuide[] }) {
-  const [first] = guides;
-  if (!first) return null;
+  if (!guides.length) return null;
+  // El valor es la posición y no el título: Radix forma con él el `id` del panel, y con espacios
+  // `aria-controls` deja de apuntar a nada.
   return (
-    <Tabs defaultValue={first.title} variant="pills" className="flex flex-col gap-6">
+    <Tabs defaultValue="0" variant="pills" className="flex flex-col gap-6">
       <TabsList aria-label="Temas de seguridad">
-        {guides.map((guide) => {
+        {guides.map((guide, index) => {
           const Icon = resolveIcon(guide.icon);
           return (
-            <TabsTrigger key={guide.title} value={guide.title}>
+            <TabsTrigger key={guide.title} value={String(index)}>
               <Icon aria-hidden className="size-4" />
               {guide.title}
             </TabsTrigger>
           );
         })}
       </TabsList>
-      {guides.map((guide) => (
-        <TabsContent key={guide.title} value={guide.title}>
+      {guides.map((guide, index) => (
+        <TabsContent key={guide.title} value={String(index)}>
           <ul className="grid gap-4 sm:grid-cols-2">
             {guide.tips.map((tip) => (
               <li

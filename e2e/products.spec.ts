@@ -53,5 +53,6 @@ test.describe("productos", () => {
       "Esta casa no tiene esa puerta",
     );
     await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /noindex/);
+    await expect(page.locator('meta[name="robots"][content^="index"]')).toHaveCount(0);
   });
 });
